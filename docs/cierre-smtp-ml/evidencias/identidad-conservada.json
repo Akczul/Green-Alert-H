@@ -1,0 +1,26 @@
+{
+  "superadmin": {
+    "rol": "admin",
+    "nivel_admin": "global",
+    "activo": 1,
+    "has_google": 1,
+    "has_mfa": 1
+  },
+  "providers": [
+    {
+      "provider": "microsoft",
+      "identities": 1
+    }
+  ],
+  "eligibleReports": 3,
+  "observedWeeks": 1,
+  "localRecoveryAccount": {
+    "registered": true,
+    "localPassword": true
+  },
+  "email": {
+    "transport": "smtp",
+    "httpsFrontend": true
+  },
+  "providerAcceptance": "Confirmación del usuario al iniciar esta fase. No se repitió consentimiento Google/Microsoft en este cierre."
+}

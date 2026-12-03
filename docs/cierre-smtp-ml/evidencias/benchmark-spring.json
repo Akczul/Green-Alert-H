@@ -1,0 +1,28 @@
+{
+  "backend": "Spring Boot",
+  "operation": "Replay Cassandra LWT + lectura canónica + logged batch de proyecciones",
+  "eventsPerBatch": 4,
+  "newEventsCreated": 0,
+  "repetitions": [
+    {
+      "order": "sequential-first",
+      "sequentialMs": 72.3007869999999,
+      "concurrentMs": 23.74593500000003
+    },
+    {
+      "order": "concurrent-first",
+      "sequentialMs": 48.930881,
+      "concurrentMs": 23.801938999999948
+    },
+    {
+      "order": "sequential-first",
+      "sequentialMs": 44.357028000000014,
+      "concurrentMs": 23.751635999999962
+    }
+  ],
+  "sequentialMedianMs": 48.930881,
+  "concurrentMedianMs": 23.751635999999962,
+  "ratio": 2.0601057122970423,
+  "equivalent": true,
+  "limits": "Muestra pequeña y caliente del mismo lote; incluye HTTP. Es concurrencia de E/S con cuatro workers configurados, no un benchmark CPU ni garantía de rendimiento sostenido."
+}

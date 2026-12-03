@@ -1,0 +1,48 @@
+{
+  "checkedAt": "2026-12-03T03:55:04.685Z",
+  "checks": [
+    {
+      "service": "backend-prod",
+      "file": "src/controllers/auth.controller.js",
+      "matches": true
+    },
+    {
+      "service": "backend-prod",
+      "file": "src/modules/identidad/domain/seguridad.js",
+      "matches": true
+    },
+    {
+      "service": "backend-prod",
+      "file": "src/modules/integracion/application/machine-learning.js",
+      "matches": true
+    },
+    {
+      "service": "backend-prod",
+      "file": "src/services/email.service.js",
+      "matches": true
+    },
+    {
+      "service": "analytics",
+      "file": "greenalert_analytics/runtime.py",
+      "matches": true
+    },
+    {
+      "service": "analytics",
+      "file": "greenalert_analytics/jobs.py",
+      "matches": true
+    },
+    {
+      "service": "analytics",
+      "file": "greenalert_analytics/training.py",
+      "matches": true
+    }
+  ],
+  "privateEnvironmentChangedNames": [
+    "EMAIL_TRANSPORT",
+    "EMAIL_HOST",
+    "EMAIL_USER",
+    "EMAIL_PASS",
+    "EMAIL_FROM"
+  ],
+  "nonSmtpVariablesPreserved": true
+}

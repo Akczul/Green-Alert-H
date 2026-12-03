@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "readOnly": true,
+  "pipelineFromProductionSource": true,
+  "stages": [
+    "FETCH",
+    "GROUP",
+    "IXSCAN",
+    "LIMIT",
+    "PROJECTION_DEFAULT",
+    "group",
+    "ixseek",
+    "limit",
+    "nlj",
+    "project",
+    "seek"
+  ],
+  "indexes": [
+    "scope_kind_time"
+  ],
+  "executionStats": [
+    {
+      "nReturned": 2,
+      "totalKeysExamined": 8,
+      "totalDocsExamined": 8,
+      "executionTimeMillis": 7
+    },
+    {
+      "nReturned": 8,
+      "totalKeysExamined": 8,
+      "totalDocsExamined": 8,
+      "executionTimeMillis": null
+    }
+  ],
+  "runsInSummary": 8,
+  "groups": 2,
+  "repetitions": 3,
+  "wallMilliseconds": [
+    1.8049899999823538,
+    1.7097800000556163,
+    1.6153699998540105
+  ],
+  "limit": "Muestra pequeña sobre datos existentes del scope sintético; no es benchmark de capacidad. No se imprime scope, URI ni datos privados."
+}

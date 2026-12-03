@@ -1,0 +1,75 @@
+{
+  "persistentServices": 14,
+  "services": [
+    {
+      "service": "analytics",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "backend-prod",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "broker",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "cassandra",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "coordinator",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "events",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "frontend",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "historical",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "metadata",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "middlemanager",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "mongo",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "mysql",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "redis",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "zookeeper",
+      "state": "running",
+      "health": "healthy"
+    }
+  ]
+}

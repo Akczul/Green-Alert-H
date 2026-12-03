@@ -1,0 +1,40 @@
+{
+  "backend": "Express",
+  "operation": "health con SELECT 1 MySQL real",
+  "requestsPerMode": 20,
+  "maxClientConcurrency": 4,
+  "repetitions": [
+    {
+      "order": "sequential-first",
+      "sequentialMs": 142.50273800000002,
+      "concurrentMs": 177.21974799999998,
+      "clientCpuMs": {
+        "sequential": 218.64,
+        "concurrent": 233.284
+      }
+    },
+    {
+      "order": "concurrent-first",
+      "sequentialMs": 89.04420899999991,
+      "concurrentMs": 90.445923,
+      "clientCpuMs": {
+        "sequential": 49.794,
+        "concurrent": 64.826
+      }
+    },
+    {
+      "order": "sequential-first",
+      "sequentialMs": 97.80561900000009,
+      "concurrentMs": 47.32893200000012,
+      "clientCpuMs": {
+        "sequential": 70.144,
+        "concurrent": 33.806
+      }
+    }
+  ],
+  "sequentialMedianMs": 97.80561900000009,
+  "concurrentMedianMs": 90.445923,
+  "ratio": 1.0813712299668843,
+  "equivalent": true,
+  "limitations": "Muestra pequeña de E/S y cliente HTTP en red Docker; no mide paralelismo CPU ni capacidad sostenida. Timestamps se excluyen de equivalencia; estado y disponibilidad SQL deben coincidir."
+}

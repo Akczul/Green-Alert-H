@@ -1,0 +1,12 @@
+import { ReporteModel } from '../models/reporte.model.js';
+import { EntidadModel } from '../models/entidad.model.js';
+import { ReporteEntidadModel } from '../models/reporte-entidad.model.js';
+import { invalidatePrediccionCache } from '../services/prediccion.service.js';
+import { crearNotificacion } from '../controllers/notificacion.controller.js';
+import { successResponse, errorResponse } from '../utils/response.js';
+import { createPuertosModeracion } from '../modules/moderacion/adapters/outbound/puentes.js';
+import { createActualizarReporte } from '../modules/moderacion/application/actualizar-reporte.js';
+import { createModeracionHttp } from '../modules/moderacion/adapters/inbound/http-moderacion.js';
+const puertos = createPuertosModeracion({ ReporteModel, EntidadModel, ReporteEntidadModel, invalidar: invalidatePrediccionCache, notificar: crearNotificacion });
+export const actualizarReporte = createActualizarReporte(puertos);
+export const updateReporte = createModeracionHttp({ actualizar: actualizarReporte, successResponse, errorResponse });

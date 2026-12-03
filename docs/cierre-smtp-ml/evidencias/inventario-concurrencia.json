@@ -1,0 +1,3476 @@
+{
+  "generatedAt": "2026-12-03T03:49:46.663Z",
+  "codeCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419",
+  "workingTreeModified": false,
+  "scope": "Funciones nombradas de producción; operaciones propias excluyen funciones anidadas y lambdas. Categorías se superponen: no sumarlas. async_await es sintaxis, no prueba individual de E/S o CPU paralela.",
+  "counts": {
+    "Express": {
+      "uniqueFunctions": 294,
+      "categories": {
+        "async_await": 294,
+        "bloqueo_mysql_y_lote_acotado": 1,
+        "crypto_libuv": 2,
+        "promesas_independientes": 9,
+        "transaccion_sql": 5
+      }
+    },
+    "FastAPI": {
+      "uniqueFunctions": 40,
+      "categories": {
+        "async_await": 35,
+        "bloqueo_jobs": 1,
+        "calculo_ml_distribuido": 1,
+        "concurrencia_async": 5,
+        "envio_a_procesos": 2,
+        "grupo_cpu_coordinado": 2,
+        "pool_procesos_configuracion": 1,
+        "proteccion_capacidad": 5
+      }
+    },
+    "Spring Boot": {
+      "uniqueFunctions": 6,
+      "categories": {
+        "atomicos": 1,
+        "cas_cassandra_lwt": 1,
+        "coordinacion_futuros": 1,
+        "envio_pool_hilos": 1,
+        "exclusion_mutua": 2,
+        "hilos_driver_configuracion": 1,
+        "pool_hilos_configuracion": 1
+      }
+    }
+  },
+  "methods": [
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/bootstrap/administracion.js",
+      "function": "jerarquiaDisponible",
+      "start": 12,
+      "end": 13,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/bootstrap/administracion.js",
+      "function": "actorDe",
+      "start": 20,
+      "end": 24,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/bootstrap/seguridad.js",
+      "function": "findActive",
+      "start": 18,
+      "end": 22,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/config/database.js",
+      "function": "testConnection",
+      "start": 49,
+      "end": 57,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/config/schema-compat.js",
+      "function": "tableExists",
+      "start": 8,
+      "end": 26,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/config/schema-compat.js",
+      "function": "columnExists",
+      "start": 28,
+      "end": 46,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/config/socket.js",
+      "function": "authenticateSocket",
+      "start": 30,
+      "end": 50,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/auth.controller.js",
+      "function": "createRefreshTokenForUser",
+      "start": 145,
+      "end": 161,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/auth.controller.js",
+      "function": "buildAuthPayload",
+      "start": 163,
+      "end": 177,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/auth.controller.js",
+      "function": "completeFederatedLogin",
+      "start": 225,
+      "end": 230,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/auth.controller.js",
+      "function": "sendVerificationOtpEmail",
+      "start": 334,
+      "end": 350,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/auth.controller.js",
+      "function": "register",
+      "start": 352,
+      "end": 427,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/auth.controller.js",
+      "function": "login",
+      "start": 429,
+      "end": 476,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/auth.controller.js",
+      "function": "refreshAccessToken",
+      "start": 478,
+      "end": 532,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/auth.controller.js",
+      "function": "exchangeOAuthCallbackCode",
+      "start": 534,
+      "end": 580,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/auth.controller.js",
+      "function": "logout",
+      "start": 582,
+      "end": 604,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/auth.controller.js",
+      "function": "getPerfil",
+      "start": 606,
+      "end": 623,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/auth.controller.js",
+      "function": "updatePerfil",
+      "start": 625,
+      "end": 668,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/auth.controller.js",
+      "function": "updateAvatar",
+      "start": 670,
+      "end": 713,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/auth.controller.js",
+      "function": "changePassword",
+      "start": 715,
+      "end": 774,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/auth.controller.js",
+      "function": "resetPassword",
+      "start": 827,
+      "end": 876,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/auth.controller.js",
+      "function": "verifyEmail",
+      "start": 878,
+      "end": 910,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/auth.controller.js",
+      "function": "sendVerificationOtp",
+      "start": 929,
+      "end": 1022,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/auth.controller.js",
+      "function": "verifyEmailOtp",
+      "start": 1025,
+      "end": 1092,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/auth.controller.js",
+      "function": "updateNotifications",
+      "start": 1096,
+      "end": 1158,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/auth.controller.js",
+      "function": "googleLogin",
+      "start": 1164,
+      "end": 1219,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/auth.controller.js",
+      "function": "googleAccessTokenLogin",
+      "start": 1221,
+      "end": 1264,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/auth.controller.js",
+      "function": "googleCallback",
+      "start": 1266,
+      "end": 1335,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/auth.controller.js",
+      "function": "findOrCreateFacebookUser",
+      "start": 1366,
+      "end": 1414,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/auth.controller.js",
+      "function": "facebookLogin",
+      "start": 1435,
+      "end": 1486,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/auth.controller.js",
+      "function": "facebookCallback",
+      "start": 1488,
+      "end": 1564,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/auth.controller.js",
+      "function": "getMicrosoftAuthUrl",
+      "start": 1569,
+      "end": 1581,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/auth.controller.js",
+      "function": "microsoftCallback",
+      "start": 1583,
+      "end": 1604,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/categoria-riesgo.controller.js",
+      "function": "obtenerTodasLasCategorias",
+      "start": 94,
+      "end": 113,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/categoria-riesgo.controller.js",
+      "function": "crearCategoria",
+      "start": 115,
+      "end": 163,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/categoria-riesgo.controller.js",
+      "function": "actualizarCategoria",
+      "start": 165,
+      "end": 199,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/categoria-riesgo.controller.js",
+      "function": "cambiarEstadoCategoria",
+      "start": 201,
+      "end": 231,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/categoria-riesgo.controller.js",
+      "function": "obtenerCategoriaPorCodigo",
+      "start": 237,
+      "end": 259,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/categoria-riesgo.controller.js",
+      "function": "obtenerReportesPorCategoria",
+      "start": 265,
+      "end": 306,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/categoria-riesgo.controller.js",
+      "function": "obtenerEstadisticasCategorias",
+      "start": 313,
+      "end": 354,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/categoria-riesgo.controller.js",
+      "function": "obtenerEstadisticasSeveridad",
+      "start": 361,
+      "end": 391,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/chatbot.controller.js",
+      "function": "enviarMensajeChatbot",
+      "start": 31,
+      "end": 75,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/entidad.controller.js",
+      "function": "getEntidadActivaFromUser",
+      "start": 15,
+      "end": 29,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/entidad.controller.js",
+      "function": "listarEntidades",
+      "start": 31,
+      "end": 42,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/entidad.controller.js",
+      "function": "listarMisReportesEntidad",
+      "start": 44,
+      "end": 63,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/entidad.controller.js",
+      "function": "listarReportesPorEntidad",
+      "start": 65,
+      "end": 99,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/entidad.controller.js",
+      "function": "obtenerMiReporteEntidad",
+      "start": 101,
+      "end": 125,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/entidad.controller.js",
+      "function": "actualizarAtencionMiEntidad",
+      "start": 127,
+      "end": 165,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/entidad.controller.js",
+      "function": "listarMisAlertasEntidad",
+      "start": 167,
+      "end": 182,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/entidad.controller.js",
+      "function": "listarMisAlertasNoLeidasEntidad",
+      "start": 184,
+      "end": 199,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/entidad.controller.js",
+      "function": "contarMisAlertasNoLeidasEntidad",
+      "start": 201,
+      "end": 213,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/entidad.controller.js",
+      "function": "marcarMiAlertaEntidadLeida",
+      "start": 215,
+      "end": 239,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/entidad.controller.js",
+      "function": "marcarTodasMisAlertasEntidadLeidas",
+      "start": 241,
+      "end": 258,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/health.controller.js",
+      "function": "getHealth",
+      "start": 4,
+      "end": 22,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/notificacion.controller.js",
+      "function": "resolverPreferenciasNotificacion",
+      "start": 33,
+      "end": 47,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/notificacion.controller.js",
+      "function": "crearNotificacion",
+      "start": 49,
+      "end": 76,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/notificacion.controller.js",
+      "function": "listarNotificaciones",
+      "start": 78,
+      "end": 100,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/notificacion.controller.js",
+      "function": "contadorNotificaciones",
+      "start": 102,
+      "end": 114,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/notificacion.controller.js",
+      "function": "marcarLeida",
+      "start": 116,
+      "end": 131,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/notificacion.controller.js",
+      "function": "marcarTodasLeidas",
+      "start": 133,
+      "end": 148,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/notificacion.controller.js",
+      "function": "eliminarNotificacion",
+      "start": 150,
+      "end": 165,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/notificacion.controller.js",
+      "function": "registrarFcmToken",
+      "start": 167,
+      "end": 186,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/notificacion.controller.js",
+      "function": "retirarFcmToken",
+      "start": 188,
+      "end": 201,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/prediccion.controller.js",
+      "function": "getAlertasPredictivas",
+      "start": 11,
+      "end": 18,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/reporte.controller.js",
+      "function": "getEntidadActivaIdFromUser",
+      "start": 41,
+      "end": 47,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/reporte.controller.js",
+      "function": "getReporteForEvidenceManagement",
+      "start": 61,
+      "end": 76,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/reporte.controller.js",
+      "function": "sugerirContenidoReporte",
+      "start": 116,
+      "end": 139,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/reporte.controller.js",
+      "function": "deleteEvidenceCloudinaryAsset",
+      "start": 150,
+      "end": 159,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/reporte.controller.js",
+      "function": "exportReportes",
+      "start": 161,
+      "end": 294,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/reporte.controller.js",
+      "function": "getStats",
+      "start": 296,
+      "end": 303,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/reporte.controller.js",
+      "function": "getStatsByCategoria",
+      "start": 305,
+      "end": 316,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/reporte.controller.js",
+      "function": "getStatsTimeline",
+      "start": 318,
+      "end": 337,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/reporte.controller.js",
+      "function": "getHeatmapPoints",
+      "start": 339,
+      "end": 350,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/reporte.controller.js",
+      "function": "getStatsIA",
+      "start": 352,
+      "end": 363,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/reporte.controller.js",
+      "function": "getZonasRiesgo",
+      "start": 365,
+      "end": 380,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/reporte.controller.js",
+      "function": "getAlertasPredictivas",
+      "start": 382,
+      "end": 402,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/reporte.controller.js",
+      "function": "toggleLikeReporte",
+      "start": 404,
+      "end": 426,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/reporte.controller.js",
+      "function": "asignarEntidadReporte",
+      "start": 428,
+      "end": 520,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/reporte.controller.js",
+      "function": "analizarImagen",
+      "start": 522,
+      "end": 541,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/reporte.controller.js",
+      "function": "deleteReporte",
+      "start": 545,
+      "end": 574,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/reporte.controller.js",
+      "function": "listEvidenciasReporte",
+      "start": 576,
+      "end": 591,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/reporte.controller.js",
+      "function": "addEvidenciaReporte",
+      "start": 593,
+      "end": 634,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/controllers/reporte.controller.js",
+      "function": "deleteEvidenciaReporte",
+      "start": 636,
+      "end": 665,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/alerta-entidad.model.js",
+      "function": "create",
+      "start": 71,
+      "end": 100,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/alerta-entidad.model.js",
+      "function": "findByEntidad",
+      "start": 102,
+      "end": 148,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/alerta-entidad.model.js",
+      "function": "countNoLeidasByEntidad",
+      "start": 150,
+      "end": 159,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/alerta-entidad.model.js",
+      "function": "markAsReadByEntidad",
+      "start": 161,
+      "end": 182,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/alerta-entidad.model.js",
+      "function": "markAllAsReadByEntidad",
+      "start": 184,
+      "end": 195,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/categoria-riesgo.model.js",
+      "function": "withReportStats",
+      "start": 119,
+      "end": 151,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/categoria-riesgo.model.js",
+      "function": "findAll",
+      "start": 167,
+      "end": 204,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/categoria-riesgo.model.js",
+      "function": "findByCodigo",
+      "start": 211,
+      "end": 245,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/categoria-riesgo.model.js",
+      "function": "findByCodigoIncludingInactive",
+      "start": 247,
+      "end": 276,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/categoria-riesgo.model.js",
+      "function": "create",
+      "start": 278,
+      "end": 314,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/categoria-riesgo.model.js",
+      "function": "updateByCodigo",
+      "start": 316,
+      "end": 357,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/categoria-riesgo.model.js",
+      "function": "updateActivoByCodigo",
+      "start": 359,
+      "end": 377,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/categoria-riesgo.model.js",
+      "function": "getEstadisticasPorCategoria",
+      "start": 383,
+      "end": 414,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/categoria-riesgo.model.js",
+      "function": "getEstadisticasPorSeveridad",
+      "start": 416,
+      "end": 446,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/categoria-riesgo.model.js",
+      "function": "esValido",
+      "start": 453,
+      "end": 461,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/categoria-riesgo.model.js",
+      "function": "obtenerCodigosValidos",
+      "start": 467,
+      "end": 485,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/entidad.model.js",
+      "function": "findAll",
+      "start": 16,
+      "end": 36,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/entidad.model.js",
+      "function": "findById",
+      "start": 40,
+      "end": 50,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/entidad.model.js",
+      "function": "findByCodigo",
+      "start": 52,
+      "end": 62,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/entidad.model.js",
+      "function": "findActiveAllowedByIdOrCodigo",
+      "start": 64,
+      "end": 80,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/entidad.model.js",
+      "function": "findManyByCodigos",
+      "start": 82,
+      "end": 95,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/evidencia.model.js",
+      "function": "findByReporte",
+      "start": 9,
+      "end": 26,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/evidencia.model.js",
+      "function": "findById",
+      "start": 28,
+      "end": 45,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/evidencia.model.js",
+      "function": "create",
+      "start": 50,
+      "end": 84,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/evidencia.model.js",
+      "function": "remove",
+      "start": 86,
+      "end": 105,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/fcm-token.model.js",
+      "function": "registrar",
+      "start": 10,
+      "end": 33,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/fcm-token.model.js",
+      "function": "desactivar",
+      "start": 35,
+      "end": 45,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/fcm-token.model.js",
+      "function": "desactivarPropio",
+      "start": 47,
+      "end": 53,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/fcm-token.model.js",
+      "function": "findActivosByUsuario",
+      "start": 55,
+      "end": 65,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/like.model.js",
+      "function": "toggle",
+      "start": 5,
+      "end": 68,
+      "mechanisms": [
+        "async_await",
+        "transaccion_sql"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/like.model.js",
+      "function": "hasLiked",
+      "start": 70,
+      "end": 84,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/like.model.js",
+      "function": "likedSet",
+      "start": 86,
+      "end": 102,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/notificacion.model.js",
+      "function": "create",
+      "start": 5,
+      "end": 49,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/notificacion.model.js",
+      "function": "findByUsuario",
+      "start": 51,
+      "end": 95,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/notificacion.model.js",
+      "function": "contarNoLeidas",
+      "start": 97,
+      "end": 106,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/notificacion.model.js",
+      "function": "marcarLeida",
+      "start": 108,
+      "end": 129,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/notificacion.model.js",
+      "function": "marcarTodasLeidas",
+      "start": 131,
+      "end": 140,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/notificacion.model.js",
+      "function": "eliminar",
+      "start": 142,
+      "end": 150,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/refresh-token.model.js",
+      "function": "getRefreshTokenStorageMode",
+      "start": 24,
+      "end": 51,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/refresh-token.model.js",
+      "function": "runRefreshTokenPersistence",
+      "start": 53,
+      "end": 59,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/refresh-token.model.js",
+      "function": "create",
+      "start": 66,
+      "end": 101,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/refresh-token.model.js",
+      "function": "findActiveByHash",
+      "start": 103,
+      "end": 141,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/refresh-token.model.js",
+      "function": "revokeByHash",
+      "start": 143,
+      "end": 166,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/refresh-token.model.js",
+      "function": "rotate",
+      "start": 168,
+      "end": 257,
+      "mechanisms": [
+        "async_await",
+        "transaccion_sql"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/refresh-token.model.js",
+      "function": "revokeAllForUser",
+      "start": 259,
+      "end": 281,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/reporte-entidad.model.js",
+      "function": "createAssignment",
+      "start": 93,
+      "end": 114,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/reporte-entidad.model.js",
+      "function": "bulkCreateAssignments",
+      "start": 116,
+      "end": 123,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/reporte-entidad.model.js",
+      "function": "findByReporte",
+      "start": 125,
+      "end": 139,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/reporte-entidad.model.js",
+      "function": "findByEntidad",
+      "start": 141,
+      "end": 179,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/reporte-entidad.model.js",
+      "function": "findOneByReporteAndEntidad",
+      "start": 181,
+      "end": 195,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/reporte-entidad.model.js",
+      "function": "findReporteAsignadoByEntidad",
+      "start": 197,
+      "end": 215,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/reporte-entidad.model.js",
+      "function": "updateEstadoAtencion",
+      "start": 217,
+      "end": 226,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/reporte-entidad.model.js",
+      "function": "removeAssignment",
+      "start": 228,
+      "end": 236,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/reporte.model.js",
+      "function": "findForExport",
+      "start": 28,
+      "end": 84,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/reporte.model.js",
+      "function": "update",
+      "start": 105,
+      "end": 133,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/reporte.model.js",
+      "function": "updateConfianzaEvidencia",
+      "start": 137,
+      "end": 146,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/reporte.model.js",
+      "function": "incrementarVistas",
+      "start": 151,
+      "end": 156,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/reporte.model.js",
+      "function": "registrarVistaUsuario",
+      "start": 158,
+      "end": 176,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/reporte.model.js",
+      "function": "remove",
+      "start": 181,
+      "end": 187,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/reporte.model.js",
+      "function": "getStats",
+      "start": 193,
+      "end": 209,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/reporte.model.js",
+      "function": "getStatsByCategoria",
+      "start": 212,
+      "end": 274,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/reporte.model.js",
+      "function": "getStatsTimeline",
+      "start": 277,
+      "end": 314,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/reporte.model.js",
+      "function": "getHeatmapPoints",
+      "start": 317,
+      "end": 343,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/reporte.model.js",
+      "function": "getStatsIA",
+      "start": 350,
+      "end": 412,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/reporte.model.js",
+      "function": "getZonasRiesgo",
+      "start": 414,
+      "end": 470,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/reporte.model.js",
+      "function": "getAlertasPredictivas",
+      "start": 472,
+      "end": 485,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "_optionalColumnSelect",
+      "start": 35,
+      "end": 39,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "_publicUserSelect",
+      "start": 41,
+      "end": 53,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "findByEmail",
+      "start": 56,
+      "end": 67,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "findById",
+      "start": 72,
+      "end": 83,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "findByIdWithDetails",
+      "start": 86,
+      "end": 106,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "findAll",
+      "start": 109,
+      "end": 154,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "countAll",
+      "start": 157,
+      "end": 185,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "create",
+      "start": 190,
+      "end": 206,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "updateUltimoAcceso",
+      "start": 210,
+      "end": 215,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "updatePerfil",
+      "start": 218,
+      "end": 231,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "updateAvatar",
+      "start": 233,
+      "end": 246,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "updatePassword",
+      "start": 249,
+      "end": 262,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "updateNotificationPreferences",
+      "start": 264,
+      "end": 281,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "setResetToken",
+      "start": 284,
+      "end": 293,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "findByResetToken",
+      "start": 296,
+      "end": 306,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "clearResetToken",
+      "start": 311,
+      "end": 320,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "setEmailVerificationToken",
+      "start": 323,
+      "end": 339,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "findByEmailVerificationToken",
+      "start": 342,
+      "end": 367,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "clearEmailVerificationToken",
+      "start": 370,
+      "end": 386,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "updateRol",
+      "start": 389,
+      "end": 411,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "findActiveByEntidad",
+      "start": 413,
+      "end": 430,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "updateActivo",
+      "start": 433,
+      "end": 446,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "getStats",
+      "start": 449,
+      "end": 473,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "remove",
+      "start": 476,
+      "end": 482,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "setOtp",
+      "start": 487,
+      "end": 498,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "clearOtp",
+      "start": 501,
+      "end": 512,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "findByOtpHash",
+      "start": 515,
+      "end": 526,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "incrementOtpAttempts",
+      "start": 529,
+      "end": 541,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "verifyEmail",
+      "start": 544,
+      "end": 561,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "getOtpLastRequest",
+      "start": 564,
+      "end": 577,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "updateOtpLastRequest",
+      "start": 580,
+      "end": 592,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "findByGoogleId",
+      "start": 597,
+      "end": 612,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "createFromGoogle",
+      "start": 615,
+      "end": 642,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "updateGoogleId",
+      "start": 645,
+      "end": 658,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "findByFacebookId",
+      "start": 661,
+      "end": 676,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "updateFacebookId",
+      "start": 678,
+      "end": 690,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/models/usuario.model.js",
+      "function": "createFromFacebook",
+      "start": 692,
+      "end": 718,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/administracion/adapters/inbound/http-admin.js",
+      "function": "createAdminHttp.requireSuperadmin",
+      "start": 83,
+      "end": 93,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/administracion/adapters/outbound/mysql-administracion.js",
+      "function": "createMysqlAdministracion.findState",
+      "start": 41,
+      "end": 52,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/administracion/adapters/outbound/mysql-administracion.js",
+      "function": "createMysqlAdministracion.list",
+      "start": 54,
+      "end": 61,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/administracion/adapters/outbound/mysql-administracion.js",
+      "function": "createMysqlAdministracion.count",
+      "start": 62,
+      "end": 67,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/administracion/adapters/outbound/mysql-administracion.js",
+      "function": "createMysqlAdministracion.aplicar",
+      "start": 72,
+      "end": 101,
+      "mechanisms": [
+        "async_await",
+        "transaccion_sql"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/administracion/adapters/outbound/mysql-administracion.js",
+      "function": "createMysqlAdministracion.isActive",
+      "start": 105,
+      "end": 108,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/administracion/adapters/outbound/mysql-administracion.js",
+      "function": "createMysqlAdministracion.list",
+      "start": 112,
+      "end": 122,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/administracion/adapters/outbound/mysql-alcance-reportes.js",
+      "function": "createMysqlAlcanceReportes.contexto",
+      "start": 3,
+      "end": 9,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/administracion/adapters/outbound/mysql-estadisticas.js",
+      "function": "createMysqlEstadisticas.leer",
+      "start": 3,
+      "end": 25,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/administracion/application/administrar-usuarios.js",
+      "function": "createAdministracion.listar",
+      "start": 22,
+      "end": 31,
+      "mechanisms": [
+        "async_await",
+        "promesas_independientes"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/administracion/application/administrar-usuarios.js",
+      "function": "createAdministracion.obtener",
+      "start": 33,
+      "end": 38,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/administracion/application/administrar-usuarios.js",
+      "function": "createAdministracion.cambiarRol",
+      "start": 40,
+      "end": 56,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/administracion/application/administrar-usuarios.js",
+      "function": "createAdministracion.cambiarEstado",
+      "start": 58,
+      "end": 71,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/administracion/application/administrar-usuarios.js",
+      "function": "createAdministracion.eliminar",
+      "start": 73,
+      "end": 82,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/administracion/application/controlar-alcance-reportes.js",
+      "function": "createAlcanceReportes.cargar",
+      "start": 6,
+      "end": 10,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/administracion/application/controlar-alcance-reportes.js",
+      "function": "createAlcanceReportes.reporte",
+      "start": 12,
+      "end": 22,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/administracion/application/controlar-alcance-reportes.js",
+      "function": "createAlcanceReportes.global",
+      "start": 23,
+      "end": 25,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/administracion/application/controlar-alcance-reportes.js",
+      "function": "createAlcanceReportes.entidad",
+      "start": 26,
+      "end": 28,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/identidad/adapters/outbound/admin-mfa.js",
+      "function": "createAdminMfa.verify",
+      "start": 29,
+      "end": 45,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/identidad/adapters/outbound/admin-mfa.js",
+      "function": "createAdminMfa.provision",
+      "start": 47,
+      "end": 59,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/identidad/adapters/outbound/mysql-session-reader.js",
+      "function": "createMysqlSessionReader.findState",
+      "start": 3,
+      "end": 6,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/identidad/adapters/outbound/mysql-session-reader.js",
+      "function": "createMysqlSessionReader.findActive",
+      "start": 7,
+      "end": 15,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/identidad/adapters/outbound/password-reset-store.js",
+      "function": "createPasswordResetStore.consume",
+      "start": 4,
+      "end": 18,
+      "mechanisms": [
+        "async_await",
+        "transaccion_sql"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/identidad/adapters/outbound/passwords.js",
+      "function": "hashPassword",
+      "start": 12,
+      "end": 15,
+      "mechanisms": [
+        "async_await",
+        "crypto_libuv"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/identidad/adapters/outbound/passwords.js",
+      "function": "verifyPassword",
+      "start": 16,
+      "end": 20,
+      "mechanisms": [
+        "async_await",
+        "crypto_libuv"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/identidad/adapters/outbound/session-limits.js",
+      "function": "createSessionLimits.check",
+      "start": 5,
+      "end": 19,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/identidad/application/seguridad.js",
+      "function": "createSeguridad.verificarAcceso",
+      "start": 8,
+      "end": 14,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/identidad/application/seguridad.js",
+      "function": "createSeguridad.iniciarSesion",
+      "start": 15,
+      "end": 24,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/identidad/application/seguridad.js",
+      "function": "createSeguridad.validarNuevaPassword",
+      "start": 25,
+      "end": 30,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/identidad-federada/adapters/outbound/mysql-cuentas-federadas.js",
+      "function": "createMysqlCuentasFederadas.findLinked",
+      "start": 15,
+      "end": 20,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/identidad-federada/adapters/outbound/mysql-cuentas-federadas.js",
+      "function": "createMysqlCuentasFederadas.createFederated",
+      "start": 22,
+      "end": 45,
+      "mechanisms": [
+        "async_await",
+        "transaccion_sql"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/identidad-federada/adapters/outbound/oidc-client.js",
+      "function": "createOidcClient.getJson",
+      "start": 21,
+      "end": 34,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/identidad-federada/adapters/outbound/oidc-client.js",
+      "function": "createOidcClient.config",
+      "start": 35,
+      "end": 38,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/identidad-federada/adapters/outbound/oidc-client.js",
+      "function": "createOidcClient.keyFor",
+      "start": 39,
+      "end": 48,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/identidad-federada/adapters/outbound/oidc-client.js",
+      "function": "createOidcClient.authorizationUrl",
+      "start": 51,
+      "end": 61,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/identidad-federada/adapters/outbound/oidc-client.js",
+      "function": "createOidcClient.exchangeCode",
+      "start": 62,
+      "end": 72,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/identidad-federada/adapters/outbound/oidc-client.js",
+      "function": "createOidcClient.verifyIdToken",
+      "start": 73,
+      "end": 91,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/identidad-federada/application/inicio-federado.js",
+      "function": "createInicioFederado.iniciar",
+      "start": 21,
+      "end": 25,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/identidad-federada/application/inicio-federado.js",
+      "function": "createInicioFederado.cancelar",
+      "start": 27,
+      "end": 30,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/identidad-federada/application/inicio-federado.js",
+      "function": "createInicioFederado.completar",
+      "start": 32,
+      "end": 54,
+      "mechanisms": [
+        "async_await",
+        "promesas_independientes"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/integracion/adapters/outbound/http-clients.js",
+      "function": "createInternalClient.request",
+      "start": 7,
+      "end": 31,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/integracion/adapters/outbound/mysql-snapshots.js",
+      "function": "createSnapshots.weekly",
+      "start": 3,
+      "end": 31,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/integracion/adapters/outbound/mysql-snapshots.js",
+      "function": "createSnapshots.risk",
+      "start": 32,
+      "end": 40,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/integracion/adapters/outbound/mysql-snapshots.js",
+      "function": "createSnapshots.authorizedReport",
+      "start": 41,
+      "end": 52,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/integracion/adapters/outbound/outbox.js",
+      "function": "createOutbox.drain",
+      "start": 5,
+      "end": 41,
+      "mechanisms": [
+        "async_await",
+        "promesas_independientes",
+        "bloqueo_mysql_y_lote_acotado"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/integracion/application/machine-learning.js",
+      "function": "createMachineLearning.train",
+      "start": 16,
+      "end": 27,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/integracion/application/machine-learning.js",
+      "function": "createMachineLearning.forecast",
+      "start": 32,
+      "end": 41,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/integracion/application/operaciones.js",
+      "function": "createOperaciones.risk",
+      "start": 9,
+      "end": 22,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/integracion/application/operaciones.js",
+      "function": "createOperaciones.history",
+      "start": 23,
+      "end": 27,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/moderacion/adapters/outbound/puentes.js",
+      "function": "createPuertosModeracion.activaDelUsuario",
+      "start": 5,
+      "end": 9,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/reportes-creacion/adapters/outbound/cloudinary-evidence-storage.js",
+      "function": "createEvidenceStorage.uploadEvidenceToCloudinary",
+      "start": 24,
+      "end": 56,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/reportes-creacion/adapters/outbound/cloudinary-evidence-storage.js",
+      "function": "createEvidenceStorage.cleanupCloudinaryUploads",
+      "start": 58,
+      "end": 66,
+      "mechanisms": [
+        "async_await",
+        "promesas_independientes"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/reportes-creacion/adapters/outbound/mysql-reporte-writer.js",
+      "function": "createMysqlReporteWriter.create",
+      "start": 5,
+      "end": 58,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/reportes-creacion/adapters/outbound/mysql-reporte-writer.js",
+      "function": "createMysqlReporteWriter.updateIaAnalysis",
+      "start": 60,
+      "end": 74,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/reportes-creacion/application/crear-reporte.js",
+      "function": "createCrearReporte.rollbackCreatedReporte",
+      "start": 5,
+      "end": 16,
+      "mechanisms": [
+        "async_await",
+        "promesas_independientes"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/reportes-lectura/adapters/inbound/express-controller.js",
+      "function": "createReportesControllers.getReportes",
+      "start": 13,
+      "end": 16,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/reportes-lectura/adapters/inbound/express-controller.js",
+      "function": "createReportesControllers.getMisReportes",
+      "start": 17,
+      "end": 20,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/reportes-lectura/adapters/inbound/express-controller.js",
+      "function": "createReportesControllers.getReporteById",
+      "start": 21,
+      "end": 28,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/reportes-lectura/adapters/inbound/express-controller.js",
+      "function": "createReportesControllers.getTrendingReportes",
+      "start": 29,
+      "end": 32,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/reportes-lectura/adapters/outbound/legacy-view-recorder.js",
+      "function": "createLegacyViewRecorder.record",
+      "start": 5,
+      "end": 13,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/reportes-lectura/adapters/outbound/mysql-reportes-reader.js",
+      "function": "createMysqlReportesReader.findAll",
+      "start": 49,
+      "end": 84,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/reportes-lectura/adapters/outbound/mysql-reportes-reader.js",
+      "function": "createMysqlReportesReader.countAll",
+      "start": 86,
+      "end": 107,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/reportes-lectura/adapters/outbound/mysql-reportes-reader.js",
+      "function": "createMysqlReportesReader.findById",
+      "start": 109,
+      "end": 126,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/reportes-lectura/adapters/outbound/mysql-reportes-reader.js",
+      "function": "createMysqlReportesReader.findByUsuario",
+      "start": 128,
+      "end": 153,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/reportes-lectura/adapters/outbound/mysql-reportes-reader.js",
+      "function": "createMysqlReportesReader.countByUsuario",
+      "start": 155,
+      "end": 165,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/reportes-lectura/adapters/outbound/mysql-reportes-reader.js",
+      "function": "createMysqlReportesReader.findTrending",
+      "start": 167,
+      "end": 188,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/reportes-lectura/application/consultar-reportes.js",
+      "function": "createConsultasReportes.entityId",
+      "start": 9,
+      "end": 16,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/reportes-lectura/application/consultar-reportes.js",
+      "function": "createConsultasReportes.enrich",
+      "start": 17,
+      "end": 21,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/reportes-lectura/application/consultar-reportes.js",
+      "function": "createConsultasReportes.listar",
+      "start": 23,
+      "end": 36,
+      "mechanisms": [
+        "async_await",
+        "promesas_independientes"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/reportes-lectura/application/consultar-reportes.js",
+      "function": "createConsultasReportes.propios",
+      "start": 37,
+      "end": 45,
+      "mechanisms": [
+        "async_await",
+        "promesas_independientes"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/reportes-lectura/application/consultar-reportes.js",
+      "function": "createConsultasReportes.detalle",
+      "start": 46,
+      "end": 58,
+      "mechanisms": [
+        "async_await",
+        "promesas_independientes"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/reportes-lectura/application/consultar-reportes.js",
+      "function": "createConsultasReportes.tendencias",
+      "start": 59,
+      "end": 62,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/zonas-riesgo/adapters/outbound/mysql-reporte-reader.js",
+      "function": "createMysqlReporteReader.findParaPrediccion",
+      "start": 5,
+      "end": 43,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/zonas-riesgo/adapters/outbound/redis-cache.js",
+      "function": "createRedisCache.operation",
+      "start": 13,
+      "end": 23,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/zonas-riesgo/adapters/outbound/redis-cache.js",
+      "function": "createRedisCache.getRevision",
+      "start": 25,
+      "end": 28,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/zonas-riesgo/adapters/outbound/redis-cache.js",
+      "function": "createRedisCache.get",
+      "start": 29,
+      "end": 36,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/modules/zonas-riesgo/adapters/outbound/redis-cache.js",
+      "function": "createRedisCache.set",
+      "start": 37,
+      "end": 40,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/server.js",
+      "function": "startServer",
+      "start": 13,
+      "end": 32,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/alerta-entidad.service.js",
+      "function": "crearAlertaDesdeAsignacionReporte",
+      "start": 55,
+      "end": 67,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/alerta-entidad.service.js",
+      "function": "crearAlertasDesdeAsignacionesReporte",
+      "start": 69,
+      "end": 80,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/asignacion-entidades.service.js",
+      "function": "notificarUsuariosEntidad",
+      "start": 246,
+      "end": 263,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/asignacion-entidades.service.js",
+      "function": "asignarEntidadesAReporte",
+      "start": 265,
+      "end": 308,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/bounded-mail-queue.js",
+      "function": "createBoundedMailQueue.drain",
+      "start": 6,
+      "end": 18,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/bounded-mail-queue.js",
+      "function": "createBoundedMailQueue.settled",
+      "start": 26,
+      "end": 26,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/chatbot-context.js",
+      "function": "construirContextoChatbot",
+      "start": 12,
+      "end": 43,
+      "mechanisms": [
+        "async_await",
+        "promesas_independientes"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/chatbot.service.js",
+      "function": "fetchJson",
+      "start": 39,
+      "end": 47,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/chatbot.service.js",
+      "function": "tryGroq",
+      "start": 49,
+      "end": 70,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/chatbot.service.js",
+      "function": "tryGemini",
+      "start": 72,
+      "end": 91,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/chatbot.service.js",
+      "function": "generarRespuestaChatbot",
+      "start": 93,
+      "end": 115,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/clasificacion.service.js",
+      "function": "callVisionModel",
+      "start": 99,
+      "end": 138,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/clasificacion.service.js",
+      "function": "clasificarImagen",
+      "start": 153,
+      "end": 219,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/clasificacion.service.js",
+      "function": "sugerirContenidoDesdeImagen",
+      "start": 221,
+      "end": 263,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/email.service.js",
+      "function": "getTransporter",
+      "start": 12,
+      "end": 25,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/email.service.js",
+      "function": "enviarCorreo",
+      "start": 191,
+      "end": 207,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/email.service.js",
+      "function": "verificarConexionSmtp",
+      "start": 209,
+      "end": 212,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/email.service.js",
+      "function": "enviarCorreoBienvenida",
+      "start": 214,
+      "end": 223,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/evidencia-score.service.js",
+      "function": "readExif",
+      "start": 33,
+      "end": 51,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/evidencia-score.service.js",
+      "function": "scoreFile",
+      "start": 76,
+      "end": 134,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/evidencia-score.service.js",
+      "function": "calcularScoreEvidencias",
+      "start": 136,
+      "end": 169,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/facebook-oauth.service.js",
+      "function": "safeJson",
+      "start": 17,
+      "end": 25,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/facebook-oauth.service.js",
+      "function": "exchangeFacebookCodeForToken",
+      "start": 82,
+      "end": 145,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/facebook-oauth.service.js",
+      "function": "getFacebookUserInfo",
+      "start": 147,
+      "end": 207,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/fcm.service.js",
+      "function": "getMessaging",
+      "start": 45,
+      "end": 88,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/fcm.service.js",
+      "function": "enviarPush",
+      "start": 99,
+      "end": 147,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/google-oauth.service.js",
+      "function": "verifyGoogleToken",
+      "start": 25,
+      "end": 50,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/google-oauth.service.js",
+      "function": "exchangeCodeForTokens",
+      "start": 52,
+      "end": 68,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/google-oauth.service.js",
+      "function": "getGoogleUserInfo",
+      "start": 70,
+      "end": 102,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Express",
+      "file": "apps/backend/src/services/prediccion.service.js",
+      "function": "calcularAlertasPredictivas",
+      "start": 87,
+      "end": 135,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/jobs.py",
+      "function": "TrainingJobs.__init__",
+      "start": 19,
+      "end": 23,
+      "mechanisms": [
+        "bloqueo_jobs"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/jobs.py",
+      "function": "TrainingJobs.initialize",
+      "start": 25,
+      "end": 36,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/jobs.py",
+      "function": "TrainingJobs.find",
+      "start": 38,
+      "end": 42,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/jobs.py",
+      "function": "TrainingJobs.submit",
+      "start": 44,
+      "end": 64,
+      "mechanisms": [
+        "async_await",
+        "concurrencia_async"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/jobs.py",
+      "function": "TrainingJobs._run",
+      "start": 66,
+      "end": 86,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/jobs.py",
+      "function": "TrainingJobs._run.stage",
+      "start": 69,
+      "end": 70,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/jobs.py",
+      "function": "TrainingJobs.listing",
+      "start": 88,
+      "end": 91,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/jobs.py",
+      "function": "TrainingJobs.close",
+      "start": 93,
+      "end": 96,
+      "mechanisms": [
+        "async_await",
+        "concurrencia_async"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/main.py",
+      "function": "BodyLimit.__call__",
+      "start": 38,
+      "end": 61,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/main.py",
+      "function": "BodyLimit.__call__.replay",
+      "start": 54,
+      "end": 59,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/main.py",
+      "function": "create_app.lifespan",
+      "start": 68,
+      "end": 90,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/main.py",
+      "function": "create_app.ready",
+      "start": 132,
+      "end": 136,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/main.py",
+      "function": "create_app.execute",
+      "start": 142,
+      "end": 182,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/main.py",
+      "function": "create_app.risk",
+      "start": 185,
+      "end": 186,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/main.py",
+      "function": "create_app.training",
+      "start": 189,
+      "end": 190,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/main.py",
+      "function": "create_app.submit_training",
+      "start": 193,
+      "end": 195,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/main.py",
+      "function": "create_app.submit_demo",
+      "start": 198,
+      "end": 201,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/main.py",
+      "function": "create_app.list_jobs",
+      "start": 204,
+      "end": 205,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/main.py",
+      "function": "create_app.get_job",
+      "start": 208,
+      "end": 209,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/main.py",
+      "function": "create_app.model_snapshot",
+      "start": 212,
+      "end": 216,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/main.py",
+      "function": "create_app.model_summary",
+      "start": 219,
+      "end": 220,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/main.py",
+      "function": "create_app.forecast",
+      "start": 223,
+      "end": 224,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/main.py",
+      "function": "create_app.get_run",
+      "start": 227,
+      "end": 231,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/main.py",
+      "function": "create_app.list_runs",
+      "start": 234,
+      "end": 240,
+      "mechanisms": [
+        "async_await",
+        "concurrencia_async"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/repository.py",
+      "function": "RunRepository.initialize",
+      "start": 12,
+      "end": 24,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/repository.py",
+      "function": "RunRepository.find",
+      "start": 26,
+      "end": 27,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/repository.py",
+      "function": "RunRepository.replay",
+      "start": 29,
+      "end": 33,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/repository.py",
+      "function": "RunRepository.save",
+      "start": 35,
+      "end": 44,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/repository.py",
+      "function": "RunRepository.listing",
+      "start": 46,
+      "end": 50,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/repository.py",
+      "function": "RunRepository.summary",
+      "start": 52,
+      "end": 63,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/runtime.py",
+      "function": "ComputeRuntime.__init__",
+      "start": 15,
+      "end": 21,
+      "mechanisms": [
+        "pool_procesos_configuracion",
+        "proteccion_capacidad"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/runtime.py",
+      "function": "ComputeRuntime.warmup",
+      "start": 23,
+      "end": 30,
+      "mechanisms": [
+        "async_await",
+        "grupo_cpu_coordinado"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/runtime.py",
+      "function": "ComputeRuntime.execute_many",
+      "start": 32,
+      "end": 72,
+      "mechanisms": [
+        "async_await",
+        "concurrencia_async",
+        "proteccion_capacidad"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/runtime.py",
+      "function": "ComputeRuntime.execute_many.group",
+      "start": 41,
+      "end": 54,
+      "mechanisms": [
+        "async_await",
+        "envio_a_procesos",
+        "concurrencia_async"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/runtime.py",
+      "function": "ComputeRuntime.execute_many.finished",
+      "start": 58,
+      "end": 61,
+      "mechanisms": [
+        "proteccion_capacidad"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/runtime.py",
+      "function": "ComputeRuntime.execute",
+      "start": 74,
+      "end": 104,
+      "mechanisms": [
+        "async_await",
+        "envio_a_procesos",
+        "proteccion_capacidad"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/runtime.py",
+      "function": "ComputeRuntime.execute.finished",
+      "start": 89,
+      "end": 93,
+      "mechanisms": [
+        "proteccion_capacidad"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/training.py",
+      "function": "fit_candidate_block",
+      "start": 61,
+      "end": 76,
+      "mechanisms": [
+        "calculo_ml_distribuido"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/training.py",
+      "function": "train_parallel",
+      "start": 128,
+      "end": 145,
+      "mechanisms": [
+        "async_await",
+        "grupo_cpu_coordinado"
+      ]
+    },
+    {
+      "backend": "FastAPI",
+      "file": "apps/analytics/greenalert_analytics/training.py",
+      "function": "train_parallel.progress",
+      "start": 130,
+      "end": 132,
+      "mechanisms": [
+        "async_await"
+      ]
+    },
+    {
+      "backend": "Spring Boot",
+      "file": "apps/events/src/main/java/org/greenalert/events/adapter/CassandraEventStore.java",
+      "function": "CassandraEventStore.save",
+      "start": 26,
+      "end": 40,
+      "mechanisms": [
+        "cas_cassandra_lwt"
+      ]
+    },
+    {
+      "backend": "Spring Boot",
+      "file": "apps/events/src/main/java/org/greenalert/events/application/EventService.java",
+      "function": "EventService.register",
+      "start": 31,
+      "end": 46,
+      "mechanisms": [
+        "atomicos",
+        "exclusion_mutua"
+      ]
+    },
+    {
+      "backend": "Spring Boot",
+      "file": "apps/events/src/main/java/org/greenalert/events/application/EventService.java",
+      "function": "EventService.batch",
+      "start": 47,
+      "end": 64,
+      "mechanisms": [
+        "coordinacion_futuros",
+        "envio_pool_hilos"
+      ]
+    },
+    {
+      "backend": "Spring Boot",
+      "file": "apps/events/src/main/java/org/greenalert/events/application/EventService.java",
+      "function": "EventService.reconcile",
+      "start": 65,
+      "end": 76,
+      "mechanisms": [
+        "exclusion_mutua"
+      ]
+    },
+    {
+      "backend": "Spring Boot",
+      "file": "apps/events/src/main/java/org/greenalert/events/config/Infrastructure.java",
+      "function": "Infrastructure.cassandraSession",
+      "start": 16,
+      "end": 31,
+      "mechanisms": [
+        "hilos_driver_configuracion"
+      ]
+    },
+    {
+      "backend": "Spring Boot",
+      "file": "apps/events/src/main/java/org/greenalert/events/config/Infrastructure.java",
+      "function": "Infrastructure.eventExecutor",
+      "start": 33,
+      "end": 43,
+      "mechanisms": [
+        "pool_hilos_configuracion"
+      ]
+    }
+  ]
+}

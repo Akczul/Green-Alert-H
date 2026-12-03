@@ -1,0 +1,188 @@
+{
+  "codeCommit": "e38460a30655e063e219deec6df78539ce15b4a4",
+  "measuredBeforePause": true,
+  "algorithm": "StandardScaler + Ridge; CV temporal expansiva de alpha",
+  "version": "weekly-count-ridge-temporal-v2",
+  "cases": [
+    {
+      "source_kind": "synthetic",
+      "seed": 20261124,
+      "weeks": 104,
+      "zones": 4,
+      "records": 416,
+      "fit_samples": 400,
+      "cv_fits": 12,
+      "final_fits": 2,
+      "workers": 2,
+      "repetitions": 3,
+      "sequential_median_seconds": 0.04715740399842616,
+      "parallel_median_seconds": 0.0425212729969644,
+      "speedup": 1.1090308609009127,
+      "parallel_extra_wall_seconds": -0.004636131001461763,
+      "equivalent": true,
+      "tolerance": "igualdad exacta de todo el artefacto determinista",
+      "dataset_sha256": "392c4c794a85ed27153337f0077f12ff3594de039c0f6ff8a57532099234bd6a",
+      "repeats": [
+        {
+          "order": "sequential-first",
+          "sequential": {
+            "wall_seconds": 0.07186333499703323,
+            "cpu_seconds_parent_and_children": 0.08000000000000007,
+            "peak_rss_sum_mib": 407.91796875,
+            "cpu_core_equivalents": 1.1132241497462196
+          },
+          "parallel": {
+            "wall_seconds": 0.0425212729969644,
+            "cpu_seconds_parent_and_children": 0.08000000000000007,
+            "peak_rss_sum_mib": 408.23828125,
+            "cpu_core_equivalents": 1.881411217526608
+          },
+          "algorithm_overlap_seconds": 0.025165784,
+          "worker_pids": [
+            9,
+            12
+          ],
+          "result_sha256": "94cb9935dde077b35efec717ffcd16a9881c667dcd83411285f8c66fb338581c"
+        },
+        {
+          "order": "parallel-first",
+          "sequential": {
+            "wall_seconds": 0.04715740399842616,
+            "cpu_seconds_parent_and_children": 0.04999999999999982,
+            "peak_rss_sum_mib": 415.390625,
+            "cpu_core_equivalents": 1.0602788907054452
+          },
+          "parallel": {
+            "wall_seconds": 0.12393030200473731,
+            "cpu_seconds_parent_and_children": 0.16000000000000014,
+            "peak_rss_sum_mib": 415.32421875,
+            "cpu_core_equivalents": 1.2910482538312869
+          },
+          "algorithm_overlap_seconds": 0.015770508,
+          "worker_pids": [
+            9,
+            12
+          ],
+          "result_sha256": "94cb9935dde077b35efec717ffcd16a9881c667dcd83411285f8c66fb338581c"
+        },
+        {
+          "order": "sequential-first",
+          "sequential": {
+            "wall_seconds": 0.04549571399547858,
+            "cpu_seconds_parent_and_children": 0.040000000000000924,
+            "peak_rss_sum_mib": 415.39453125,
+            "cpu_core_equivalents": 0.8792036982643282
+          },
+          "parallel": {
+            "wall_seconds": 0.03314449900062755,
+            "cpu_seconds_parent_and_children": 0.049999999999998934,
+            "peak_rss_sum_mib": 415.42578125,
+            "cpu_core_equivalents": 1.508545958080472
+          },
+          "algorithm_overlap_seconds": 0.017182069,
+          "worker_pids": [
+            9,
+            12
+          ],
+          "result_sha256": "94cb9935dde077b35efec717ffcd16a9881c667dcd83411285f8c66fb338581c"
+        }
+      ]
+    },
+    {
+      "source_kind": "synthetic",
+      "seed": 20261124,
+      "weeks": 520,
+      "zones": 100,
+      "records": 52000,
+      "fit_samples": 51600,
+      "cv_fits": 12,
+      "final_fits": 2,
+      "workers": 2,
+      "repetitions": 3,
+      "sequential_median_seconds": 2.1837837400016724,
+      "parallel_median_seconds": 3.199173182998493,
+      "speedup": 0.6826087914236875,
+      "parallel_extra_wall_seconds": 1.0153894429968204,
+      "equivalent": true,
+      "tolerance": "igualdad exacta de todo el artefacto determinista",
+      "dataset_sha256": "d13dd7139d83e971a3aa87d4c184747121c000135c8c218dd24387d105b40b7d",
+      "repeats": [
+        {
+          "order": "sequential-first",
+          "sequential": {
+            "wall_seconds": 2.535777154000243,
+            "cpu_seconds_parent_and_children": 2.610000000000001,
+            "peak_rss_sum_mib": 743.22265625,
+            "cpu_core_equivalents": 1.0292702558198656
+          },
+          "parallel": {
+            "wall_seconds": 3.0211461979997694,
+            "cpu_seconds_parent_and_children": 3.7799999999999976,
+            "peak_rss_sum_mib": 836.0703125,
+            "cpu_core_equivalents": 1.251180761296043
+          },
+          "algorithm_overlap_seconds": 0.159105482,
+          "worker_pids": [
+            9,
+            12
+          ],
+          "result_sha256": "7ed995dc66d958faef09d8152c3def6b3c44f92bc26fc457d028cc03cf73fb9e"
+        },
+        {
+          "order": "parallel-first",
+          "sequential": {
+            "wall_seconds": 2.097813665001013,
+            "cpu_seconds_parent_and_children": 2.1799999999999997,
+            "peak_rss_sum_mib": 748.734375,
+            "cpu_core_equivalents": 1.0391771377840402
+          },
+          "parallel": {
+            "wall_seconds": 3.199173182998493,
+            "cpu_seconds_parent_and_children": 3.990000000000002,
+            "peak_rss_sum_mib": 836.0859375,
+            "cpu_core_equivalents": 1.2471972512161065
+          },
+          "algorithm_overlap_seconds": 0.219068525,
+          "worker_pids": [
+            9,
+            12
+          ],
+          "result_sha256": "7ed995dc66d958faef09d8152c3def6b3c44f92bc26fc457d028cc03cf73fb9e"
+        },
+        {
+          "order": "sequential-first",
+          "sequential": {
+            "wall_seconds": 2.1837837400016724,
+            "cpu_seconds_parent_and_children": 2.2799999999999976,
+            "peak_rss_sum_mib": 751.7421875,
+            "cpu_core_equivalents": 1.044059426872668
+          },
+          "parallel": {
+            "wall_seconds": 3.5034155390021624,
+            "cpu_seconds_parent_and_children": 4.420000000000002,
+            "peak_rss_sum_mib": 839.33203125,
+            "cpu_core_equivalents": 1.2616259620915249
+          },
+          "algorithm_overlap_seconds": 0,
+          "worker_pids": [
+            9,
+            12
+          ],
+          "result_sha256": "7ed995dc66d958faef09d8152c3def6b3c44f92bc26fc457d028cc03cf73fb9e"
+        }
+      ]
+    }
+  ],
+  "pool_startup_seconds": 2.372020638998947,
+  "worker_pids": [
+    9,
+    12
+  ],
+  "python": "3.12.16",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+  "host_logical_cpus": 8,
+  "cpu_quota": "200000 100000",
+  "memory_limit_bytes": "1610612736",
+  "blas_threads": 1,
+  "notes": "Contenedor aislado sin red, pool caliente. Incluye preparación, serialización, coordinación, evaluación y ajuste final. RSS sumado puede contar memoria compartida. La aceleración no se presupone."
+}

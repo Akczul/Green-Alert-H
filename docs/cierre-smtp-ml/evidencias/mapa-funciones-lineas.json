@@ -1,0 +1,262 @@
+[
+  {
+    "title": "Visualización React",
+    "file": "D:/Green Alerts/apps/frontend/src/components/dashboard/MachineLearningPanel.jsx",
+    "function": "MachineLearningPanel",
+    "start": 11,
+    "end": 113,
+    "test": "apps/frontend/src/components/dashboard/MachineLearningPanel.test.jsx; ml-react-navegador.json",
+    "demo": "Entrenar, estimar cuatro semanas, recargar y recuperar el modelo del historial.",
+    "codeCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419"
+  },
+  {
+    "title": "Enlace privado de recuperación",
+    "file": "D:/Green Alerts/apps/frontend/src/pages/ResetPassword.jsx",
+    "function": "ResetPassword",
+    "start": 44,
+    "end": 201,
+    "test": "apps/frontend/src/pages/ResetPassword.test.jsx",
+    "demo": "Abrir el correo en este PC y realizar personalmente el cambio; no compartir el enlace.",
+    "codeCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419"
+  },
+  {
+    "title": "SMTP seguro",
+    "file": "D:/Green Alerts/apps/backend/src/services/email.service.js",
+    "function": "smtpOptions",
+    "start": 5,
+    "end": 10,
+    "test": "apps/backend/tests/unit/smtp-reset-security.test.js",
+    "demo": "Ejecutar verificar-smtp.mjs con destinatario privado autorizado.",
+    "codeCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419"
+  },
+  {
+    "title": "Solicitud de recuperación",
+    "file": "D:/Green Alerts/apps/backend/src/controllers/auth.controller.js",
+    "function": "forgotPassword",
+    "start": 776,
+    "end": 825,
+    "test": "apps/backend/tests/unit/smtp-reset-security.test.js",
+    "demo": "Solicitar desde Olvidé mi contraseña; no mostrar el enlace privado.",
+    "codeCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419"
+  },
+  {
+    "title": "Consumo de token y sesiones",
+    "file": "D:/Green Alerts/apps/backend/src/modules/identidad/adapters/outbound/password-reset-store.js",
+    "function": "createPasswordResetStore.consume",
+    "start": 4,
+    "end": 18,
+    "test": "scripts/validate-closure-sql.mjs",
+    "demo": "Dos solicitudes concurrentes en MySQL temporal: exactamente una gana.",
+    "codeCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419"
+  },
+  {
+    "title": "Extracción semanal",
+    "file": "D:/Green Alerts/apps/backend/src/modules/integracion/adapters/outbound/mysql-snapshots.js",
+    "function": "createSnapshots.weekly",
+    "start": 3,
+    "end": 31,
+    "test": "scripts/validate-closure-sql.mjs",
+    "demo": "Comparar el historial disponible con el mínimo; no rellenar años ficticios.",
+    "codeCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419"
+  },
+  {
+    "title": "Autorización del entrenamiento",
+    "file": "D:/Green Alerts/apps/backend/src/modules/integracion/application/machine-learning.js",
+    "function": "createMachineLearning.train",
+    "start": 16,
+    "end": 27,
+    "test": "apps/backend/tests/unit/machine-learning.test.js",
+    "demo": "Demo admin: sintético funciona y MySQL global devuelve 403.",
+    "codeCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419"
+  },
+  {
+    "title": "Preparación ML",
+    "file": "D:/Green Alerts/apps/analytics/greenalert_analytics/training.py",
+    "function": "prepare_training",
+    "start": 21,
+    "end": 53,
+    "test": "apps/analytics/tests/test_ml.py",
+    "demo": "Mostrar folds, hash del dataset y que alterar el último objetivo no cambia alpha elegido.",
+    "codeCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419"
+  },
+  {
+    "title": "Cálculo ML paralelo",
+    "file": "D:/Green Alerts/apps/analytics/greenalert_analytics/training.py",
+    "function": "fit_candidate_block",
+    "start": 61,
+    "end": 76,
+    "test": "apps/analytics/tests/test_ml.py; apps/analytics/scripts/benchmark_ml.py",
+    "demo": "Mostrar dos PIDs, intervalos solapados y resultados idénticos del benchmark.",
+    "codeCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419"
+  },
+  {
+    "title": "Coordinación ML",
+    "file": "D:/Green Alerts/apps/analytics/greenalert_analytics/training.py",
+    "function": "train_parallel",
+    "start": 128,
+    "end": 145,
+    "test": "apps/analytics/tests/test_ml.py",
+    "demo": "Abrir Cómo se entrenó: 12 ajustes y dos procesos.",
+    "codeCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419"
+  },
+  {
+    "title": "Evaluación y persistencia del modelo",
+    "file": "D:/Green Alerts/apps/analytics/greenalert_analytics/training.py",
+    "function": "finalize_training",
+    "start": 79,
+    "end": 113,
+    "test": "apps/analytics/tests/test_ml.py",
+    "demo": "Leer métricas recibidas en React; R² no es porcentaje de aciertos.",
+    "codeCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419"
+  },
+  {
+    "title": "Referencia secuencial",
+    "file": "D:/Green Alerts/apps/analytics/greenalert_analytics/training.py",
+    "function": "train_sequential",
+    "start": 116,
+    "end": 119,
+    "test": "apps/analytics/scripts/benchmark_ml.py",
+    "demo": "Mostrar ambas medianas, incluyendo el caso grande más lento.",
+    "codeCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419"
+  },
+  {
+    "title": "Predicción",
+    "file": "D:/Green Alerts/apps/analytics/greenalert_analytics/ml.py",
+    "function": "forecast_job",
+    "start": 26,
+    "end": 51,
+    "test": "apps/analytics/tests/test_ml.py; tests/test_http.py",
+    "demo": "Elegir cuatro semanas en React y mostrar dieciséis filas sintéticas.",
+    "codeCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419"
+  },
+  {
+    "title": "Capacidad CPU y errores",
+    "file": "D:/Green Alerts/apps/analytics/greenalert_analytics/runtime.py",
+    "function": "ComputeRuntime.execute_many",
+    "start": 32,
+    "end": 72,
+    "test": "apps/analytics/tests/test_runtime.py; tests/test_ml.py",
+    "demo": "Mostrar el test de timeout/capacidad y configuración Docker de dos workers.",
+    "codeCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419"
+  },
+  {
+    "title": "Trabajos en segundo plano",
+    "file": "D:/Green Alerts/apps/analytics/greenalert_analytics/jobs.py",
+    "function": "TrainingJobs.submit",
+    "start": 44,
+    "end": 64,
+    "test": "apps/analytics/tests/test_jobs.py; tests/test_http.py",
+    "demo": "Entrenar y consultar estado/historial desde React.",
+    "codeCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419"
+  },
+  {
+    "title": "Recuperación de trabajos",
+    "file": "D:/Green Alerts/apps/analytics/greenalert_analytics/jobs.py",
+    "function": "TrainingJobs.initialize",
+    "start": 25,
+    "end": 36,
+    "test": "apps/analytics/tests/test_jobs.py",
+    "demo": "Mostrar ambos casos del test de recuperación.",
+    "codeCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419"
+  },
+  {
+    "title": "Pipeline MongoDB",
+    "file": "D:/Green Alerts/apps/analytics/greenalert_analytics/repository.py",
+    "function": "RunRepository.summary",
+    "start": 52,
+    "end": 63,
+    "test": "apps/analytics/tests/test_http.py",
+    "demo": "Abrir Historial y comparación; contrastar el promedio con Mongo real.",
+    "codeCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419"
+  },
+  {
+    "title": "Outbox concurrente",
+    "file": "D:/Green Alerts/apps/backend/src/modules/integracion/adapters/outbound/outbox.js",
+    "function": "createOutbox.drain",
+    "start": 5,
+    "end": 41,
+    "test": "scripts/validate-closure-sql.mjs --events-real",
+    "demo": "Mostrar ACK perdido, segundo intento created=false y una fila de historial.",
+    "codeCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419"
+  },
+  {
+    "title": "Idempotencia Cassandra",
+    "file": "D:/Green Alerts/apps/events/src/main/java/org/greenalert/events/adapter/CassandraEventStore.java",
+    "function": "CassandraEventStore.save",
+    "start": 26,
+    "end": 40,
+    "test": "apps/backend/scripts/verificar-pipeline-eventos.mjs",
+    "demo": "Repetir los mismos IDs; cambiar contenido devuelve 409.",
+    "codeCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419"
+  },
+  {
+    "title": "Pool de hilos Spring",
+    "file": "D:/Green Alerts/apps/events/src/main/java/org/greenalert/events/config/Infrastructure.java",
+    "function": "Infrastructure.eventExecutor",
+    "start": 33,
+    "end": 43,
+    "test": "apps/events/evidence/resultado-real.json; pruebas Java actuales",
+    "demo": "Mostrar workers=4 y queueCapacity=128, diferenciándolo de los procesos Python.",
+    "codeCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419"
+  },
+  {
+    "title": "Procesamiento de lotes Spring",
+    "file": "D:/Green Alerts/apps/events/src/main/java/org/greenalert/events/application/EventService.java",
+    "function": "EventService.batch",
+    "start": 47,
+    "end": 64,
+    "test": "apps/events/src/test; docs/cierre-smtp-ml/evidencias/benchmark-spring.json",
+    "demo": "Mostrar replay actual: 48,931 ms secuencial / 23,752 ms concurrente, tres repeticiones y cero eventos nuevos.",
+    "codeCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419"
+  },
+  {
+    "title": "Control de concurrencia de eventos",
+    "file": "D:/Green Alerts/apps/events/src/main/java/org/greenalert/events/application/EventService.java",
+    "function": "EventService.register",
+    "start": 31,
+    "end": 46,
+    "test": "apps/events/src/test; scripts/validate-closure-sql.mjs --events-real",
+    "demo": "Mostrar rechazo/reintento al reconciliar y conservación del eventId.",
+    "codeCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419"
+  },
+  {
+    "title": "Reconciliación explícita",
+    "file": "D:/Green Alerts/apps/events/src/main/java/org/greenalert/events/application/EventService.java",
+    "function": "EventService.reconcile",
+    "start": 65,
+    "end": 76,
+    "test": "apps/events/src/test/java/org/greenalert/events/application/ReconciliationTest.java",
+    "demo": "Reconciliar el día sintético y contrastar resultados.",
+    "codeCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419"
+  },
+  {
+    "title": "Ingestión Druid",
+    "file": "D:/Green Alerts/apps/events/src/main/java/org/greenalert/events/adapter/DruidAnalytics.java",
+    "function": "DruidAnalytics.replace",
+    "start": 24,
+    "end": 62,
+    "test": "apps/events/src/test/java/org/greenalert/events/adapter/DruidAnalyticsTest.java",
+    "demo": "Mostrar task SUCCESS y conteos exactos después de dos reconciliaciones.",
+    "codeCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419"
+  },
+  {
+    "title": "Visibilidad después de publicar",
+    "file": "D:/Green Alerts/apps/events/src/main/java/org/greenalert/events/adapter/DruidAnalytics.java",
+    "function": "DruidAnalytics.awaitVisible",
+    "start": 64,
+    "end": 80,
+    "test": "DruidAnalyticsTest.reconciliacionEsperaHastaQueElSnapshotNuevoSeaConsultable; cierre-outbox-visible-final.log",
+    "demo": "Mostrar la regresión que devuelve un conteo viejo antes del nuevo.",
+    "codeCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419"
+  },
+  {
+    "title": "Consulta de indicadores",
+    "file": "D:/Green Alerts/apps/events/src/main/java/org/greenalert/events/adapter/DruidAnalytics.java",
+    "function": "DruidAnalytics.indicators",
+    "start": 82,
+    "end": 94,
+    "test": "apps/backend/scripts/diagnosticar-indicadores.mjs",
+    "demo": "Comparar consulta directa y la misma consulta a través de Spring.",
+    "codeCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419"
+  }
+]

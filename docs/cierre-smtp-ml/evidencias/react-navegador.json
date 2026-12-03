@@ -1,0 +1,26 @@
+{
+  "dateLocal": "2026-12-02",
+  "type": "prueba automatizada en navegador real",
+  "role": "admin de ámbito con MFA existente",
+  "checks": [
+    "Login con MFA",
+    "Entrenamiento sintético desde React",
+    "Modelo guardado y métricas recibidas",
+    "12 ajustes CV y dos procesos visibles",
+    "Inferencia de cuatro semanas y dieciséis filas",
+    "Historial y agrupación MongoDB visibles",
+    "Recarga y recuperación del modelo desde historial persistido",
+    "Cierre de sesión React corregido: retorno a portada con enlaces de acceso y registro"
+  ],
+  "layout": {
+    "documentWidth": 1511,
+    "forecastRows": 16,
+    "viewportWidth": 1526
+  },
+  "limitations": [
+    "No es aceptación humana de SMTP",
+    "Datos sintéticos: no valida pronóstico ambiental real"
+  ],
+  "pending": [],
+  "correctedDefect": "La espera de permisos de notificación impedía cerrar sesión. Ahora solo se espera una escritura FCM ya enviada; los resultados tardíos del SDK se descartan."
+}

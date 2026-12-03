@@ -1,0 +1,31 @@
+// Inventario exclusivamente estructural del sandbox: no consulta registros ni ejecuta DDL.
+import {readFile,writeFile} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+const marker=JSON.parse(await readFile(new URL('../.local/integracion/sandbox.json',import.meta.url),'utf8'));
+if(marker.synthetic!==true||marker.project!=='ga-android-20261125223033')throw new Error('Sandbox local no identificado.');
+const program=`import pool from './src/config/database.js';
+try{
+ const query=async sql=>(await pool.query(sql))[0];
+ const tables=await query("SELECT TABLE_NAME,ENGINE,TABLE_COMMENT FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_TYPE='BASE TABLE' ORDER BY TABLE_NAME");
+ const columns=await query("SELECT TABLE_NAME,COLUMN_NAME,ORDINAL_POSITION,COLUMN_TYPE,IS_NULLABLE,COLUMN_DEFAULT,COLUMN_KEY,EXTRA,COLUMN_COMMENT FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=DATABASE() ORDER BY TABLE_NAME,ORDINAL_POSITION");
+ const indexes=await query("SELECT TABLE_NAME,INDEX_NAME,NON_UNIQUE,SEQ_IN_INDEX,COLUMN_NAME,INDEX_TYPE FROM INFORMATION_SCHEMA.STATISTICS WHERE TABLE_SCHEMA=DATABASE() ORDER BY TABLE_NAME,INDEX_NAME,SEQ_IN_INDEX");
+ const foreignKeys=await query("SELECT k.TABLE_NAME,k.CONSTRAINT_NAME,k.COLUMN_NAME,k.REFERENCED_TABLE_NAME,k.REFERENCED_COLUMN_NAME,r.UPDATE_RULE,r.DELETE_RULE FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE k JOIN INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS r ON r.CONSTRAINT_SCHEMA=k.CONSTRAINT_SCHEMA AND r.CONSTRAINT_NAME=k.CONSTRAINT_NAME AND r.TABLE_NAME=k.TABLE_NAME WHERE k.TABLE_SCHEMA=DATABASE() AND k.REFERENCED_TABLE_NAME IS NOT NULL ORDER BY k.TABLE_NAME,k.CONSTRAINT_NAME,k.ORDINAL_POSITION");
+ const checks=await query("SELECT t.TABLE_NAME,t.CONSTRAINT_NAME,c.CHECK_CLAUSE FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS t JOIN INFORMATION_SCHEMA.CHECK_CONSTRAINTS c ON c.CONSTRAINT_SCHEMA=t.CONSTRAINT_SCHEMA AND c.CONSTRAINT_NAME=t.CONSTRAINT_NAME WHERE t.TABLE_SCHEMA=DATABASE() AND t.CONSTRAINT_TYPE='CHECK' ORDER BY t.TABLE_NAME,t.CONSTRAINT_NAME");
+ console.log(JSON.stringify({tables,columns,indexes,foreignKeys,checks}));
+}finally{await pool.end();}`;
+const schema=JSON.parse(execFileSync('docker',['exec','-i',marker.project+'-backend-prod-1','node','--input-type=module'],{input:program,encoding:'utf8',windowsHide:true,maxBuffer:16*1024*1024}));
+const capturedAt=new Date().toISOString();
+const note={usuarios:'Identidad, perfil y privilegios locales. El registro público crea ciudadano; los privilegios se asignan por mecanismos autorizados.',refresh_tokens:'Sesiones revocables: solo hashes de refresh, UUID de sesión, versión y tiempos; nunca tokens en claro.',admin_mfa:'Factor TOTP cifrado con AES-GCM y contador de uso; no se muestra ni se exporta información de filas.',admin_audit:'Cambios administrativos de solo anexado; actor, destino y estados anterior/posterior.',security_audit:'Eventos de seguridad de solo anexado; excluye contraseñas y tokens.',reportes:'Reporte ambiental transaccional: autor, categoría, estado, coordenadas, fechas y eliminación lógica.',integration_outbox:'Hechos pendientes de publicación hacia servicios derivados; reintentos e identificadores estables.'};
+const clean=v=>String(v??'NULL').replaceAll('|','&#124;').replaceAll('\n',' ').replaceAll('`',"'");
+let text='# Diccionario MySQL consolidado del estado local\n\nCaptura estructural: '+capturedAt+'. Fuente: INFORMATION_SCHEMA del sandbox marcado, después de las migraciones aplicadas. No contiene filas, credenciales, semillas MFA ni datos personales. No ejecutar el bootstrap ni las migraciones históricas para reproducir este documento sobre una base existente.\n\n';
+text+=`Cobertura: ${schema.tables.length} tablas, ${schema.columns.length} columnas, ${schema.indexes.length} entradas de índices, ${schema.foreignKeys.length} referencias y ${schema.checks.length} CHECK. El resto de motores se mantiene en [diccionario de cinco motores](diccionario-cinco-motores.md). Se incluyen los campos vigentes de sesiones/auditoría/jerarquía y las migraciones 023–025; este documento describe estructura, no la custodia de valores privados.\n\n`;
+for(const table of schema.tables){const name=table.TABLE_NAME;text+='## '+name+'\n\n'+(note[name]||table.TABLE_COMMENT||'Tabla del modelo persistido; los nombres de campo identifican su información de negocio.')+' Motor: '+table.ENGINE+'.\n\n';
+ text+='| Campo | Tipo / valores admitidos | Obligatorio (NOT NULL) | Predeterminado | Clave / generación | Descripción adicional |\n| --- | --- | --- | --- | --- | --- |\n';
+ for(const c of schema.columns.filter(x=>x.TABLE_NAME===name))text+='| '+[c.COLUMN_NAME,c.COLUMN_TYPE,c.IS_NULLABLE==='NO'?'Sí':'No',c.COLUMN_DEFAULT??'Sin valor / NULL',[c.COLUMN_KEY,c.EXTRA].filter(Boolean).join('; ')||'—',c.COLUMN_COMMENT||c.COLUMN_NAME.replaceAll('_',' ')].map(clean).join(' | ')+' |\n';
+ text+='\nÍndices:\n\n';const groups=new Map();for(const i of schema.indexes.filter(x=>x.TABLE_NAME===name)){const g=groups.get(i.INDEX_NAME)||[];g.push(i);groups.set(i.INDEX_NAME,g);}for(const [index,parts]of groups)text+='- `'+clean(index)+'`: '+(parts[0].NON_UNIQUE?'no único':'único')+', '+parts[0].INDEX_TYPE+' sobre '+parts.map(x=>'`'+clean(x.COLUMN_NAME)+'`').join(', ')+'.\n';
+ const refs=schema.foreignKeys.filter(x=>x.TABLE_NAME===name);text+='\nReferencias:'+(refs.length?'\n':' ninguna FK declarada.\n');for(const k of refs)text+='\n- `'+clean(k.CONSTRAINT_NAME)+'`: `'+clean(k.COLUMN_NAME)+'` → `'+clean(k.REFERENCED_TABLE_NAME)+'.'+clean(k.REFERENCED_COLUMN_NAME)+'`; ON UPDATE '+k.UPDATE_RULE+', ON DELETE '+k.DELETE_RULE+'.\n';
+ const checks=schema.checks.filter(x=>x.TABLE_NAME===name);if(checks.length){text+='\nRestricciones CHECK:\n';for(const c of checks)text+='\n- `'+clean(c.CONSTRAINT_NAME)+'`: `'+clean(c.CHECK_CLAUSE)+'`.\n';}text+='\n';
+}
+await writeFile(new URL('../docs/diccionario-mysql-actual.md',import.meta.url),text.trimEnd()+'\n');
+await writeFile(new URL('../docs/diccionario-mysql-estructura.json',import.meta.url),JSON.stringify({capturedAt,...schema},null,2));
+console.log(JSON.stringify({tables:schema.tables.length,columns:schema.columns.length,indexEntries:schema.indexes.length,foreignKeys:schema.foreignKeys.length,checks:schema.checks.length,rowsExported:0}));

@@ -1,0 +1,4240 @@
+{
+  "capturedAt": "2026-12-01T07:51:57.575Z",
+  "tables": [
+    {
+      "TABLE_NAME": "admin_audit",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "admin_mfa",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "cache_generation",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "categorias_riesgo",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "entidades",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "fcm_tokens",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "federated_identities",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "integration_outbox",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "notificaciones",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "refresh_tokens",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reporte_entidades",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reporte_likes",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reporte_vistas",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "security_audit",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "session_activity",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "ENGINE": "InnoDB",
+      "TABLE_COMMENT": ""
+    }
+  ],
+  "columns": [
+    {
+      "TABLE_NAME": "admin_audit",
+      "COLUMN_NAME": "id",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "admin_audit",
+      "COLUMN_NAME": "occurred_at",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "datetime(3)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP(3)",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "admin_audit",
+      "COLUMN_NAME": "actor_id",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "admin_audit",
+      "COLUMN_NAME": "action",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "varchar(40)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "admin_audit",
+      "COLUMN_NAME": "target_id",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "admin_audit",
+      "COLUMN_NAME": "before_state",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "json",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "admin_audit",
+      "COLUMN_NAME": "after_state",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "json",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "admin_audit",
+      "COLUMN_NAME": "correlation_id",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "char(36)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "admin_mfa",
+      "COLUMN_NAME": "id_usuario",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "admin_mfa",
+      "COLUMN_NAME": "encrypted_secret",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "varbinary(200)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "admin_mfa",
+      "COLUMN_NAME": "last_counter",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "bigint",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "-1",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "admin_mfa",
+      "COLUMN_NAME": "created_at",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "datetime(3)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP(3)",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "COLUMN_NAME": "id_alerta_entidad",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "COLUMN_NAME": "uuid",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "char(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "uuid()",
+      "COLUMN_KEY": "UNI",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "COLUMN_NAME": "id_reporte_entidad",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "COLUMN_NAME": "id_reporte",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "COLUMN_NAME": "id_entidad",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "COLUMN_NAME": "tipo_alerta",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "enum('reporte_critico_asignado','reporte_prioritario_asignado','reporte_asignado')",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "COLUMN_NAME": "prioridad",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "enum('baja','media','alta','critica')",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "media",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "COLUMN_NAME": "titulo",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "varchar(180)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "COLUMN_NAME": "mensaje",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "COLUMN_NAME": "leida",
+      "ORDINAL_POSITION": 10,
+      "COLUMN_TYPE": "tinyint(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "COLUMN_NAME": "leida_at",
+      "ORDINAL_POSITION": 11,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "COLUMN_NAME": "leida_por",
+      "ORDINAL_POSITION": 12,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "COLUMN_NAME": "metadata",
+      "ORDINAL_POSITION": 13,
+      "COLUMN_TYPE": "json",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "COLUMN_NAME": "created_at",
+      "ORDINAL_POSITION": 14,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "COLUMN_NAME": "updated_at",
+      "ORDINAL_POSITION": 15,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "cache_generation",
+      "COLUMN_NAME": "id",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "tinyint",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "cache_generation",
+      "COLUMN_NAME": "revision",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "categorias_riesgo",
+      "COLUMN_NAME": "id_categoria",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "categorias_riesgo",
+      "COLUMN_NAME": "codigo",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "varchar(50)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "UNI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "categorias_riesgo",
+      "COLUMN_NAME": "nombre",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "categorias_riesgo",
+      "COLUMN_NAME": "descripcion",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "categorias_riesgo",
+      "COLUMN_NAME": "icono",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "categorias_riesgo",
+      "COLUMN_NAME": "color_hex",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "varchar(7)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "categorias_riesgo",
+      "COLUMN_NAME": "nivel_prioridad_default",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "categorias_riesgo",
+      "COLUMN_NAME": "activo",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "tinyint(1)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "1",
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "categorias_riesgo",
+      "COLUMN_NAME": "created_at",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "categorias_riesgo",
+      "COLUMN_NAME": "updated_at",
+      "ORDINAL_POSITION": 10,
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "categorias_riesgo",
+      "COLUMN_NAME": "deleted_at",
+      "ORDINAL_POSITION": 11,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "entidades",
+      "COLUMN_NAME": "id_entidad",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "entidades",
+      "COLUMN_NAME": "nombre",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "entidades",
+      "COLUMN_NAME": "codigo",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "varchar(60)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "UNI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "entidades",
+      "COLUMN_NAME": "descripcion",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "entidades",
+      "COLUMN_NAME": "activo",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "tinyint(1)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "1",
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "entidades",
+      "COLUMN_NAME": "created_at",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "entidades",
+      "COLUMN_NAME": "updated_at",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "COLUMN_NAME": "id_evidencia",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "COLUMN_NAME": "uuid",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "varchar(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "UNI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "COLUMN_NAME": "id_reporte",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "COLUMN_NAME": "id_usuario",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "COLUMN_NAME": "tipo_archivo",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "varchar(50)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "COLUMN_NAME": "url_archivo",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "varchar(512)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "COLUMN_NAME": "nombre_original",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "COLUMN_NAME": "mime_type",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "COLUMN_NAME": "tamano_bytes",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_TYPE": "bigint",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "COLUMN_NAME": "hash_sha256",
+      "ORDINAL_POSITION": 10,
+      "COLUMN_TYPE": "varchar(64)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "COLUMN_NAME": "storage_provider",
+      "ORDINAL_POSITION": 11,
+      "COLUMN_TYPE": "enum('local','cloudinary')",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "cloudinary",
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "COLUMN_NAME": "cloudinary_public_id",
+      "ORDINAL_POSITION": 12,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "COLUMN_NAME": "cloudinary_asset_id",
+      "ORDINAL_POSITION": 13,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "COLUMN_NAME": "cloudinary_resource_type",
+      "ORDINAL_POSITION": 14,
+      "COLUMN_TYPE": "varchar(50)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "COLUMN_NAME": "cloudinary_metadata",
+      "ORDINAL_POSITION": 15,
+      "COLUMN_TYPE": "json",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "COLUMN_NAME": "metadatos_exif",
+      "ORDINAL_POSITION": 16,
+      "COLUMN_TYPE": "json",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "COLUMN_NAME": "ia_analisis",
+      "ORDINAL_POSITION": 17,
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "COLUMN_NAME": "ia_procesado",
+      "ORDINAL_POSITION": 18,
+      "COLUMN_TYPE": "tinyint(1)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "COLUMN_NAME": "verificado",
+      "ORDINAL_POSITION": 19,
+      "COLUMN_TYPE": "tinyint(1)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "COLUMN_NAME": "orden",
+      "ORDINAL_POSITION": 20,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "COLUMN_NAME": "created_at",
+      "ORDINAL_POSITION": 21,
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "COLUMN_NAME": "deleted_at",
+      "ORDINAL_POSITION": 22,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "fcm_tokens",
+      "COLUMN_NAME": "id_fcm_token",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "fcm_tokens",
+      "COLUMN_NAME": "id_usuario",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "fcm_tokens",
+      "COLUMN_NAME": "token",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "fcm_tokens",
+      "COLUMN_NAME": "token_hash",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "char(64)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "UNI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "fcm_tokens",
+      "COLUMN_NAME": "activo",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "tinyint(1)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "1",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "fcm_tokens",
+      "COLUMN_NAME": "user_agent",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "fcm_tokens",
+      "COLUMN_NAME": "last_seen_at",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "fcm_tokens",
+      "COLUMN_NAME": "created_at",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "fcm_tokens",
+      "COLUMN_NAME": "updated_at",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "federated_identities",
+      "COLUMN_NAME": "id",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "federated_identities",
+      "COLUMN_NAME": "provider",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "varchar(40)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "federated_identities",
+      "COLUMN_NAME": "subject",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "federated_identities",
+      "COLUMN_NAME": "id_usuario",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "federated_identities",
+      "COLUMN_NAME": "email",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "federated_identities",
+      "COLUMN_NAME": "created_at",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "datetime(3)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP(3)",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "integration_outbox",
+      "COLUMN_NAME": "id",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "integration_outbox",
+      "COLUMN_NAME": "event_id",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "char(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "UNI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "integration_outbox",
+      "COLUMN_NAME": "report_uuid",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "char(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "integration_outbox",
+      "COLUMN_NAME": "payload",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "json",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "integration_outbox",
+      "COLUMN_NAME": "attempts",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "integration_outbox",
+      "COLUMN_NAME": "available_at",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "datetime(3)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP(3)",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "integration_outbox",
+      "COLUMN_NAME": "delivered_at",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "datetime(3)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "integration_outbox",
+      "COLUMN_NAME": "last_error",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "integration_outbox",
+      "COLUMN_NAME": "created_at",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_TYPE": "datetime(3)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP(3)",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "notificaciones",
+      "COLUMN_NAME": "id_notificacion",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "notificaciones",
+      "COLUMN_NAME": "uuid",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "varchar(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "UNI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "notificaciones",
+      "COLUMN_NAME": "id_usuario",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "notificaciones",
+      "COLUMN_NAME": "tipo",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "enum('reporte_estado','reporte_comentario','reporte_creado','reporte_asignado_entidad','alerta_zona','sistema')",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "notificaciones",
+      "COLUMN_NAME": "titulo",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "varchar(150)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "notificaciones",
+      "COLUMN_NAME": "mensaje",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "notificaciones",
+      "COLUMN_NAME": "referencia_tipo",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "varchar(30)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "notificaciones",
+      "COLUMN_NAME": "referencia_uuid",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "varchar(36)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "notificaciones",
+      "COLUMN_NAME": "link",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "notificaciones",
+      "COLUMN_NAME": "leida",
+      "ORDINAL_POSITION": 10,
+      "COLUMN_TYPE": "tinyint(1)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "notificaciones",
+      "COLUMN_NAME": "leida_at",
+      "ORDINAL_POSITION": 11,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "notificaciones",
+      "COLUMN_NAME": "created_at",
+      "ORDINAL_POSITION": 12,
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "refresh_tokens",
+      "COLUMN_NAME": "id_refresh_token",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "refresh_tokens",
+      "COLUMN_NAME": "id_usuario",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "refresh_tokens",
+      "COLUMN_NAME": "token_hash",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "varchar(64)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "UNI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "refresh_tokens",
+      "COLUMN_NAME": "session_id",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "char(36)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "refresh_tokens",
+      "COLUMN_NAME": "auth_version",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "refresh_tokens",
+      "COLUMN_NAME": "expires_at",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "refresh_tokens",
+      "COLUMN_NAME": "revoked_at",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "refresh_tokens",
+      "COLUMN_NAME": "user_agent",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "refresh_tokens",
+      "COLUMN_NAME": "ip_address",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_TYPE": "varchar(45)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "refresh_tokens",
+      "COLUMN_NAME": "created_at",
+      "ORDINAL_POSITION": 10,
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reporte_entidades",
+      "COLUMN_NAME": "id_reporte_entidad",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reporte_entidades",
+      "COLUMN_NAME": "id_reporte",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reporte_entidades",
+      "COLUMN_NAME": "id_entidad",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reporte_entidades",
+      "COLUMN_NAME": "tipo_asignacion",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "enum('principal','apoyo')",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "principal",
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reporte_entidades",
+      "COLUMN_NAME": "prioridad",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "enum('baja','media','alta','critica')",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "media",
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reporte_entidades",
+      "COLUMN_NAME": "estado_atencion",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "enum('pendiente','en_atencion','atendido','cerrado')",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "pendiente",
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reporte_entidades",
+      "COLUMN_NAME": "comentario",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reporte_entidades",
+      "COLUMN_NAME": "asignado_at",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reporte_entidades",
+      "COLUMN_NAME": "actualizado_at",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reporte_likes",
+      "COLUMN_NAME": "id_like",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reporte_likes",
+      "COLUMN_NAME": "id_reporte",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reporte_likes",
+      "COLUMN_NAME": "id_usuario",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reporte_likes",
+      "COLUMN_NAME": "created_at",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reporte_vistas",
+      "COLUMN_NAME": "id_vista",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reporte_vistas",
+      "COLUMN_NAME": "id_reporte",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reporte_vistas",
+      "COLUMN_NAME": "id_usuario",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reporte_vistas",
+      "COLUMN_NAME": "created_at",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "COLUMN_NAME": "id_reporte",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "COLUMN_NAME": "uuid",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "varchar(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "UNI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "COLUMN_NAME": "id_usuario",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "COLUMN_NAME": "tipo_contaminacion",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "varchar(50)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "COLUMN_NAME": "subcategoria",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "COLUMN_NAME": "estado",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "enum('pendiente','en_proceso','resuelto','rechazado')",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "pendiente",
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "COLUMN_NAME": "nivel_severidad",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "enum('bajo','medio','alto','critico')",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "medio",
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "COLUMN_NAME": "titulo",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "COLUMN_NAME": "descripcion",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "COLUMN_NAME": "latitud",
+      "ORDINAL_POSITION": 10,
+      "COLUMN_TYPE": "decimal(10,8)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "COLUMN_NAME": "longitud",
+      "ORDINAL_POSITION": 11,
+      "COLUMN_TYPE": "decimal(11,8)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "COLUMN_NAME": "punto_geo",
+      "ORDINAL_POSITION": 12,
+      "COLUMN_TYPE": "point",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "COLUMN_NAME": "direccion",
+      "ORDINAL_POSITION": 13,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "COLUMN_NAME": "municipio",
+      "ORDINAL_POSITION": 14,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "COLUMN_NAME": "departamento",
+      "ORDINAL_POSITION": 15,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "COLUMN_NAME": "votos_relevancia",
+      "ORDINAL_POSITION": 16,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "COLUMN_NAME": "vistas",
+      "ORDINAL_POSITION": 17,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "COLUMN_NAME": "ia_etiquetas",
+      "ORDINAL_POSITION": 18,
+      "COLUMN_TYPE": "json",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "COLUMN_NAME": "ia_confianza",
+      "ORDINAL_POSITION": 19,
+      "COLUMN_TYPE": "decimal(5,2)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "COLUMN_NAME": "ia_procesado",
+      "ORDINAL_POSITION": 20,
+      "COLUMN_TYPE": "tinyint(1)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "COLUMN_NAME": "confianza_evidencia",
+      "ORDINAL_POSITION": 21,
+      "COLUMN_TYPE": "tinyint unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "COLUMN_NAME": "comentario_moderacion",
+      "ORDINAL_POSITION": 22,
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "COLUMN_NAME": "created_at",
+      "ORDINAL_POSITION": 23,
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "COLUMN_NAME": "updated_at",
+      "ORDINAL_POSITION": 24,
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "COLUMN_NAME": "deleted_at",
+      "ORDINAL_POSITION": 25,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "security_audit",
+      "COLUMN_NAME": "id",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "security_audit",
+      "COLUMN_NAME": "occurred_at",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "datetime(3)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP(3)",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "security_audit",
+      "COLUMN_NAME": "actor_id",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "security_audit",
+      "COLUMN_NAME": "method",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "varchar(10)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "security_audit",
+      "COLUMN_NAME": "resource",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "varchar(200)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "security_audit",
+      "COLUMN_NAME": "status_code",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "smallint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "security_audit",
+      "COLUMN_NAME": "correlation_id",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "char(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "session_activity",
+      "COLUMN_NAME": "session_id",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "char(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "session_activity",
+      "COLUMN_NAME": "id_usuario",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "session_activity",
+      "COLUMN_NAME": "started_at",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "datetime(3)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP(3)",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "session_activity",
+      "COLUMN_NAME": "last_seen_at",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "datetime(3)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP(3)",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "id_usuario",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "uuid",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "varchar(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "UNI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "google_id",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "UNI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "facebook_id",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "UNI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "nombre",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "apellido",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "email",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "UNI",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "password_hash",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "auth_version",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "rol",
+      "ORDINAL_POSITION": 10,
+      "COLUMN_TYPE": "enum('ciudadano','moderador','admin','entidad')",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "ciudadano",
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "nivel_admin",
+      "ORDINAL_POSITION": 11,
+      "COLUMN_TYPE": "enum('global','ambito')",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "ambito_entidad",
+      "ORDINAL_POSITION": 12,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "id_entidad",
+      "ORDINAL_POSITION": 13,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "activo",
+      "ORDINAL_POSITION": 14,
+      "COLUMN_TYPE": "tinyint(1)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "1",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "email_verificado",
+      "ORDINAL_POSITION": 15,
+      "COLUMN_TYPE": "tinyint(1)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "avatar_url",
+      "ORDINAL_POSITION": 16,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "telefono",
+      "ORDINAL_POSITION": 17,
+      "COLUMN_TYPE": "varchar(20)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "notification_preferences",
+      "ORDINAL_POSITION": 18,
+      "COLUMN_TYPE": "json",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "ultimo_acceso",
+      "ORDINAL_POSITION": 19,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "token_reset",
+      "ORDINAL_POSITION": 20,
+      "COLUMN_TYPE": "varchar(64)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "token_reset_exp",
+      "ORDINAL_POSITION": 21,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "email_verification_token",
+      "ORDINAL_POSITION": 22,
+      "COLUMN_TYPE": "varchar(64)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "email_verification_exp",
+      "ORDINAL_POSITION": 23,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "otp_code_hash",
+      "ORDINAL_POSITION": 24,
+      "COLUMN_TYPE": "varchar(64)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "otp_exp",
+      "ORDINAL_POSITION": 25,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "otp_attempts",
+      "ORDINAL_POSITION": 26,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "otp_last_request",
+      "ORDINAL_POSITION": 27,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "created_at",
+      "ORDINAL_POSITION": 28,
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "updated_at",
+      "ORDINAL_POSITION": 29,
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "COLUMN_NAME": "deleted_at",
+      "ORDINAL_POSITION": 30,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "id_reporte",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "uuid",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "varchar(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "id_usuario",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "tipo_contaminacion",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "varchar(50)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "subcategoria",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "estado",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "enum('pendiente','en_proceso','resuelto','rechazado')",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "pendiente",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "nivel_severidad",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "enum('bajo','medio','alto','critico')",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "medio",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "titulo",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "descripcion",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "latitud",
+      "ORDINAL_POSITION": 10,
+      "COLUMN_TYPE": "decimal(10,8)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "longitud",
+      "ORDINAL_POSITION": 11,
+      "COLUMN_TYPE": "decimal(11,8)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "punto_geo",
+      "ORDINAL_POSITION": 12,
+      "COLUMN_TYPE": "point",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "direccion",
+      "ORDINAL_POSITION": 13,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "municipio",
+      "ORDINAL_POSITION": 14,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "departamento",
+      "ORDINAL_POSITION": 15,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "votos_relevancia",
+      "ORDINAL_POSITION": 16,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "vistas",
+      "ORDINAL_POSITION": 17,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "ia_etiquetas",
+      "ORDINAL_POSITION": 18,
+      "COLUMN_TYPE": "json",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "ia_confianza",
+      "ORDINAL_POSITION": 19,
+      "COLUMN_TYPE": "decimal(5,2)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "ia_procesado",
+      "ORDINAL_POSITION": 20,
+      "COLUMN_TYPE": "tinyint(1)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "confianza_evidencia",
+      "ORDINAL_POSITION": 21,
+      "COLUMN_TYPE": "tinyint unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "comentario_moderacion",
+      "ORDINAL_POSITION": 22,
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "created_at",
+      "ORDINAL_POSITION": 23,
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "updated_at",
+      "ORDINAL_POSITION": 24,
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "deleted_at",
+      "ORDINAL_POSITION": 25,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "autor_nombre",
+      "ORDINAL_POSITION": 26,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "autor_apellido",
+      "ORDINAL_POSITION": 27,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "autor_email",
+      "ORDINAL_POSITION": 28,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_autor",
+      "COLUMN_NAME": "autor_rol",
+      "ORDINAL_POSITION": 29,
+      "COLUMN_TYPE": "enum('ciudadano','moderador','admin','entidad')",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "ciudadano",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_evidencias",
+      "COLUMN_NAME": "id_reporte",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_evidencias",
+      "COLUMN_NAME": "uuid",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "varchar(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_evidencias",
+      "COLUMN_NAME": "titulo",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_evidencias",
+      "COLUMN_NAME": "estado",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "enum('pendiente','en_proceso','resuelto','rechazado')",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "pendiente",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_evidencias",
+      "COLUMN_NAME": "municipio",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_reportes_con_evidencias",
+      "COLUMN_NAME": "evidencia_count",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "bigint",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_usuarios_activos",
+      "COLUMN_NAME": "id_usuario",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "bigint unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_usuarios_activos",
+      "COLUMN_NAME": "uuid",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "varchar(36)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_usuarios_activos",
+      "COLUMN_NAME": "google_id",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_usuarios_activos",
+      "COLUMN_NAME": "facebook_id",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_usuarios_activos",
+      "COLUMN_NAME": "nombre",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_usuarios_activos",
+      "COLUMN_NAME": "apellido",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_usuarios_activos",
+      "COLUMN_NAME": "email",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_usuarios_activos",
+      "COLUMN_NAME": "password_hash",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_usuarios_activos",
+      "COLUMN_NAME": "auth_version",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_TYPE": "int unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_usuarios_activos",
+      "COLUMN_NAME": "rol",
+      "ORDINAL_POSITION": 10,
+      "COLUMN_TYPE": "enum('ciudadano','moderador','admin','entidad')",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "ciudadano",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_usuarios_activos",
+      "COLUMN_NAME": "id_entidad",
+      "ORDINAL_POSITION": 11,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_usuarios_activos",
+      "COLUMN_NAME": "activo",
+      "ORDINAL_POSITION": 12,
+      "COLUMN_TYPE": "tinyint(1)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "1",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_usuarios_activos",
+      "COLUMN_NAME": "email_verificado",
+      "ORDINAL_POSITION": 13,
+      "COLUMN_TYPE": "tinyint(1)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_usuarios_activos",
+      "COLUMN_NAME": "avatar_url",
+      "ORDINAL_POSITION": 14,
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_usuarios_activos",
+      "COLUMN_NAME": "telefono",
+      "ORDINAL_POSITION": 15,
+      "COLUMN_TYPE": "varchar(20)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_usuarios_activos",
+      "COLUMN_NAME": "notification_preferences",
+      "ORDINAL_POSITION": 16,
+      "COLUMN_TYPE": "json",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_usuarios_activos",
+      "COLUMN_NAME": "ultimo_acceso",
+      "ORDINAL_POSITION": 17,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_usuarios_activos",
+      "COLUMN_NAME": "token_reset",
+      "ORDINAL_POSITION": 18,
+      "COLUMN_TYPE": "varchar(64)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_usuarios_activos",
+      "COLUMN_NAME": "token_reset_exp",
+      "ORDINAL_POSITION": 19,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_usuarios_activos",
+      "COLUMN_NAME": "email_verification_token",
+      "ORDINAL_POSITION": 20,
+      "COLUMN_TYPE": "varchar(64)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_usuarios_activos",
+      "COLUMN_NAME": "email_verification_exp",
+      "ORDINAL_POSITION": 21,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_usuarios_activos",
+      "COLUMN_NAME": "otp_code_hash",
+      "ORDINAL_POSITION": 22,
+      "COLUMN_TYPE": "varchar(64)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_usuarios_activos",
+      "COLUMN_NAME": "otp_exp",
+      "ORDINAL_POSITION": 23,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_usuarios_activos",
+      "COLUMN_NAME": "otp_attempts",
+      "ORDINAL_POSITION": 24,
+      "COLUMN_TYPE": "int",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_usuarios_activos",
+      "COLUMN_NAME": "otp_last_request",
+      "ORDINAL_POSITION": 25,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_usuarios_activos",
+      "COLUMN_NAME": "created_at",
+      "ORDINAL_POSITION": 26,
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_usuarios_activos",
+      "COLUMN_NAME": "updated_at",
+      "ORDINAL_POSITION": 27,
+      "COLUMN_TYPE": "timestamp",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+      "COLUMN_KEY": "",
+      "EXTRA": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+      "COLUMN_COMMENT": ""
+    },
+    {
+      "TABLE_NAME": "v_usuarios_activos",
+      "COLUMN_NAME": "deleted_at",
+      "ORDINAL_POSITION": 28,
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": "",
+      "COLUMN_COMMENT": ""
+    }
+  ],
+  "indexes": [
+    {
+      "TABLE_NAME": "admin_audit",
+      "INDEX_NAME": "admin_audit_actor",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "actor_id",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "admin_audit",
+      "INDEX_NAME": "admin_audit_actor",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "occurred_at",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "admin_audit",
+      "INDEX_NAME": "admin_audit_target",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "target_id",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "admin_audit",
+      "INDEX_NAME": "admin_audit_target",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "occurred_at",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "admin_audit",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "admin_mfa",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_usuario",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "INDEX_NAME": "idx_alertas_entidad",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_entidad",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "INDEX_NAME": "idx_alertas_entidad_leida",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_entidad",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "INDEX_NAME": "idx_alertas_entidad_leida",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "leida",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "INDEX_NAME": "idx_alertas_entidad_leida",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 3,
+      "COLUMN_NAME": "created_at",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "INDEX_NAME": "idx_alertas_entidad_prioridad",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_entidad",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "INDEX_NAME": "idx_alertas_entidad_prioridad",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "prioridad",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "INDEX_NAME": "idx_alertas_entidad_prioridad",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 3,
+      "COLUMN_NAME": "created_at",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "INDEX_NAME": "idx_alertas_leida_por",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "leida_por",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "INDEX_NAME": "idx_alertas_reporte",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_reporte",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "INDEX_NAME": "idx_alertas_reporte_entidad",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_reporte_entidad",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_alerta_entidad",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "INDEX_NAME": "uq_alerta_reporte_entidad_tipo",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_reporte_entidad",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "INDEX_NAME": "uq_alerta_reporte_entidad_tipo",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "tipo_alerta",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "INDEX_NAME": "uq_alertas_entidad_uuid",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "uuid",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "cache_generation",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "categorias_riesgo",
+      "INDEX_NAME": "codigo",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "codigo",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "categorias_riesgo",
+      "INDEX_NAME": "idx_activo",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "activo",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "categorias_riesgo",
+      "INDEX_NAME": "idx_codigo",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "codigo",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "categorias_riesgo",
+      "INDEX_NAME": "idx_deleted_at",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "deleted_at",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "categorias_riesgo",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_categoria",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "entidades",
+      "INDEX_NAME": "codigo",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "codigo",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "entidades",
+      "INDEX_NAME": "idx_entidades_activo",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "activo",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "entidades",
+      "INDEX_NAME": "idx_entidades_codigo",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "codigo",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "entidades",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_entidad",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "INDEX_NAME": "idx_cloudinary_public_id",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "cloudinary_public_id",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "INDEX_NAME": "idx_created_at",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "created_at",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "INDEX_NAME": "idx_deleted_at",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "deleted_at",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "INDEX_NAME": "idx_hash_sha256",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "hash_sha256",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "INDEX_NAME": "idx_orden",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "orden",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "INDEX_NAME": "idx_reporte",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_reporte",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "INDEX_NAME": "idx_storage_provider",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "storage_provider",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "INDEX_NAME": "idx_usuario",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_usuario",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "INDEX_NAME": "idx_uuid",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "uuid",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_evidencia",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "INDEX_NAME": "uuid",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "uuid",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "fcm_tokens",
+      "INDEX_NAME": "idx_fcm_tokens_last_seen_at",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "last_seen_at",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "fcm_tokens",
+      "INDEX_NAME": "idx_fcm_tokens_usuario_activo",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_usuario",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "fcm_tokens",
+      "INDEX_NAME": "idx_fcm_tokens_usuario_activo",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "activo",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "fcm_tokens",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_fcm_token",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "fcm_tokens",
+      "INDEX_NAME": "uk_fcm_tokens_hash",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "token_hash",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "federated_identities",
+      "INDEX_NAME": "fk_federated_usuario",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_usuario",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "federated_identities",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "federated_identities",
+      "INDEX_NAME": "uq_federated_provider_subject",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "provider",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "federated_identities",
+      "INDEX_NAME": "uq_federated_provider_subject",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "subject",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "federated_identities",
+      "INDEX_NAME": "uq_federated_provider_user",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "provider",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "federated_identities",
+      "INDEX_NAME": "uq_federated_provider_user",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "id_usuario",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "integration_outbox",
+      "INDEX_NAME": "event_id",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "event_id",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "integration_outbox",
+      "INDEX_NAME": "pending",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "delivered_at",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "integration_outbox",
+      "INDEX_NAME": "pending",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "available_at",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "integration_outbox",
+      "INDEX_NAME": "pending",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 3,
+      "COLUMN_NAME": "id",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "integration_outbox",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "notificaciones",
+      "INDEX_NAME": "idx_notificaciones_referencia",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "referencia_tipo",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "notificaciones",
+      "INDEX_NAME": "idx_notificaciones_referencia",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "referencia_uuid",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "notificaciones",
+      "INDEX_NAME": "idx_notificaciones_usuario_leida",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_usuario",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "notificaciones",
+      "INDEX_NAME": "idx_notificaciones_usuario_leida",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "leida",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "notificaciones",
+      "INDEX_NAME": "idx_notificaciones_usuario_leida",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 3,
+      "COLUMN_NAME": "created_at",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "notificaciones",
+      "INDEX_NAME": "idx_notificaciones_uuid",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "uuid",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "notificaciones",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_notificacion",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "notificaciones",
+      "INDEX_NAME": "uuid",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "uuid",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "refresh_tokens",
+      "INDEX_NAME": "idx_refresh_expires_at",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "expires_at",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "refresh_tokens",
+      "INDEX_NAME": "idx_refresh_revoked_at",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "revoked_at",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "refresh_tokens",
+      "INDEX_NAME": "idx_refresh_session",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "session_id",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "refresh_tokens",
+      "INDEX_NAME": "idx_refresh_session",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "revoked_at",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "refresh_tokens",
+      "INDEX_NAME": "idx_refresh_token_hash",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "token_hash",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "refresh_tokens",
+      "INDEX_NAME": "idx_refresh_usuario",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_usuario",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "refresh_tokens",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_refresh_token",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "refresh_tokens",
+      "INDEX_NAME": "token_hash",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "token_hash",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reporte_entidades",
+      "INDEX_NAME": "idx_reporte_entidades_asignado_at",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "asignado_at",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reporte_entidades",
+      "INDEX_NAME": "idx_reporte_entidades_entidad",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_entidad",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reporte_entidades",
+      "INDEX_NAME": "idx_reporte_entidades_estado_atencion",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "estado_atencion",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reporte_entidades",
+      "INDEX_NAME": "idx_reporte_entidades_prioridad",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "prioridad",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reporte_entidades",
+      "INDEX_NAME": "idx_reporte_entidades_reporte",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_reporte",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reporte_entidades",
+      "INDEX_NAME": "idx_reporte_entidades_tipo",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "tipo_asignacion",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reporte_entidades",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_reporte_entidad",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reporte_entidades",
+      "INDEX_NAME": "unique_reporte_entidad",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_reporte",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reporte_entidades",
+      "INDEX_NAME": "unique_reporte_entidad",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "id_entidad",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reporte_likes",
+      "INDEX_NAME": "idx_reporte_likes_created_at",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "created_at",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reporte_likes",
+      "INDEX_NAME": "idx_reporte_likes_usuario",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_usuario",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reporte_likes",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_like",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reporte_likes",
+      "INDEX_NAME": "uk_reporte_likes_reporte_usuario",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_reporte",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reporte_likes",
+      "INDEX_NAME": "uk_reporte_likes_reporte_usuario",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "id_usuario",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reporte_vistas",
+      "INDEX_NAME": "idx_reporte_vistas_created_at",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "created_at",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reporte_vistas",
+      "INDEX_NAME": "idx_reporte_vistas_usuario",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_usuario",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reporte_vistas",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_vista",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reporte_vistas",
+      "INDEX_NAME": "uk_reporte_vistas_reporte_usuario",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_reporte",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reporte_vistas",
+      "INDEX_NAME": "uk_reporte_vistas_reporte_usuario",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "id_usuario",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "INDEX_NAME": "idx_comentario_moderacion",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "comentario_moderacion",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "INDEX_NAME": "idx_created_at",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "created_at",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "INDEX_NAME": "idx_deleted_at",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "deleted_at",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "INDEX_NAME": "idx_estado",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "estado",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "INDEX_NAME": "idx_municipio",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "municipio",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "INDEX_NAME": "idx_nivel_severidad",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "nivel_severidad",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "INDEX_NAME": "idx_reportes_confianza_evidencia",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "confianza_evidencia",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "INDEX_NAME": "idx_reportes_estado_created_at",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "estado",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "INDEX_NAME": "idx_reportes_estado_created_at",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "created_at",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "INDEX_NAME": "idx_reportes_latitud_longitud",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "latitud",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "INDEX_NAME": "idx_reportes_latitud_longitud",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "longitud",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "INDEX_NAME": "idx_reportes_tipo_created_at",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "tipo_contaminacion",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "INDEX_NAME": "idx_reportes_tipo_created_at",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "created_at",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "INDEX_NAME": "idx_tipo_contaminacion",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "tipo_contaminacion",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "INDEX_NAME": "idx_usuario",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_usuario",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "INDEX_NAME": "idx_uuid",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "uuid",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_reporte",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "INDEX_NAME": "uuid",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "uuid",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "security_audit",
+      "INDEX_NAME": "actor_time",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "actor_id",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "security_audit",
+      "INDEX_NAME": "actor_time",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "occurred_at",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "security_audit",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "session_activity",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "session_id",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "session_activity",
+      "INDEX_NAME": "user_sessions",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_usuario",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "INDEX_NAME": "email",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "email",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "INDEX_NAME": "facebook_id",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "facebook_id",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "INDEX_NAME": "fk_usuarios_ambito_entidad",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "ambito_entidad",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "INDEX_NAME": "google_id",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "google_id",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "INDEX_NAME": "idx_deleted_at",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "deleted_at",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "INDEX_NAME": "idx_email",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "email",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "INDEX_NAME": "idx_email_verification_exp",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "email_verification_exp",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "INDEX_NAME": "idx_email_verification_token",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "email_verification_token",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "INDEX_NAME": "idx_facebook_id",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "facebook_id",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "INDEX_NAME": "idx_google_id",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "google_id",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "INDEX_NAME": "idx_otp_code_hash",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "otp_code_hash",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "INDEX_NAME": "idx_otp_exp",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "otp_exp",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "INDEX_NAME": "idx_rol",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "rol",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "INDEX_NAME": "idx_usuarios_id_entidad",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_entidad",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "INDEX_NAME": "idx_usuarios_nivel_admin",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "rol",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "INDEX_NAME": "idx_usuarios_nivel_admin",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "nivel_admin",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "INDEX_NAME": "idx_usuarios_nivel_admin",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 3,
+      "COLUMN_NAME": "activo",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "INDEX_NAME": "idx_uuid",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "uuid",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_usuario",
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "INDEX_NAME": "uuid",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "uuid",
+      "INDEX_TYPE": "BTREE"
+    }
+  ],
+  "foreignKeys": [
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "CONSTRAINT_NAME": "fk_alertas_entidad_entidad",
+      "COLUMN_NAME": "id_entidad",
+      "REFERENCED_TABLE_NAME": "entidades",
+      "REFERENCED_COLUMN_NAME": "id_entidad",
+      "UPDATE_RULE": "CASCADE",
+      "DELETE_RULE": "CASCADE"
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "CONSTRAINT_NAME": "fk_alertas_entidad_leida_por",
+      "COLUMN_NAME": "leida_por",
+      "REFERENCED_TABLE_NAME": "usuarios",
+      "REFERENCED_COLUMN_NAME": "id_usuario",
+      "UPDATE_RULE": "CASCADE",
+      "DELETE_RULE": "SET NULL"
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "CONSTRAINT_NAME": "fk_alertas_entidad_reporte",
+      "COLUMN_NAME": "id_reporte",
+      "REFERENCED_TABLE_NAME": "reportes",
+      "REFERENCED_COLUMN_NAME": "id_reporte",
+      "UPDATE_RULE": "CASCADE",
+      "DELETE_RULE": "CASCADE"
+    },
+    {
+      "TABLE_NAME": "alertas_entidad",
+      "CONSTRAINT_NAME": "fk_alertas_entidad_reporte_entidad",
+      "COLUMN_NAME": "id_reporte_entidad",
+      "REFERENCED_TABLE_NAME": "reporte_entidades",
+      "REFERENCED_COLUMN_NAME": "id_reporte_entidad",
+      "UPDATE_RULE": "CASCADE",
+      "DELETE_RULE": "CASCADE"
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "CONSTRAINT_NAME": "fk_evidencias_reporte",
+      "COLUMN_NAME": "id_reporte",
+      "REFERENCED_TABLE_NAME": "reportes",
+      "REFERENCED_COLUMN_NAME": "id_reporte",
+      "UPDATE_RULE": "CASCADE",
+      "DELETE_RULE": "CASCADE"
+    },
+    {
+      "TABLE_NAME": "evidencias",
+      "CONSTRAINT_NAME": "fk_evidencias_usuario",
+      "COLUMN_NAME": "id_usuario",
+      "REFERENCED_TABLE_NAME": "usuarios",
+      "REFERENCED_COLUMN_NAME": "id_usuario",
+      "UPDATE_RULE": "CASCADE",
+      "DELETE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "fcm_tokens",
+      "CONSTRAINT_NAME": "fk_fcm_tokens_usuario",
+      "COLUMN_NAME": "id_usuario",
+      "REFERENCED_TABLE_NAME": "usuarios",
+      "REFERENCED_COLUMN_NAME": "id_usuario",
+      "UPDATE_RULE": "CASCADE",
+      "DELETE_RULE": "CASCADE"
+    },
+    {
+      "TABLE_NAME": "federated_identities",
+      "CONSTRAINT_NAME": "fk_federated_usuario",
+      "COLUMN_NAME": "id_usuario",
+      "REFERENCED_TABLE_NAME": "usuarios",
+      "REFERENCED_COLUMN_NAME": "id_usuario",
+      "UPDATE_RULE": "NO ACTION",
+      "DELETE_RULE": "CASCADE"
+    },
+    {
+      "TABLE_NAME": "notificaciones",
+      "CONSTRAINT_NAME": "fk_notificaciones_usuario",
+      "COLUMN_NAME": "id_usuario",
+      "REFERENCED_TABLE_NAME": "usuarios",
+      "REFERENCED_COLUMN_NAME": "id_usuario",
+      "UPDATE_RULE": "CASCADE",
+      "DELETE_RULE": "CASCADE"
+    },
+    {
+      "TABLE_NAME": "refresh_tokens",
+      "CONSTRAINT_NAME": "fk_refresh_tokens_usuario",
+      "COLUMN_NAME": "id_usuario",
+      "REFERENCED_TABLE_NAME": "usuarios",
+      "REFERENCED_COLUMN_NAME": "id_usuario",
+      "UPDATE_RULE": "CASCADE",
+      "DELETE_RULE": "CASCADE"
+    },
+    {
+      "TABLE_NAME": "reporte_entidades",
+      "CONSTRAINT_NAME": "fk_reporte_entidades_entidad",
+      "COLUMN_NAME": "id_entidad",
+      "REFERENCED_TABLE_NAME": "entidades",
+      "REFERENCED_COLUMN_NAME": "id_entidad",
+      "UPDATE_RULE": "CASCADE",
+      "DELETE_RULE": "CASCADE"
+    },
+    {
+      "TABLE_NAME": "reporte_entidades",
+      "CONSTRAINT_NAME": "fk_reporte_entidades_reporte",
+      "COLUMN_NAME": "id_reporte",
+      "REFERENCED_TABLE_NAME": "reportes",
+      "REFERENCED_COLUMN_NAME": "id_reporte",
+      "UPDATE_RULE": "CASCADE",
+      "DELETE_RULE": "CASCADE"
+    },
+    {
+      "TABLE_NAME": "reporte_likes",
+      "CONSTRAINT_NAME": "fk_reporte_likes_reporte",
+      "COLUMN_NAME": "id_reporte",
+      "REFERENCED_TABLE_NAME": "reportes",
+      "REFERENCED_COLUMN_NAME": "id_reporte",
+      "UPDATE_RULE": "CASCADE",
+      "DELETE_RULE": "CASCADE"
+    },
+    {
+      "TABLE_NAME": "reporte_likes",
+      "CONSTRAINT_NAME": "fk_reporte_likes_usuario",
+      "COLUMN_NAME": "id_usuario",
+      "REFERENCED_TABLE_NAME": "usuarios",
+      "REFERENCED_COLUMN_NAME": "id_usuario",
+      "UPDATE_RULE": "CASCADE",
+      "DELETE_RULE": "CASCADE"
+    },
+    {
+      "TABLE_NAME": "reporte_vistas",
+      "CONSTRAINT_NAME": "fk_reporte_vistas_reporte",
+      "COLUMN_NAME": "id_reporte",
+      "REFERENCED_TABLE_NAME": "reportes",
+      "REFERENCED_COLUMN_NAME": "id_reporte",
+      "UPDATE_RULE": "CASCADE",
+      "DELETE_RULE": "CASCADE"
+    },
+    {
+      "TABLE_NAME": "reporte_vistas",
+      "CONSTRAINT_NAME": "fk_reporte_vistas_usuario",
+      "COLUMN_NAME": "id_usuario",
+      "REFERENCED_TABLE_NAME": "usuarios",
+      "REFERENCED_COLUMN_NAME": "id_usuario",
+      "UPDATE_RULE": "CASCADE",
+      "DELETE_RULE": "CASCADE"
+    },
+    {
+      "TABLE_NAME": "reportes",
+      "CONSTRAINT_NAME": "fk_reportes_usuario",
+      "COLUMN_NAME": "id_usuario",
+      "REFERENCED_TABLE_NAME": "usuarios",
+      "REFERENCED_COLUMN_NAME": "id_usuario",
+      "UPDATE_RULE": "CASCADE",
+      "DELETE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "CONSTRAINT_NAME": "fk_usuarios_ambito_entidad",
+      "COLUMN_NAME": "ambito_entidad",
+      "REFERENCED_TABLE_NAME": "entidades",
+      "REFERENCED_COLUMN_NAME": "id_entidad",
+      "UPDATE_RULE": "RESTRICT",
+      "DELETE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "CONSTRAINT_NAME": "fk_usuarios_entidad",
+      "COLUMN_NAME": "id_entidad",
+      "REFERENCED_TABLE_NAME": "entidades",
+      "REFERENCED_COLUMN_NAME": "id_entidad",
+      "UPDATE_RULE": "CASCADE",
+      "DELETE_RULE": "SET NULL"
+    }
+  ],
+  "checks": [
+    {
+      "TABLE_NAME": "usuarios",
+      "CONSTRAINT_NAME": "chk_usuarios_global_sin_ambito",
+      "CHECK_CLAUSE": "((`nivel_admin` is null) or (`nivel_admin` = _latin1\\'ambito\\') or (`ambito_entidad` is null))"
+    },
+    {
+      "TABLE_NAME": "usuarios",
+      "CONSTRAINT_NAME": "chk_usuarios_nivel_solo_admin",
+      "CHECK_CLAUSE": "((`rol` = _latin1\\'admin\\') or ((`nivel_admin` is null) and (`ambito_entidad` is null)))"
+    }
+  ]
+}

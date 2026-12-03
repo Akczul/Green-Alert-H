@@ -1,0 +1,15 @@
+{
+  "smtpAuthenticated": true,
+  "smtpAccepted": true,
+  "inboxConfirmedByUser": true,
+  "passwordResetConfirmedByUser": true,
+  "sqlTokenConsumed": true,
+  "previousSessionRevoked": true,
+  "oldAccessHttp": 403,
+  "oldRefreshHttp": 401,
+  "oldPasswordHttp": 401,
+  "newLoginPersisted": true,
+  "role": "ciudadano",
+  "googleAccountModified": false,
+  "limitations": "El access token anterior también puede haber expirado; su 403 no acredita por sí solo revocación. SQL confirma auth_version incrementada y refresh previo revocado. Reutilización concurrente y caducidad se verifican en MySQL aislado. El usuario confirmó personalmente recepción, cambio y nuevo login; no compartió enlace ni contraseña nueva."
+}

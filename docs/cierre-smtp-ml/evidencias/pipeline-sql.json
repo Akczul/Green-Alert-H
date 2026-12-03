@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "engine": "MySQL temporal real",
+  "synthetic": true,
+  "checks": [
+    "Dos solicitudes simultáneas: un único ganador, token consumido, auth_version incrementada y todas las sesiones revocadas",
+    "Token vencido rechazado por MySQL, sin depender del reloj del controlador",
+    "Extracción SQL semanal, cuadrícula, ceros y selección de zonas sin información del holdout",
+    "Rollback de reporte también revierte outbox y generación de caché",
+    "Outbox MySQL → Spring → Cassandra reales: ACK perdido, replay created=false, una fila de historial",
+    "Dos reconciliaciones Druid SUCCESS y agregados idénticos, sin duplicar el mismo evento"
+  ],
+  "projection": {
+    "history": [
+      {
+        "eventId": "4bf169f2-eec4-11f1-ab43-2a0edfe1280c",
+        "reportId": "a2bd6de8-ea85-4d17-815a-517bfa302417",
+        "schemaVersion": 1,
+        "type": "REPORT_CREATED",
+        "occurredAt": "2000-01-09T12:00:00Z",
+        "sourceRevision": 2,
+        "category": "demo_cierre",
+        "severity": 1,
+        "zone": null
+      }
+    ],
+    "first": [
+      {
+        "hour": "2000-01-09T12:00:00.000Z",
+        "category": "demo_cierre",
+        "severity": "1",
+        "zone": null,
+        "events": 3,
+        "reportsCreated": 3
+      }
+    ],
+    "second": [
+      {
+        "hour": "2000-01-09T12:00:00.000Z",
+        "category": "demo_cierre",
+        "severity": "1",
+        "zone": null,
+        "events": 3,
+        "reportsCreated": 3
+      }
+    ],
+    "states": [
+      "SUCCESS",
+      "SUCCESS"
+    ],
+    "tasks": [
+      "index_greenalert_events_v1_jeioldhe_2026-12-03T02:50:29.765Z",
+      "index_greenalert_events_v1_dipnokhg_2026-12-03T02:50:37.710Z"
+    ]
+  },
+  "scope": "Recorrido completo real con un hecho sintético del MySQL aislado; Cassandra/Druid existentes conservados, día 2000-01-09"
+}

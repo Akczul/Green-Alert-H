@@ -1,0 +1,35 @@
+{
+  "initial": {
+    "total": 227,
+    "counts": {
+      "CUMPLE": 154,
+      "CUMPLE PARCIALMENTE": 64,
+      "NO APLICA": 1,
+      "NO VERIFICADO": 8
+    },
+    "aplicables": 226,
+    "cumplen": 154,
+    "estricto": 68.14,
+    "obligatoriosAplicables": 223,
+    "obligatoriosCumplen": 151,
+    "porcentajeObligatorio": 67.71
+  },
+  "final": {
+    "total": 227,
+    "counts": {
+      "CUMPLE": 191,
+      "CUMPLE PARCIALMENTE": 27,
+      "NO APLICA": 1,
+      "NO VERIFICADO": 8
+    },
+    "aplicables": 226,
+    "cumplen": 191,
+    "estricto": 84.51,
+    "obligatoriosAplicables": 223,
+    "obligatoriosCumplen": 188,
+    "porcentajeObligatorio": 84.3
+  },
+  "pendientes": 35,
+  "bloqueadosProveedores": 0,
+  "pendientesFisicos": 2
+}

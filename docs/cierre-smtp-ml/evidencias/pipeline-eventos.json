@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "synthetic": true,
+  "day": "2000-01-08",
+  "report_id": "123251a8-87ef-4165-bd7e-749c429c16f3",
+  "checks": [
+    "Spring lote concurrente → Cassandra",
+    "replay sin duplicados tras ACK perdido",
+    "conflicto inmutable HTTP 409",
+    "historial Cassandra 4/4",
+    "reconciliación Druid explícita SUCCESS",
+    "rollup events=4 y reportsCreated=1",
+    "segunda reconciliación sin duplicar indicadores"
+  ],
+  "projection_tasks": [
+    "index_greenalert_events_v1_ejonceij_2026-12-03T02:37:15.372Z",
+    "index_greenalert_events_v1_fajnmiac_2026-12-03T02:37:28.256Z"
+  ],
+  "before": {
+    "events": 4,
+    "created": 1
+  },
+  "after": {
+    "events": 8,
+    "created": 2
+  },
+  "outbox": {
+    "total": 38,
+    "pending": "0",
+    "delivered": "38"
+  },
+  "limits": "MySQL consultado sin escrituras. Outbox transaccional se prueba en MySQL aislado con publicador doble; no se afirma transacción distribuida ni actualización en tiempo real."
+}

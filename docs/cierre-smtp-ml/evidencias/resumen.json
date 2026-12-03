@@ -1,0 +1,160 @@
+{
+  "dateLocal": "2026-12-02",
+  "generatedAt": "2026-12-03T04:14:22.494Z",
+  "tests": {
+    "express": {
+      "passed": 486
+    },
+    "react": {
+      "passed": 64,
+      "files": 14
+    },
+    "mobile": {
+      "passed": 63,
+      "files": 6,
+      "typecheck": "passed"
+    },
+    "fastapi": {
+      "fullSuite": 46,
+      "subsequentRuntimeCases": 3,
+      "newRuntimeCases": 2,
+      "uniqueCases": 48
+    },
+    "java": {
+      "passed": 11
+    },
+    "lint": "passed",
+    "syntax": "passed",
+    "compose": "passed",
+    "scope": "Suites afectadas ejecutadas por separado; no una corrida integral única. Logs y límites en 04-verificacion.md."
+  },
+  "smtp": {
+    "smtpAuthenticated": true,
+    "smtpAccepted": true,
+    "inboxConfirmedByUser": true,
+    "passwordResetConfirmedByUser": true,
+    "sqlTokenConsumed": true,
+    "previousSessionRevoked": true,
+    "oldAccessHttp": 403,
+    "oldRefreshHttp": 401,
+    "oldPasswordHttp": 401,
+    "newLoginPersisted": true,
+    "role": "ciudadano",
+    "googleAccountModified": false,
+    "limitations": "El access token anterior también puede haber expirado; su 403 no acredita por sí solo revocación. SQL confirma auth_version incrementada y refresh previo revocado. Reutilización concurrente y caducidad se verifican en MySQL aislado. El usuario confirmó personalmente recepción, cambio y nuevo login; no compartió enlace ni contraseña nueva."
+  },
+  "health": {
+    "persistentServices": 14,
+    "services": [
+      {
+        "service": "analytics",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "backend-prod",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "broker",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "cassandra",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "coordinator",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "events",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "frontend",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "historical",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "metadata",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "middlemanager",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "mongo",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "mysql",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "redis",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "zookeeper",
+        "state": "running",
+        "health": "healthy"
+      }
+    ]
+  },
+  "apk": {
+    "built": false,
+    "physicalAcceptance": false,
+    "sha256": "c558a6ad015bcd089bae2c0551b736bd78db876d65c049c58afa5a07bb745d71",
+    "sourceCommit": "3739d44d8ba515a9cc1853f0dedb6b244c77ffc0",
+    "mobileSourceTree": "7467f2f8b931d13f8b7f2deb87ee0a8b7ea682a2",
+    "nativeAbis": [
+      "arm64-v8a"
+    ],
+    "signing": "V2 verificada",
+    "limit": "Hash y árbol de fuentes; no equivale a instalación ni aceptación física nueva. URL inicial privada excluida.",
+    "latestAttempt": {
+      "exitCode": 4294967295,
+      "elapsedMs": 1271213,
+      "finishedAt": "2026-12-03T04:05:36.487Z",
+      "outcome": "interrupted",
+      "detail": "Build detenido cuando Docker/WSL dejó de responder durante CMake; no se acredita APK nueva. Artefacto anterior respaldado."
+    }
+  },
+  "machineLearning": {
+    "algorithm": "StandardScaler + Ridge",
+    "version": "weekly-count-ridge-temporal-v2",
+    "workers": 2,
+    "cvFits": 12,
+    "syntheticDemonstration": true,
+    "environmentalValidation": false,
+    "observedRealWeeks": 1,
+    "minimumWeeks": 20
+  },
+  "integrity": {
+    "githubContacted": true,
+    "authorizedTarget": "Akczul/Green-Alert-H",
+    "protectedDelivery": "D:/ENTREGA-GREENALERT; comprobación criptográfica final separada"
+  },
+  "pending": [
+    "Compilación actual de APK pendiente: el intento se interrumpió al dejar de responder Docker/WSL; artefacto anterior conservado",
+    "Aceptación física de la APK nueva",
+    "Historial real suficiente y validación ambiental antes de presentar el modelo como predictor validado"
+  ]
+}

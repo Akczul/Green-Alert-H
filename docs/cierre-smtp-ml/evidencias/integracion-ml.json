@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "checks": [
+    "HTTPS con CA del sistema: login local admin limitado y MFA existente, sin regeneración",
+    "React API → Express → FastAPI: job 202, entrenamiento paralelo, modelo consultable y métricas persistidas",
+    "Inferencia de 4 semanas, historial propio y agregación MongoDB de resultados reales del algoritmo sintético",
+    "Admin limitado: MySQL global prohibido; JSON nulo y horizonte inválido rechazados",
+    "Ciudadano: entrenamiento, listado, modelo y agregación prohibidos",
+    "Logout de las dos sesiones propias; sus access tokens quedan rechazados con HTTP 403 según contrato vigente"
+  ],
+  "model_id": "ec2497e9-a3dc-4bd3-87aa-e0fa45fecd8b",
+  "forecast_id": "a6a2422b-9a0b-4951-9055-6ec932858e11",
+  "source_kind": "synthetic",
+  "metrics": {
+    "mae": 1.2780487243080756,
+    "rmse": 1.7029409341811919,
+    "r2": 0.9507298909424384,
+    "baseline_lag1_mae": 1.95,
+    "train_samples": 320,
+    "test_samples": 80,
+    "train_through": "2025-08-04",
+    "test_from": "2025-08-11",
+    "test_through": "2025-12-22",
+    "protocol": "temporal_holdout_one_step_observed_lags"
+  },
+  "workers": 2,
+  "selection_fits": 12,
+  "limitations": "Prueba automatizada por API HTTPS; no equivale a aceptación visual React ni a validación ambiental con datos reales."
+}
