@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-12-03T04:20:01.313Z",
+  "protectedDeliveryFiles": 7,
+  "protectedDeliveryUnchanged": true,
+  "remote": "https://github.com/Akczul/Green-Alert-H.git",
+  "publishedCommit": "7f13896a3a712cc75c9ac1c3736f0480bbfee912",
+  "publishedHistoryCommits": 1,
+  "privateValueFindings": 0,
+  "historyScope": "Solo commits saneados de la rama de publicación. El historial académico original no es ancestro.",
+  "apkCurrentBuild": "interrupted; source tree differs from retained historical APK",
+  "folderRename": "prepared; not executed inside active session"
+}

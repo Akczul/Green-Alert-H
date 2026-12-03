@@ -9,6 +9,7 @@ Documentación de la intervención del **2 de diciembre de 2026**. Distingue imp
 5. [Mapa de código con funciones, líneas y fragmentos](05-mapa-tecnico.md), generado desde un commit local limpio.
 6. [Evidencias resumidas y saneadas](evidencias/resumen.json).
 7. [Cierre ejecutivo con los trece resultados solicitados](06-cierre-ejecutivo.md).
+8. [Publicación comprobada y continuidad de los pendientes](07-continuidad.md).
 
 La preparación completa y el TXT para el guion se generan en `D:\SUSTENTACION-GREENALERT\preparacion-sustentacion`. Credenciales, sesiones, contraseñas, factores MFA y enlaces de recuperación permanecen en archivos privados ignorados bajo `.local`; no forman parte de esta documentación ni de la publicación.
 

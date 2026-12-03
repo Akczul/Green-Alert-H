@@ -66,7 +66,8 @@ try {
   $moved = $true
   if ((Invoke-GitAt $new @('rev-parse','HEAD')) -ne $head -or
       (Invoke-GitAt $new @('branch','--show-current')) -ne $branch) { throw 'La identidad Git no coincide.' }
-  foreach ($file in @((Join-Path $new '.env.integracion'), $launcher)) {
+  foreach ($file in @((Join-Path $new '.env.integracion'), $launcher, (Join-Path $external 'build\mobile.override.yml'))) {
+    if (!(Test-Path -LiteralPath $file -PathType Leaf)) { continue }
     $text = [IO.File]::ReadAllText($file)
     $updated = $text.Replace($old,$new).Replace($old.Replace('\','/'),$new.Replace('\','/'))
     if ($updated -ne $text) { [IO.File]::WriteAllText($file,$updated,[Text.UTF8Encoding]::new($false)) }
