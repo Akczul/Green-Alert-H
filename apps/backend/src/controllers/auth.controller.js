@@ -1,3 +1,4 @@
+import { toPublicUser } from '../modules/identidad/domain/usuario-publico.js';
 import { seguridad, sessionLimits, passwordPolicyQueries } from '../bootstrap/seguridad.js';
 import { adminMfa } from '../bootstrap/admin-mfa.js';
 import { hashPassword, verifyPassword } from '../modules/identidad/adapters/outbound/passwords.js';
@@ -176,27 +177,7 @@ const buildAuthPayload = async (user, req, beforeSession) => {
   };
 };
 
-const toPublicUser = (user) => ({
-  id_usuario: user.id_usuario,
-  uuid: user.uuid,
-  nombre: user.nombre,
-  apellido: user.apellido,
-  email: user.email,
-  rol: user.rol,
-  id_entidad: user.id_entidad ?? null,
-  // Jerarquía administrativa (024): 'global' = superadministrador, 'ambito' = segundo nivel.
-  nivel_admin: user.rol === 'admin' ? (user.nivel_admin ?? null) : null,
-  ambito_entidad: user.rol === 'admin' ? (user.ambito_entidad ?? null) : null,
-  activo: user.activo,
-  email_verificado: user.email_verificado,
-  avatar_url: user.avatar_url,
-  telefono: user.telefono,
-  es_oauth: Boolean(user.google_id || user.facebook_id || (
-    typeof user.password_hash === 'string' && user.password_hash.startsWith('oauth:')
-  )),
-  notification_preferences: parseNotificationPreferences(user.notification_preferences),
-  created_at: user.created_at,
-});
+
 
 const isDevelopment = () => process.env.NODE_ENV === 'development';
 
@@ -603,69 +584,9 @@ export const logout = async (req, res, next) => {
   }
 };
 
-export const getPerfil = async (req, res, next) => {
-  try {
-    const id_usuario = req.user?.sub;
 
-    if (!id_usuario) {
-      return errorResponse(res, 'No autorizado.', 401);
-    }
 
-    const user = await UsuarioModel.findByIdWithDetails(id_usuario);
-    if (!user) {
-      return errorResponse(res, 'Usuario no encontrado.', 404);
-    }
 
-    return successResponse(res, { user }, 'Perfil obtenido correctamente.', 200);
-  } catch (error) {
-    return forwardAuthError(error, res, next);
-  }
-};
-
-export const updatePerfil = async (req, res, next) => {
-  try {
-    const id_usuario = req.user?.sub;
-
-    if (!id_usuario) {
-      return errorResponse(res, 'No autorizado.', 401);
-    }
-
-    const {
-      nombre,
-      apellido,
-      telefono,
-      avatar_url,
-    } = req.body ?? {};
-
-    if (!validarNombreUsuario(nombre)) {
-      return errorResponse(res, 'El nombre no es valido.', 400);
-    }
-
-    if (!validarNombreUsuario(apellido)) {
-      return errorResponse(res, 'El apellido no es valido.', 400);
-    }
-
-    if (!validarTelefono(telefono)) {
-      return errorResponse(res, 'El telefono no tiene un formato valido.', 400);
-    }
-
-    const payload = {
-      nombre: nombre.trim(),
-      apellido: apellido.trim(),
-      telefono: typeof telefono === 'string' ? (telefono.trim() || null) : null,
-      avatar_url: typeof avatar_url === 'string' ? (avatar_url.trim() || null) : null,
-    };
-
-    const updatedUser = await UsuarioModel.updatePerfil(id_usuario, payload);
-    if (!updatedUser) {
-      return errorResponse(res, 'Usuario no encontrado.', 404);
-    }
-
-    return successResponse(res, { user: updatedUser }, 'Perfil actualizado', 200);
-  } catch (error) {
-    return forwardAuthError(error, res, next);
-  }
-};
 
 export const updateAvatar = async (req, res, next) => {
   try {
@@ -712,66 +633,7 @@ export const updateAvatar = async (req, res, next) => {
   }
 };
 
-export const changePassword = async (req, res, next) => {
-  try {
-    const id_usuario = req.user?.sub;
-    const tokenEmail = req.user?.email;
 
-    if (!id_usuario) {
-      return errorResponse(res, 'No autorizado.', 401);
-    }
-
-    const {
-      currentPassword,
-      newPassword,
-      confirmPassword,
-    } = req.body ?? {};
-
-    if (
-      typeof currentPassword !== 'string' ||
-      typeof newPassword !== 'string' ||
-      typeof confirmPassword !== 'string'
-    ) {
-      return errorResponse(
-        res,
-        'currentPassword, newPassword y confirmPassword son obligatorios.',
-        400
-      );
-    }
-
-    if (newPassword !== confirmPassword) {
-      return errorResponse(res, 'La nueva contrasena y la confirmacion no coinciden.', 400);
-    }
-
-    if (!tokenEmail) {
-      return errorResponse(res, 'No autorizado.', 401);
-    }
-
-    const user = await UsuarioModel.findByEmail(tokenEmail);
-    if (!user || Number(user.id_usuario) !== Number(id_usuario)) {
-      return errorResponse(res, 'Usuario no encontrado.', 404);
-    }
-
-    if (!await verifyPassword(currentPassword, user.password_hash)) {
-      return errorResponse(res, 'La contrasena actual es incorrecta.', 401);
-    }
-
-    const passwordPolicy = await seguridad.validarNuevaPassword(newPassword, user);
-
-    const newPasswordHash = await hashPassword(newPassword);
-    const updatedUser = await UsuarioModel.updatePassword(id_usuario, newPasswordHash, {
-      authVersion: Number(user.auth_version ?? 0), role: user.rol, mfaGuaranteed: passwordPolicy.mfaGuaranteed,
-    });
-
-    if (!updatedUser) {
-      return errorResponse(res, 'Usuario no encontrado.', 404);
-    }
-
-    return successResponse(res, null, 'Contrasena actualizada. Se cerraron las sesiones activas.', 200);
-  } catch (error) {
-    return forwardAuthError(error, res, next);
-  }
-};
 
 export const forgotPassword = async (req, res, next) => {
   try {
@@ -824,58 +686,7 @@ export const forgotPassword = async (req, res, next) => {
   }
 };
 
-export const resetPassword = async (req, res, next) => {
-  try {
-    const { token, newPassword, confirmPassword } = req.body ?? {};
 
-    if (typeof token !== 'string' || !/^[a-f0-9]{64}$/.test(token)) {
-      return errorResponse(res, 'Token invalido.', 400);
-    }
-
-    if (
-      typeof newPassword !== 'string' ||
-      typeof confirmPassword !== 'string'
-    ) {
-      return errorResponse(
-        res,
-        'newPassword y confirmPassword son obligatorios.',
-        400
-      );
-    }
-
-    if (newPassword !== confirmPassword) {
-      return errorResponse(res, 'La nueva contrasena y la confirmacion no coinciden.', 400);
-    }
-
-    const tokenHash = hashToken(token);
-    const user = await UsuarioModel.findByResetToken(tokenHash);
-
-    if (!user || !user.token_reset_exp) {
-      return errorResponse(res, 'Token invalido o expirado.', 400);
-    }
-
-    const expiresAt = new Date(user.token_reset_exp);
-    if (Number.isNaN(expiresAt.getTime()) || expiresAt.getTime() < Date.now()) {
-      await UsuarioModel.clearResetToken(user.id_usuario, tokenHash);
-      return errorResponse(res, 'Token invalido o expirado.', 400);
-    }
-
-    const passwordPolicy = await seguridad.validarNuevaPassword(newPassword, user);
-
-    const newPasswordHash = await hashPassword(newPassword);
-    const consumed = await UsuarioModel.consumeResetToken(user.id_usuario, tokenHash, newPasswordHash, {
-      authVersion: Number(user.auth_version ?? 0), role: user.rol, mfaGuaranteed: passwordPolicy.mfaGuaranteed,
-    });
-    if (!consumed) {
-      return errorResponse(res, 'Token invalido o expirado.', 400);
-    }
-
-    // Solo un token válido permite conocer el correo de esta recuperación; no hay consulta pública de roles.
-    return successResponse(res, { email: user.email }, 'Contrasena actualizada correctamente. Se cerraron las sesiones activas.', 200);
-  } catch (error) {
-    return forwardAuthError(error, res, next);
-  }
-};
 
 export const getPasswordPolicy = async (req, res, next) => {
   try { return successResponse(res, await passwordPolicyQueries.forUser(req.user.sub), 'Politica de contrasena actual.'); }
@@ -886,39 +697,7 @@ export const getResetPasswordPolicy = async (req, res, next) => {
   catch (error) { return forwardAuthError(error, res, next); }
 };
 
-export const verifyEmail = async (req, res, next) => {
-  try {
-    const { token } = req.query ?? {};
 
-    if (typeof token !== 'string' || token.length < 10) {
-      return errorResponse(res, 'Token de verificacion invalido.', 400);
-    }
-
-    const tokenHash = hashToken(token);
-    const user = await UsuarioModel.findByEmailVerificationToken(tokenHash);
-
-    if (!user || !user.email_verification_exp) {
-      return errorResponse(res, 'Token de verificacion invalido o expirado.', 400);
-    }
-
-    if (user.email_verificado) {
-      await UsuarioModel.clearEmailVerificationToken(user.id_usuario);
-      return successResponse(res, null, 'El correo ya estaba verificado.', 200);
-    }
-
-    const expiresAt = new Date(user.email_verification_exp);
-    if (Number.isNaN(expiresAt.getTime()) || expiresAt.getTime() < Date.now()) {
-      await UsuarioModel.clearEmailVerificationToken(user.id_usuario);
-      return errorResponse(res, 'Token de verificacion invalido o expirado.', 400);
-    }
-
-    await UsuarioModel.verifyEmail(user.id_usuario);
-
-    return successResponse(res, null, 'Correo verificado correctamente.', 200);
-  } catch (error) {
-    return forwardAuthError(error, res, next);
-  }
-};
 
 // ============ HANDLERS PARA VERIFICACIÓN DE EMAIL CON OTP ============
 
@@ -1033,140 +812,11 @@ export const sendVerificationOtp = async (req, res, next) => {
 };
 
 // Verifica el OTP y marca el email como verificado
-export const verifyEmailOtp = async (req, res, next) => {
-  try {
-    const id_usuario = req.user?.sub;
 
-    if (!id_usuario) {
-      return errorResponse(res, 'No autorizado.', 401);
-    }
-
-    const otp_code = req.body?.otp_code ?? req.body?.codigo;
-
-    if (typeof otp_code !== 'string' || otp_code.length !== 6 || !/^\d{6}$/.test(otp_code)) {
-      return errorResponse(res, 'El código OTP debe ser un número de 6 dígitos.', 400);
-    }
-
-    const user = await UsuarioModel.findById(id_usuario);
-    if (!user) {
-      return errorResponse(res, 'Usuario no encontrado.', 404);
-    }
-
-    // Si email ya está verificado, retorna 409
-    if (user.email_verificado) {
-      return errorResponse(res, 'El email ya está verificado.', 409);
-    }
-
-    // Verificar si hay un OTP pendiente
-    const otpCodeHash = hashOtpCode(otp_code);
-    const userWithOtp = await UsuarioModel.findByOtpHash(otpCodeHash);
-
-    if (!userWithOtp || Number(userWithOtp.id_usuario) !== Number(id_usuario)) {
-      await UsuarioModel.incrementOtpAttempts(id_usuario);
-      return errorResponse(res, 'Código OTP incorrecto.', 400);
-    }
-
-    // Verificar expiración
-    const expiresAt = new Date(userWithOtp.otp_exp).getTime();
-    if (Number.isNaN(expiresAt) || expiresAt < Date.now()) {
-      await UsuarioModel.clearOtp(id_usuario);
-      return errorResponse(res, 'El código OTP ha expirado. Solicita uno nuevo.', 400);
-    }
-
-    // Verificar intentos fallidos
-    if (userWithOtp.otp_attempts >= MAX_OTP_ATTEMPTS) {
-      await UsuarioModel.clearOtp(id_usuario);
-      return errorResponse(
-        res,
-        'Demasiados intentos fallidos. Se ha generado un nuevo código. Solicítalo nuevamente.',
-        429
-      );
-    }
-
-    // Marcar email como verificado
-    await UsuarioModel.verifyEmail(id_usuario);
-    
-    // Limpiar OTP
-    await UsuarioModel.clearOtp(id_usuario);
-
-    const verifiedUser = await UsuarioModel.findByIdWithDetails(id_usuario);
-
-    return successResponse(
-      res,
-      { user: toPublicUser(verifiedUser) },
-      'Email verificado correctamente.',
-      200
-    );
-  } catch (error) {
-    return forwardAuthError(error, res, next);
-  }
-};
 
 // ============ HANDLER PARA ACTUALIZAR PREFERENCIAS DE NOTIFICACIONES ============
 
-export const updateNotifications = async (req, res, next) => {
-  try {
-    const id_usuario = req.user?.sub;
-    if (!id_usuario) return errorResponse(res, 'No autorizado.', 401);
 
-    const preferences = req.body?.preferences ?? req.body;
-    if (!preferences || typeof preferences !== 'object' || Array.isArray(preferences)) {
-      return errorResponse(res, 'Las preferencias deben ser un objeto.', 400);
-    }
-
-    const validKeys = ['email_alerts', 'push_notifications', 'report_updates', 'weekly_summary'];
-    const validatedPreferences = {};
-    const invalidKeys = Object.keys(preferences).filter((key) => !validKeys.includes(key));
-
-    if (invalidKeys.length > 0) {
-      return errorResponse(
-        res,
-        `Preferencias no permitidas: ${invalidKeys.join(', ')}.`,
-        400
-      );
-    }
-
-    for (const key of validKeys) {
-      if (key in preferences) validatedPreferences[key] = Boolean(preferences[key]);
-    }
-
-    if (Object.keys(validatedPreferences).length === 0) {
-      return errorResponse(res, 'Debe enviar al menos una preferencia valida.', 400);
-    }
-
-    const user = await UsuarioModel.findByIdWithDetails(id_usuario);
-    if (!user) {
-      return errorResponse(res, 'Usuario no encontrado.', 404);
-    }
-
-    const notificationPreferences = {
-      ...DEFAULT_NOTIFICATION_PREFERENCES,
-      ...(user.notification_preferences || {}),
-      ...validatedPreferences,
-    };
-
-    const updatedUser = await UsuarioModel.updateNotificationPreferences(
-      id_usuario,
-      notificationPreferences
-    );
-
-    if (!updatedUser) {
-      return errorResponse(res, 'Usuario no encontrado.', 404);
-    }
-
-    return successResponse(
-      res,
-      {
-        preferences: updatedUser.notification_preferences,
-        user: toPublicUser(updatedUser),
-      },
-      'Preferencias de notificaciones actualizadas.',
-      200
-    );
-  } catch (error) {
-    return forwardAuthError(error, res, next);
-  }
-};
 
 // ============ MÉTODOS PARA AUTENTICACIÓN CON GOOGLE OAUTH ============
 
@@ -1613,3 +1263,5 @@ export const microsoftCallback = async (req, res, next) => {
     return forwardAuthError(error, res, next);
   }
 };
+
+export {getPerfil,updatePerfil,changePassword,resetPassword,verifyEmail,verifyEmailOtp,updateNotifications} from '../bootstrap/cuenta-personal.js';

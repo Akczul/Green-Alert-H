@@ -2,15 +2,23 @@ openapi: 3.0.3
 info:
   title: Green Alert Backend API
   version: 0.1.0
-  description: |
+  description: >
     Especificacion OpenAPI del backend de Green Alert.
-    Seguridad critica: nuevas contrasenas de al menos 15 caracteres; ocho solo con MFA garantizada por el servidor y factor persistido. Lista local;
+
+    Seguridad critica: nuevas contrasenas de al menos 15 caracteres; ocho solo con MFA garantizada por el servidor y
+    factor persistido. Lista local;
+
     JWT con sid/ver y validacion de sesion activa en MySQL. JWT legacy requieren login.
+
     Tokens/sesiones invalidos devuelven 403; store no disponible, 503.
+
     Contrato detallado: docs/contrato-autenticacion-seguridad.md.
 
+
     Las rutas se montan con `API_PREFIX`. Por defecto `API_PREFIX` esta vacio,
+
     por lo que las rutas reales son `/auth`, `/reportes`, `/categorias`, etc.
+
     En desarrollo el frontend puede usar `/api` si Vite conserva ese prefijo; configurar API_PREFIX=/api.
 servers:
   - url: http://localhost:3000
@@ -36,10 +44,9 @@ components:
       type: apiKey
       in: cookie
       name: __Host-ga_at
-      description: >-
-        Cliente web (cabecera X-GreenAlert-Client: web). JWT de acceso en cookie HttpOnly, Secure, SameSite=Strict. Toda
-        escritura exige X-CSRF-Token igual a la cookie __Host-ga_csrf (doble envío); sin él responde 403. La app móvil
-        usa bearerAuth y SecureStore.
+      description: "Cliente web (cabecera X-GreenAlert-Client: web). JWT de acceso en cookie HttpOnly, Secure,
+        SameSite=Strict. Toda escritura exige X-CSRF-Token igual a la cookie __Host-ga_csrf (doble envío); sin él
+        responde 403. La app móvil usa bearerAuth y SecureStore."
     bearerAuth:
       type: http
       scheme: bearer
@@ -56,17 +63,32 @@ components:
   schemas:
     PasswordPolicyEnvelope:
       type: object
-      required: [ status, message, data ]
+      required:
+        - status
+        - message
+        - data
       properties:
-        status: { type: string, enum: [ success ] }
-        message: { type: string }
+        status:
+          type: string
+          enum:
+            - success
+        message:
+          type: string
         data:
           type: object
-          required: [ minLength, mfaGuaranteed ]
+          required:
+            - minLength
+            - mfaGuaranteed
           additionalProperties: false
           properties:
-            minLength: { type: integer, enum: [ 8, 15 ] }
-            mfaGuaranteed: { type: boolean, description: Ocho solo con MFA obligatoria y factor persistido verificados en el servidor. }
+            minLength:
+              type: integer
+              enum:
+                - 8
+                - 15
+            mfaGuaranteed:
+              type: boolean
+              description: Ocho solo con MFA obligatoria y factor persistido verificados en el servidor.
     ApiSuccess:
       type: object
       properties:
@@ -77,16 +99,22 @@ components:
           type: string
           example: Operacion realizada correctamente.
         data:
+          type: object
           nullable: true
+          description: Envoltura histórica genérica; consultar el esquema específico de cada operación.
     ApiError:
       type: object
       properties:
         status:
           type: string
-          example: error
+          enum:
+            - error
         message:
           type: string
-          example: Recurso no encontrado.
+      required:
+        - status
+        - message
+      description: Los errores productivos omiten data y no reflejan secretos. Desarrollo puede incluir details.
     AuthTokens:
       type: object
       properties:
@@ -117,29 +145,81 @@ components:
           example: juan@example.com
         rol:
           type: string
-          enum: [ ciudadano, moderador, admin, entidad ]
+          enum:
+            - ciudadano
+            - moderador
+            - admin
+            - entidad
           example: ciudadano
         telefono:
           type: string
           nullable: true
           example: "+573001112233"
         activo:
+          oneOf:
+            - type: boolean
+            - type: integer
+              enum:
+                - 0
+                - 1
+        email_verificado:
+          oneOf:
+            - type: boolean
+            - type: integer
+              enum:
+                - 0
+                - 1
+        nivel_admin:
+          type: string
+          enum:
+            - global
+            - ambito
+            - null
+          nullable: true
+        id_entidad:
+          type: integer
+          nullable: true
+        ambito_entidad:
+          type: integer
+          nullable: true
+        avatar_url:
+          type: string
+          nullable: true
+        es_oauth:
           type: boolean
-          example: true
+        notification_preferences:
+          $ref: "#/components/schemas/Preferencias"
+      required:
+        - id_usuario
+        - email
+        - rol
     ReporteEstado:
       type: string
       description: |
         La API acepta `en proceso` y lo normaliza internamente a `en_proceso`.
         Los valores persistidos usan guion bajo.
-      enum: [ pendiente, en_proceso, resuelto, rechazado ]
+      enum:
+        - pendiente
+        - en_proceso
+        - resuelto
+        - rechazado
       example: pendiente
     ReporteEstadoEntrada:
       type: string
-      enum: [ pendiente, "en proceso", en_proceso, resuelto, rechazado ]
+      enum:
+        - pendiente
+        - en proceso
+        - en_proceso
+        - resuelto
+        - rechazado
       example: en proceso
     NivelSeveridad:
       type: string
-      enum: [ bajo, medio, alto, critico ]
+      enum:
+        - bajo
+        - medio
+        - alto
+        - critico
       example: alto
     Reporte:
       type: object
@@ -171,7 +251,7 @@ components:
           example: Se observa agua oscura y mal olor.
         direccion:
           type: string
-          example: Calle 10
+          nullable: true
         municipio:
           type: string
           nullable: true
@@ -181,13 +261,25 @@ components:
           nullable: true
           example: Cesar
         latitud:
-          type: number
-          nullable: true
-          example: 10.45
+          oneOf:
+            - type: number
+            - type: string
+              pattern: ^-?\d+(\.\d+)?$
+            - type: object
+              nullable: true
+              enum:
+                - null
+          description: MySQL DECIMAL se conserva como cadena en contratos heredados; geometría calculada puede ser numérica.
         longitud:
-          type: number
-          nullable: true
-          example: -73.25
+          oneOf:
+            - type: number
+            - type: string
+              pattern: ^-?\d+(\.\d+)?$
+            - type: object
+              nullable: true
+              enum:
+                - null
+          description: MySQL DECIMAL se conserva como cadena en contratos heredados; geometría calculada puede ser numérica.
         estado:
           $ref: "#/components/schemas/ReporteEstado"
         confianza_evidencia:
@@ -208,7 +300,9 @@ components:
           example: 15
         tipo_archivo:
           type: string
-          enum: [ imagen, video ]
+          enum:
+            - imagen
+            - video
           example: imagen
         url_archivo:
           type: string
@@ -217,13 +311,24 @@ components:
         nombre_original:
           type: string
           example: foto.png
+          nullable: true
         mime_type:
           type: string
-          enum: [ image/jpeg, image/jpg, image/png, image/webp, image/gif, video/mp4, video/quicktime ]
+          enum:
+            - image/jpeg
+            - image/jpg
+            - image/png
+            - image/webp
+            - image/gif
+            - video/mp4
+            - video/quicktime
+            - null
           example: image/png
+          nullable: true
         tamano_bytes:
           type: integer
           example: 102400
+          nullable: true
         hash_sha256:
           type: string
           nullable: true
@@ -240,19 +345,45 @@ components:
           type: string
           example: Reportes relacionados con fuentes hidricas.
         activo:
-          type: boolean
-          example: true
+          oneOf:
+            - type: boolean
+            - type: integer
+              enum:
+                - 0
+                - 1
+        icono:
+          type: string
+          nullable: true
+        color_hex:
+          type: string
+          nullable: true
+        nivel_prioridad_default:
+          type: integer
+          nullable: true
+      required:
+        - codigo
+        - nombre
     TipoAsignacion:
       type: string
-      enum: [ principal, apoyo ]
+      enum:
+        - principal
+        - apoyo
       example: principal
     PrioridadAsignacion:
       type: string
-      enum: [ baja, media, alta, critica ]
+      enum:
+        - baja
+        - media
+        - alta
+        - critica
       example: critica
     EstadoAtencion:
       type: string
-      enum: [ pendiente, en_atencion, atendido, cerrado ]
+      enum:
+        - pendiente
+        - en_atencion
+        - atendido
+        - cerrado
       example: en_atencion
     AsignacionEntidad:
       type: object
@@ -833,6 +964,300 @@ components:
               latest_at:
                 type: string
                 format: date-time
+    Preferencias:
+      type: object
+      properties:
+        email_alerts:
+          type: boolean
+        push_notifications:
+          type: boolean
+        report_updates:
+          type: boolean
+        weekly_summary:
+          type: boolean
+    AuthData:
+      type: object
+      properties:
+        user:
+          $ref: "#/components/schemas/Usuario"
+        token:
+          type: string
+        accessToken:
+          type: string
+        refreshToken:
+          type: string
+        refreshTokenExpiresAt:
+          type: string
+          format: date-time
+        session:
+          type: string
+          enum:
+            - cookie
+        accessTokenExpiresAt:
+          type: string
+          format: date-time
+          nullable: true
+        pendingEmailVerification:
+          type: boolean
+      required:
+        - user
+      description: "Bearer/móvil: tokens y refreshTokenExpiresAt. Cliente web X-GreenAlert-Client:web: cookies HttpOnly,
+        session=cookie y accessTokenExpiresAt; sin tokens en JSON. MFA admin se verifica antes de emitir sesión."
+    ReportesPagina:
+      type: object
+      properties:
+        reportes:
+          type: array
+          items:
+            $ref: "#/components/schemas/Reporte"
+        total:
+          type: integer
+        limit:
+          type: integer
+        offset:
+          type: integer
+      required:
+        - reportes
+        - total
+    StatsReportes:
+      type: object
+      properties:
+        total_reportes:
+          type: number
+          nullable: true
+        reportes_este_mes:
+          type: number
+          nullable: true
+        pendientes:
+          type: number
+          nullable: true
+        en_proceso:
+          type: number
+          nullable: true
+        resueltos:
+          type: number
+          nullable: true
+        municipios_activos:
+          type: number
+          nullable: true
+        con_seguimiento:
+          type: number
+          nullable: true
+        total_usuarios:
+          type: number
+          nullable: true
+    StatsCategoria:
+      type: object
+      properties:
+        codigo:
+          type: string
+        nombre:
+          type: string
+        icono:
+          type: string
+          nullable: true
+        color_hex:
+          type: string
+          nullable: true
+        total_reportes:
+          type: number
+          nullable: true
+        pendientes:
+          type: number
+          nullable: true
+        en_proceso:
+          type: number
+          nullable: true
+        resueltos:
+          type: number
+          nullable: true
+        rechazados:
+          type: number
+          nullable: true
+        criticos:
+          type: number
+          nullable: true
+    Clasificacion:
+      type: object
+      properties:
+        categoria:
+          type: string
+        nombre:
+          type: string
+        confianza:
+          type: number
+        subcategoria:
+          type: string
+          nullable: true
+        confianza_subcategoria:
+          type: number
+        severidad:
+          $ref: "#/components/schemas/NivelSeveridad"
+        confianza_severidad:
+          type: number
+        etiquetas:
+          type: array
+          items:
+            type: string
+      required:
+        - categoria
+        - confianza
+        - etiquetas
+    Sugerencia:
+      type: object
+      properties:
+        titulo:
+          type: string
+        descripcion:
+          type: string
+        categoria:
+          type: string
+        subcategoria:
+          type: string
+          nullable: true
+        confianza:
+          type: number
+        etiquetas:
+          type: array
+          items:
+            type: string
+      required:
+        - titulo
+        - descripcion
+    NotificacionesPagina:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Notificacion"
+        meta:
+          type: object
+          properties:
+            total:
+              type: integer
+            no_leidas:
+              type: integer
+            limit:
+              type: integer
+            offset:
+              type: integer
+          required:
+            - total
+            - no_leidas
+            - limit
+            - offset
+      required:
+        - items
+        - meta
+    AlertasPagina:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/AlertaEntidad"
+        meta:
+          type: object
+          properties:
+            total:
+              type: integer
+            no_leidas:
+              type: integer
+            limit:
+              type: integer
+            offset:
+              type: integer
+      required:
+        - items
+        - meta
+    ChatRespuesta:
+      type: object
+      properties:
+        sessionId:
+          type: string
+        respuesta:
+          type: string
+        intent:
+          type: string
+        fuente:
+          type: string
+          enum:
+            - offline
+            - groq
+            - gemini
+        sugerencias:
+          type: array
+          items:
+            type: string
+        cards:
+          type: array
+          items:
+            type: object
+            properties:
+              titulo:
+                type: string
+              descripcion:
+                type: string
+              tipo:
+                type: string
+                enum:
+                  - alerta
+              data:
+                $ref: "#/components/schemas/AnalyticsRiskZone"
+            required:
+              - titulo
+              - descripcion
+              - tipo
+              - data
+        estadoAmbiental:
+          type: string
+        latencia_ms:
+          type: number
+      required:
+        - respuesta
+        - intent
+        - fuente
+        - sugerencias
+        - cards
+        - estadoAmbiental
+        - latencia_ms
+    Evento:
+      type: object
+      properties:
+        eventId:
+          type: string
+          format: uuid
+        reportId:
+          type: string
+          format: uuid
+        schemaVersion:
+          type: integer
+        sourceRevision:
+          type: integer
+        type:
+          type: string
+        occurredAt:
+          type: string
+          format: date-time
+        category:
+          type: string
+          nullable: true
+        severity:
+          type: integer
+          nullable: true
+        zone:
+          type: string
+          nullable: true
+        status:
+          type: string
+          nullable: true
+      required:
+        - eventId
+        - reportId
+        - schemaVersion
+        - type
+        - occurredAt
   responses:
     BadRequest:
       description: Solicitud invalida.
@@ -891,21 +1316,35 @@ components:
 paths:
   /auth/password-policy:
     get:
-      tags: [ Autenticacion ]
+      tags:
+        - Autenticacion
       summary: Política de contraseña de la cuenta autenticada.
-      security: [ { bearerAuth: [] }, { cookieAuth: [] } ]
+      security:
+        - bearerAuth: []
+        - cookieAuth: []
       responses:
         "200":
           description: Mínimo calculado por el servidor. No acepta correo ni rol del cliente.
           content:
             application/json:
-              schema: { $ref: "#/components/schemas/PasswordPolicyEnvelope" }
-              example: { status: success, message: Politica de contrasena actual., data: { minLength: 15, mfaGuaranteed: false } }
-        "403": { $ref: "#/components/responses/Forbidden" }
-        "500": { $ref: "#/components/responses/ServerError" }
+              schema:
+                $ref: "#/components/schemas/PasswordPolicyEnvelope"
+              example:
+                status: success
+                message: Politica de contrasena actual.
+                data:
+                  minLength: 15
+                  mfaGuaranteed: false
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "500":
+          $ref: "#/components/responses/ServerError"
   /auth/reset-password/policy:
     post:
-      tags: [ Autenticacion ]
+      tags:
+        - Autenticacion
       summary: Política de recuperación mediante posesión del token vigente.
       security: []
       description: No consume el token ni consulta cuentas por correo. Sujeto al limitador de autenticación y CSRF si el
@@ -916,198 +1355,595 @@ paths:
           application/json:
             schema:
               type: object
-              required: [ token ]
+              required:
+                - token
               properties:
-                token: { type: string, pattern: '^[a-f0-9]{64}$', writeOnly: true }
+                token:
+                  type: string
+                  pattern: ^[a-f0-9]{64}$
+                  writeOnly: true
       responses:
         "200":
           description: Token válido y cuenta activa; política calculada con estado persistido.
           content:
             application/json:
-              schema: { $ref: "#/components/schemas/PasswordPolicyEnvelope" }
-        "400": { $ref: "#/components/responses/BadRequest" }
-        "403": { $ref: "#/components/responses/Forbidden" }
+              schema:
+                $ref: "#/components/schemas/PasswordPolicyEnvelope"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
         "429":
           description: Demasiados intentos.
-        "500": { $ref: "#/components/responses/ServerError" }
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "500":
+          $ref: "#/components/responses/ServerError"
   /integracion/analisis/riesgo:
     post:
       operationId: analizarRiesgoAmbiental
-      summary: 'Snapshot MySQL autorizado a FastAPI y MongoDB; admin/moderador'
-      tags: [ Analitica ]
-      security: [ { bearerAuth: [] } ]
+      summary: Snapshot MySQL autorizado a FastAPI y MongoDB; admin/moderador
+      tags:
+        - Analitica
+      security:
+        - bearerAuth: []
       requestBody:
         content:
           application/json:
             schema:
               type: object
               properties:
-                dias: { type: integer, minimum: 1, maximum: 180, default: 30 }
+                dias:
+                  type: integer
+                  minimum: 1
+                  maximum: 180
+                  default: 30
       responses:
-        '200':
+        "200":
           description: Operación completada
           content:
             application/json:
               schema:
                 type: object
-                required: [ status, message, data ]
                 properties:
-                  status: { type: string, enum: [ success ] }
-                  message: { type: string }
-                  data: {}
-        '400': { description: Parámetros inválidos }
-        '401': { description: Falta token }
-        '403': { description: Sesión rechazada o rol no autorizado }
-        '404': { description: Objeto inexistente o fuera de ámbito }
-        '413': { description: Snapshot excede 20000 reportes }
-        '503': { description: Integración sin configurar o dependencia no disponible }
-        '504': { description: Timeout del servicio interno }
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    $ref: "#/components/schemas/AnalyticsRunRecord"
+                required:
+                  - status
+                  - message
+                  - data
+        "400":
+          description: Parámetros inválidos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Falta token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: Sesión rechazada o rol no autorizado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Objeto inexistente o fuera de ámbito
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "413":
+          description: Snapshot excede 20000 reportes
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Integración sin configurar o dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "504":
+          description: Timeout del servicio interno
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /integracion/reportes/{id}/historial:
     get:
       operationId: historialAmbiental
-      summary: 'Historial Cassandra; propietario, admin/moderador o entidad asignada'
-      tags: [ Analitica ]
-      security: [ { bearerAuth: [] } ]
+      summary: Historial Cassandra; propietario, admin/moderador o entidad asignada
+      tags:
+        - Analitica
+      security:
+        - bearerAuth: []
       parameters:
-        - { name: id, in: path, required: true, schema: { type: integer, minimum: 1 } }
-        - { name: from, in: query, schema: { type: string, format: date-time } }
-        - { name: to, in: query, schema: { type: string, format: date-time } }
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+        - name: from
+          in: query
+          schema:
+            type: string
+            format: date-time
+        - name: to
+          in: query
+          schema:
+            type: string
+            format: date-time
       responses:
-        '200':
+        "200":
           description: Operación completada
           content:
             application/json:
               schema:
                 type: object
-                required: [ status, message, data ]
                 properties:
-                  status: { type: string, enum: [ success ] }
-                  message: { type: string }
-                  data: {}
-        '400': { description: Parámetros inválidos }
-        '401': { description: Falta token }
-        '403': { description: Sesión rechazada o rol no autorizado }
-        '404': { description: Objeto inexistente o fuera de ámbito }
-        '413': { description: Snapshot excede 20000 reportes }
-        '503': { description: Integración sin configurar o dependencia no disponible }
-        '504': { description: Timeout del servicio interno }
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Evento"
+                required:
+                  - status
+                  - message
+                  - data
+        "400":
+          description: Parámetros inválidos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Falta token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: Sesión rechazada o rol no autorizado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Objeto inexistente o fuera de ámbito
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "413":
+          description: Snapshot excede 20000 reportes
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Integración sin configurar o dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "504":
+          description: Timeout del servicio interno
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /integracion/indicadores:
     get:
       operationId: indicadoresAmbientales
-      summary: 'Indicadores Druid; admin/moderador; horas UTC completas'
-      tags: [ Analitica ]
-      security: [ { bearerAuth: [] } ]
+      summary: Indicadores Druid; admin/moderador; horas UTC completas
+      tags:
+        - Analitica
+      security:
+        - bearerAuth: []
       parameters:
-        - { name: from, in: query, schema: { type: string, format: date-time } }
-        - { name: to, in: query, schema: { type: string, format: date-time } }
+        - name: from
+          in: query
+          schema:
+            type: string
+            format: date-time
+        - name: to
+          in: query
+          schema:
+            type: string
+            format: date-time
       responses:
-        '200':
+        "200":
           description: Operación completada
           content:
             application/json:
               schema:
                 type: object
-                required: [ status, message, data ]
                 properties:
-                  status: { type: string, enum: [ success ] }
-                  message: { type: string }
-                  data: {}
-        '400': { description: Parámetros inválidos }
-        '401': { description: Falta token }
-        '403': { description: Sesión rechazada o rol no autorizado }
-        '404': { description: Objeto inexistente o fuera de ámbito }
-        '413': { description: Snapshot excede 20000 reportes }
-        '503': { description: Integración sin configurar o dependencia no disponible }
-        '504': { description: Timeout del servicio interno }
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        hour:
+                          type: string
+                        category:
+                          type: string
+                        severity:
+                          type: string
+                          nullable: true
+                        zone:
+                          type: string
+                          nullable: true
+                        events:
+                          type: number
+                        reportsCreated:
+                          type: number
+                required:
+                  - status
+                  - message
+                  - data
+        "400":
+          description: Parámetros inválidos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Falta token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: Sesión rechazada o rol no autorizado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Objeto inexistente o fuera de ámbito
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "413":
+          description: Snapshot excede 20000 reportes
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Integración sin configurar o dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "504":
+          description: Timeout del servicio interno
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /integracion/cache/metricas:
     get:
       operationId: metricasCache
-      summary: 'Métricas Redis por proceso; admin'
-      tags: [ Analitica ]
-      security: [ { bearerAuth: [] } ]
+      summary: Métricas Redis por proceso; admin
+      tags:
+        - Analitica
+      security:
+        - bearerAuth: []
       responses:
-        '200':
+        "200":
           description: Operación completada
           content:
             application/json:
               schema:
                 type: object
-                required: [ status, message, data ]
                 properties:
-                  status: { type: string, enum: [ success ] }
-                  message: { type: string }
-                  data: {}
-        '400': { description: Parámetros inválidos }
-        '401': { description: Falta token }
-        '403': { description: Sesión rechazada o rol no autorizado }
-        '404': { description: Objeto inexistente o fuera de ámbito }
-        '413': { description: Snapshot excede 20000 reportes }
-        '503': { description: Integración sin configurar o dependencia no disponible }
-        '504': { description: Timeout del servicio interno }
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      hits:
+                        type: integer
+                      misses:
+                        type: integer
+                      errors:
+                        type: integer
+                      operations:
+                        type: integer
+                      latencyMs:
+                        type: number
+                      invalidations:
+                        type: integer
+                      ready:
+                        type: boolean
+                      ttlSeconds:
+                        type: integer
+                      averageLatencyMs:
+                        type: number
+                      mode:
+                        type: string
+                required:
+                  - status
+                  - message
+                  - data
+        "400":
+          description: Parámetros inválidos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Falta token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: Sesión rechazada o rol no autorizado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Objeto inexistente o fuera de ámbito
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "413":
+          description: Snapshot excede 20000 reportes
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Integración sin configurar o dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "504":
+          description: Timeout del servicio interno
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /integracion/eventos/reenviar:
     post:
       operationId: reenviarOutbox
-      summary: 'Entregar pendientes durables; admin; conserva event_id'
-      tags: [ Analitica ]
-      security: [ { bearerAuth: [] } ]
+      summary: Entregar pendientes durables; admin; conserva event_id
+      tags:
+        - Analitica
+      security:
+        - bearerAuth: []
       responses:
-        '200':
+        "200":
           description: Operación completada
           content:
             application/json:
               schema:
                 type: object
-                required: [ status, message, data ]
                 properties:
-                  status: { type: string, enum: [ success ] }
-                  message: { type: string }
-                  data: {}
-        '400': { description: Parámetros inválidos }
-        '401': { description: Falta token }
-        '403': { description: Sesión rechazada o rol no autorizado }
-        '404': { description: Objeto inexistente o fuera de ámbito }
-        '413': { description: Snapshot excede 20000 reportes }
-        '503': { description: Integración sin configurar o dependencia no disponible }
-        '504': { description: Timeout del servicio interno }
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      delivered:
+                        type: integer
+                      selected:
+                        type: integer
+                      pending:
+                        type: boolean
+                    required:
+                      - delivered
+                required:
+                  - status
+                  - message
+                  - data
+        "400":
+          description: Parámetros inválidos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Falta token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: Sesión rechazada o rol no autorizado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Objeto inexistente o fuera de ámbito
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "413":
+          description: Snapshot excede 20000 reportes
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Integración sin configurar o dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "504":
+          description: Timeout del servicio interno
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /integracion/eventos/reconciliar/{day}:
     post:
       operationId: reconciliarEventos
-      summary: 'Reconstruye día UTC Druid desde Cassandra; admin'
-      tags: [ Analitica ]
-      security: [ { bearerAuth: [] } ]
+      summary: Reconstruye día UTC Druid desde Cassandra; admin
+      tags:
+        - Analitica
+      security:
+        - bearerAuth: []
       parameters:
-        - { name: day, in: path, required: true, schema: { type: string, format: date } }
+        - name: day
+          in: path
+          required: true
+          schema:
+            type: string
+            format: date
       responses:
-        '200':
+        "200":
           description: Operación completada
           content:
             application/json:
               schema:
                 type: object
-                required: [ status, message, data ]
                 properties:
-                  status: { type: string, enum: [ success ] }
-                  message: { type: string }
-                  data: {}
-        '400': { description: Parámetros inválidos }
-        '401': { description: Falta token }
-        '403': { description: Sesión rechazada o rol no autorizado }
-        '404': { description: Objeto inexistente o fuera de ámbito }
-        '413': { description: Snapshot excede 20000 reportes }
-        '503': { description: Integración sin configurar o dependencia no disponible }
-        '504': { description: Timeout del servicio interno }
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      task:
+                        type: string
+                        nullable: true
+                      state:
+                        type: string
+                      events:
+                        type: integer
+                      interval:
+                        type: string
+                required:
+                  - status
+                  - message
+                  - data
+        "400":
+          description: Parámetros inválidos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Falta token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: Sesión rechazada o rol no autorizado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Objeto inexistente o fuera de ámbito
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "413":
+          description: Snapshot excede 20000 reportes
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Integración sin configurar o dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "504":
+          description: Timeout del servicio interno
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /health:
     get:
-      tags: [ Salud ]
+      tags:
+        - Salud
       summary: Verifica estado del servidor y base de datos.
       responses:
         "200":
           description: Servicio disponible.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - ok
+                  message:
+                    type: string
+                  database:
+                    type: string
+                    enum:
+                      - conectada
+                  timestamp:
+                    type: string
+                    format: date-time
+                required:
+                  - status
+                  - message
+                  - database
+                  - timestamp
         "500":
           $ref: "#/components/responses/ServerError"
+      security: []
   /auth/register:
     post:
-      tags: [ Autenticacion ]
+      tags:
+        - Autenticacion
       summary: Registra un usuario ciudadano.
       requestBody:
         required: true
@@ -1115,7 +1951,11 @@ paths:
           application/json:
             schema:
               type: object
-              required: [ nombre, apellido, email, password ]
+              required:
+                - nombre
+                - apellido
+                - email
+                - password
               properties:
                 nombre:
                   type: string
@@ -1152,15 +1992,32 @@ paths:
                   accessToken: eyJ...
                   refreshToken: 90f...
                   pendingEmailVerification: true
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    $ref: "#/components/schemas/AuthData"
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
         "409":
           $ref: "#/components/responses/Conflict"
         "500":
           $ref: "#/components/responses/ServerError"
+      security: []
   /auth/login:
     post:
-      tags: [ Autenticacion ]
+      tags:
+        - Autenticacion
       summary: Inicia sesion con email, contrasena y TOTP cuando MFA administrativa es obligatoria.
       requestBody:
         required: true
@@ -1168,7 +2025,9 @@ paths:
           application/json:
             schema:
               type: object
-              required: [ email, password ]
+              required:
+                - email
+                - password
               properties:
                 email:
                   type: string
@@ -1178,13 +2037,31 @@ paths:
                   type: string
                   format: password
                   example: Password123
+                  minLength: 1
                 totp:
                   type: string
-                  pattern: '^[0-9]{6}$'
-                  description: Requerido para rol admin cuando ADMIN_MFA_REQUIRED=true; código de autenticador de un solo uso.
+                  pattern: ^\d{6}$
+                  description: Solicitar únicamente después del reto MFA administrativo; nunca necesario para ciudadano.
       responses:
         "200":
           description: Sesion iniciada.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    $ref: "#/components/schemas/AuthData"
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -1193,11 +2070,17 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "429":
           description: Límite de intentos de acceso alcanzado.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
         "500":
           $ref: "#/components/responses/ServerError"
+      security: []
   /auth/refresh:
     post:
-      tags: [ Autenticacion ]
+      tags:
+        - Autenticacion
       summary: Rota refresh token y emite nuevo access token.
       requestBody:
         required: true
@@ -1205,20 +2088,40 @@ paths:
           application/json:
             schema:
               type: object
-              required: [ refreshToken ]
+              required:
+                - refreshToken
               properties:
                 refreshToken:
                   type: string
       responses:
         "200":
           description: Tokens renovados.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    $ref: "#/components/schemas/AuthData"
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+      security: []
   /auth/oauth/exchange:
     post:
-      tags: [ Autenticacion ]
+      tags:
+        - Autenticacion
       summary: Canjea codigo temporal OAuth por tokens del backend.
       requestBody:
         required: true
@@ -1226,26 +2129,50 @@ paths:
           application/json:
             schema:
               type: object
-              required: [ code ]
+              required:
+                - code
               properties:
                 code:
                   type: string
                 totp:
                   type: string
-                  pattern: '^\d{6}$'
-                  description: Obligatorio cuando la cuenta federada es administradora (MFA); máximo 5 intentos por código.
+                  pattern: ^\d{6}$
+                  description: Solicitar únicamente después del reto MFA administrativo; nunca necesario para ciudadano.
       responses:
         "200":
           description: Tokens emitidos (en cookies si el cliente es web).
-        "403":
-          description: MFA administrativa requerida o código TOTP inválido.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    $ref: "#/components/schemas/AuthData"
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: MFA administrativa requerida o código TOTP inválido.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+      security: []
   /auth/logout:
     post:
-      tags: [ Autenticacion ]
+      tags:
+        - Autenticacion
       summary: Cierra sesion individual o global.
       description: |
         Logout individual revoca la familia del refresh, incluyendo JWT y refresh posteriores de esa sesion.
@@ -1256,21 +2183,80 @@ paths:
       responses:
         "200":
           description: Sesion cerrada.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    nullable: true
+                    enum:
+                      - null
+                required:
+                  - status
+                  - message
+                  - data
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                refreshToken:
+                  type: string
+                allDevices:
+                  type: boolean
   /auth/perfil:
     get:
-      tags: [ Usuarios ]
+      tags:
+        - Usuarios
       summary: Obtiene perfil del usuario autenticado.
       security:
         - bearerAuth: []
       responses:
         "200":
           description: Perfil obtenido.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      user:
+                        $ref: "#/components/schemas/Usuario"
+                    required:
+                      - user
+                required:
+                  - status
+                  - message
+                  - data
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
     patch:
-      tags: [ Usuarios ]
+      tags:
+        - Usuarios
       summary: Actualiza perfil del usuario autenticado.
       security:
         - bearerAuth: []
@@ -1289,13 +2275,38 @@ paths:
       responses:
         "200":
           description: Perfil actualizado.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      user:
+                        $ref: "#/components/schemas/Usuario"
+                    required:
+                      - user
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
   /auth/avatar:
     patch:
-      tags: [ Usuarios ]
+      tags:
+        - Usuarios
       summary: Actualiza avatar con archivo de imagen.
       security:
         - bearerAuth: []
@@ -1311,13 +2322,38 @@ paths:
       responses:
         "200":
           description: Avatar actualizado.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      user:
+                        $ref: "#/components/schemas/Usuario"
+                    required:
+                      - user
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
   /auth/cambiar-contrasena:
     patch:
-      tags: [ Usuarios ]
+      tags:
+        - Usuarios
       summary: Cambia contrasena del usuario autenticado.
       security:
         - bearerAuth: []
@@ -1327,50 +2363,115 @@ paths:
           application/json:
             schema:
               type: object
-              required: [ currentPassword, newPassword, confirmPassword ]
+              required:
+                - currentPassword
+                - newPassword
+                - confirmPassword
               properties:
-                currentPassword: { type: string, format: password, writeOnly: true, description: No se reaplica longitud a la contraseña existente. }
+                currentPassword:
+                  type: string
+                  format: password
+                  writeOnly: true
+                  description: No se reaplica longitud a la contraseña existente.
                 newPassword:
-                  {
-                    type: string,
-                    format: password,
-                    minLength: 8,
-                    writeOnly: true,
-                    description: Quince por defecto; ocho solo con MFA obligatoria y factor persistido. Consultar /auth/password-policy.
-                      Admite frases de 64 o más caracteres.
-                  }
-                confirmPassword: { type: string, format: password, writeOnly: true, description: Debe coincidir exactamente con newPassword. }
+                  type: string
+                  format: password
+                  minLength: 8
+                  writeOnly: true
+                  description: Quince por defecto; ocho solo con MFA obligatoria y factor persistido. Consultar /auth/password-policy.
+                    Admite frases de 64 o más caracteres.
+                confirmPassword:
+                  type: string
+                  format: password
+                  writeOnly: true
+                  description: Debe coincidir exactamente con newPassword.
       responses:
         "200":
           description: Contrasena actualizada.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    nullable: true
+                    enum:
+                      - null
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
   /auth/notificaciones:
     patch:
-      tags: [ Usuarios ]
+      tags:
+        - Usuarios
       summary: Actualiza preferencias de notificacion.
       security:
         - bearerAuth: []
       requestBody:
+        required: true
         content:
           application/json:
-            example:
-              email_alerts: true
-              push_notifications: false
-              report_updates: true
-              weekly_summary: false
+            schema:
+              oneOf:
+                - $ref: "#/components/schemas/Preferencias"
+                - type: object
+                  properties:
+                    preferences:
+                      $ref: "#/components/schemas/Preferencias"
+                  required:
+                    - preferences
       responses:
         "200":
           description: Preferencias actualizadas.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      user:
+                        $ref: "#/components/schemas/Usuario"
+                      preferences:
+                        $ref: "#/components/schemas/Preferencias"
+                    required:
+                      - user
+                      - preferences
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
   /auth/verify-email:
     get:
-      tags: [ Autenticacion ]
+      tags:
+        - Autenticacion
       summary: Verifica email usando token de enlace.
       parameters:
         - in: query
@@ -1380,49 +2481,172 @@ paths:
       responses:
         "200":
           description: Email verificado.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    nullable: true
+                    enum:
+                      - null
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
+      security: []
   /auth/enviar-verificacion:
     post:
-      tags: [ Autenticacion ]
+      tags:
+        - Autenticacion
       summary: Envia OTP de verificacion de email.
       security:
         - bearerAuth: []
       responses:
         "200":
           description: OTP enviado.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      email:
+                        type: string
+                      expiresIn:
+                        type: integer
+                      cooldown:
+                        type: integer
+                required:
+                  - status
+                  - message
+                  - data
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
   /auth/verificar-email:
     post:
-      tags: [ Autenticacion ]
+      tags:
+        - Autenticacion
       summary: Verifica email usando OTP.
       security:
         - bearerAuth: []
       requestBody:
+        required: true
         content:
           application/json:
-            example:
-              otp: "123456"
+            schema:
+              oneOf:
+                - type: object
+                  properties:
+                    otp_code:
+                      type: string
+                      pattern: ^\d{6}$
+                  required:
+                    - otp_code
+                - type: object
+                  properties:
+                    codigo:
+                      type: string
+                      pattern: ^\d{6}$
+                  required:
+                    - codigo
       responses:
         "200":
           description: Email verificado.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      user:
+                        $ref: "#/components/schemas/Usuario"
+                    required:
+                      - user
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
   /auth/forgot-password:
     post:
-      tags: [ Autenticacion ]
+      tags:
+        - Autenticacion
       summary: Solicita recuperacion de contrasena.
       responses:
         "200":
           description: Solicitud procesada.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    nullable: true
+                    enum:
+                      - null
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  format: email
+              required:
+                - email
   /auth/reset-password:
     post:
-      tags: [ Autenticacion ]
+      tags:
+        - Autenticacion
       summary: Restablece contrasena con token.
       requestBody:
         required: true
@@ -1430,53 +2654,188 @@ paths:
           application/json:
             schema:
               type: object
-              required: [ token, newPassword, confirmPassword ]
+              required:
+                - token
+                - newPassword
+                - confirmPassword
               properties:
-                token: { type: string, pattern: '^[a-f0-9]{64}$', writeOnly: true }
+                token:
+                  type: string
+                  pattern: ^[a-f0-9]{64}$
+                  writeOnly: true
                 newPassword:
-                  {
-                    type: string,
-                    format: password,
-                    minLength: 8,
-                    writeOnly: true,
-                    description: Quince por defecto; ocho solo con MFA garantizada. Consultar /auth/reset-password/policy con el token.
-                  }
-                confirmPassword: { type: string, format: password, writeOnly: true, description: Debe coincidir con newPassword. }
+                  type: string
+                  format: password
+                  minLength: 8
+                  writeOnly: true
+                  description: Quince por defecto; ocho solo con MFA garantizada. Consultar /auth/reset-password/policy con el token.
+                confirmPassword:
+                  type: string
+                  format: password
+                  writeOnly: true
+                  description: Debe coincidir con newPassword.
       responses:
         "200":
           description: Contrasena restablecida.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      email:
+                        type: string
+                        format: email
+                    required:
+                      - email
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
+      security: []
   /auth/google/url:
     get:
-      tags: [ Autenticacion ]
+      tags:
+        - Autenticacion
       summary: Genera URL de autorizacion de Google.
       description: Genera state y nonce de un uso y vincula el intento al navegador con cookie ga_google_state Secure HttpOnly
         SameSite=Lax, acotada al callback.
       responses:
         "200":
           description: URL generada.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      url:
+                        type: string
+                        format: uri
+                    required:
+                      - url
+                required:
+                  - status
+                  - message
+                  - data
+      security: []
   /auth/google:
     post:
-      tags: [ Autenticacion ]
+      tags:
+        - Autenticacion
       summary: Login con access token de Google.
       responses:
         "200":
           description: Login completado.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    $ref: "#/components/schemas/AuthData"
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - type: object
+                  properties:
+                    id_token:
+                      type: string
+                    totp:
+                      type: string
+                      pattern: ^\d{6}$
+                  required:
+                    - id_token
+                - type: object
+                  properties:
+                    access_token:
+                      type: string
+                    totp:
+                      type: string
+                      pattern: ^\d{6}$
+                  required:
+                    - access_token
   /auth/google/login:
     post:
-      tags: [ Autenticacion ]
+      tags:
+        - Autenticacion
       summary: Login con id_token de Google.
       responses:
         "200":
           description: Login completado.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    $ref: "#/components/schemas/AuthData"
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id_token:
+                  type: string
+                totp:
+                  type: string
+                  pattern: ^\d{6}$
+                  description: Solicitar únicamente después del reto MFA administrativo; nunca necesario para ciudadano.
+              required:
+                - id_token
   /auth/google/callback:
     get:
-      tags: [ Autenticacion ]
+      tags:
+        - Autenticacion
       summary: Callback OAuth de Google.
       description: Requiere state válido, cookie del mismo intento, verificador PKCE S256 conservado solo en servidor, ID
         token con firma/audiencia/caducidad verificadas por el SDK, nonce coincidente y correo verificado. El access
@@ -1489,13 +2848,27 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           description: Identidad Google no verificada.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
         "403":
           description: Cuenta desactivada o eliminada lógicamente.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
         "409":
           description: Conflicto de identidad o vinculación concurrente.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+      security: []
   /auth/microsoft/url:
     get:
-      tags: [ Autenticacion ]
+      tags:
+        - Autenticacion
       summary: URL de autorización OpenID Connect de Microsoft Entra ID (Authorization Code + PKCE S256).
       description: El backend genera state, nonce y code_verifier de un solo uso (10 min) y vincula state a la cookie
         ga_microsoft_state Secure/HttpOnly/SameSite=Lax del callback. El rol se asigna en GreenAlert.
@@ -1507,23 +2880,49 @@ paths:
               schema:
                 type: object
                 properties:
-                  status: { type: string }
-                  message: { type: string }
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
                   data:
                     type: object
                     properties:
-                      url: { type: string, format: uri }
+                      url:
+                        type: string
+                        format: uri
+                    required:
+                      - url
+                required:
+                  - status
+                  - message
+                  - data
         "503":
           description: Proveedor no configurado (MICROSOFT_CLIENT_ID/SECRET/REDIRECT_URI).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+      security: []
   /auth/microsoft/callback:
     get:
-      tags: [ Autenticacion ]
+      tags:
+        - Autenticacion
       summary: Callback OIDC; verifica id_token (JWKS, iss, aud, exp, nonce) y redirige con código temporal.
       description: Exige la cookie ga_microsoft_state del mismo navegador. La cancelación consume el intento y retira la
         cookie. No se aceptan roles del proveedor; las altas crean ciudadanos.
       parameters:
-        - { name: code, in: query, required: true, schema: { type: string } }
-        - { name: state, in: query, required: true, schema: { type: string } }
+        - name: code
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: state
+          in: query
+          required: true
+          schema:
+            type: string
       responses:
         "303":
           description: Redirección a /auth/callback#oauth_code=...; canjear con POST /auth/oauth/exchange.
@@ -1531,34 +2930,115 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           description: id_token inválido (firma, emisor, audiencia, nonce o expiración).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
         "409":
           description: Correo ya registrado sin email_verified del proveedor, o identidad vinculada a otra cuenta.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+      security: []
   /auth/facebook/url:
     get:
-      tags: [ Autenticacion ]
+      tags:
+        - Autenticacion
       summary: Genera URL de autorizacion de Facebook.
       responses:
         "200":
           description: URL generada.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      url:
+                        type: string
+                        format: uri
+                    required:
+                      - url
+                required:
+                  - status
+                  - message
+                  - data
+      security: []
   /auth/facebook:
     post:
-      tags: [ Autenticacion ]
+      tags:
+        - Autenticacion
       summary: Login con Facebook.
       responses:
         "200":
           description: Login completado.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    $ref: "#/components/schemas/AuthData"
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - type: object
+                  properties:
+                    code:
+                      type: string
+                  required:
+                    - code
+                - type: object
+                  properties:
+                    access_token:
+                      type: string
+                  required:
+                    - access_token
   /auth/facebook/callback:
     get:
-      tags: [ Autenticacion ]
+      tags:
+        - Autenticacion
       summary: Callback OAuth de Facebook.
       responses:
         "302":
           description: Redireccion al frontend con codigo temporal.
+        "303":
+          description: Redirección al frontend con código opaco de un solo uso en fragmento; nunca tokens de proveedor.
+          headers:
+            Location:
+              schema:
+                type: string
+                format: uri
+      security: []
   /reportes:
     get:
-      tags: [ Reportes ]
+      tags:
+        - Reportes
       summary: Lista reportes con filtros.
       security:
         - bearerAuth: []
@@ -1593,10 +3073,32 @@ paths:
       responses:
         "200":
           description: Reportes obtenidos.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    $ref: "#/components/schemas/ReportesPagina"
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
     post:
-      tags: [ Reportes ]
+      tags:
+        - Reportes
       summary: Crea un reporte ambiental con evidencias opcionales.
       security:
         - bearerAuth: []
@@ -1606,7 +3108,11 @@ paths:
           multipart/form-data:
             schema:
               type: object
-              required: [ tipo_contaminacion, nivel_severidad, titulo, direccion ]
+              required:
+                - tipo_contaminacion
+                - nivel_severidad
+                - titulo
+                - direccion
               properties:
                 tipo_contaminacion:
                   type: string
@@ -1644,6 +3150,28 @@ paths:
       responses:
         "201":
           description: Reporte creado.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      reporte:
+                        $ref: "#/components/schemas/Reporte"
+                    required:
+                      - reporte
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           description: Datos invalidos, tipo de archivo no permitido, mas de 10 evidencias o mas de un video.
           content:
@@ -1661,11 +3189,14 @@ paths:
                     message: Solo puedes adjuntar hasta 10 evidencias por reporte.
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
         "500":
           $ref: "#/components/responses/ServerError"
   /reportes/{id}:
     get:
-      tags: [ Reportes ]
+      tags:
+        - Reportes
       summary: Obtiene un reporte por ID.
       security:
         - bearerAuth: []
@@ -1675,28 +3206,44 @@ paths:
       responses:
         "200":
           description: Reporte obtenido.
-        "404":
-          $ref: "#/components/responses/NotFound"
-    patch:
-      tags: [ Reportes ]
-      summary: Actualiza un reporte.
-      description: El administrador de ámbito solo gestiona reportes de su comunidad o asignados a su organización. El estado
-        previo se compara al escribir; una edición concurrente puede responder 409.
-      security:
-        - bearerAuth: []
-      parameters:
-        - $ref: "#/components/parameters/IdParam"
-      requestBody:
-        content:
-          application/json:
-            example:
-              estado: en proceso
-              comentario_moderacion: Validado por moderador.
-      responses:
-        "200":
-          description: Reporte actualizado.
-        "409":
-          $ref: "#/components/responses/Conflict"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      reporte:
+                        $ref: "#/components/schemas/Reporte"
+                      evidencias:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/Evidencia"
+                      autor:
+                        type: object
+                        properties:
+                          nombre:
+                            type: string
+                          apellido:
+                            type: string
+                          avatar_url:
+                            type: string
+                            nullable: true
+                    required:
+                      - reporte
+                      - evidencias
+                      - autor
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -1705,8 +3252,74 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+    patch:
+      tags:
+        - Reportes
+      summary: Actualiza un reporte.
+      description: El administrador de ámbito solo gestiona reportes de su comunidad o asignados a su organización. El estado
+        previo se compara al escribir; una edición concurrente puede responder 409.
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                titulo:
+                  type: string
+                descripcion:
+                  type: string
+                  nullable: true
+                direccion:
+                  type: string
+                estado:
+                  $ref: "#/components/schemas/ReporteEstadoEntrada"
+                nivel_severidad:
+                  $ref: "#/components/schemas/NivelSeveridad"
+                comentario:
+                  type: string
+      responses:
+        "200":
+          description: Reporte actualizado.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      reporte:
+                        $ref: "#/components/schemas/Reporte"
+                    required:
+                      - reporte
+                required:
+                  - status
+                  - message
+                  - data
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
     delete:
-      tags: [ Reportes ]
+      tags:
+        - Reportes
       summary: Elimina logicamente un reporte.
       security:
         - bearerAuth: []
@@ -1715,6 +3328,28 @@ paths:
       responses:
         "200":
           description: Reporte eliminado.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    nullable: true
+                    enum:
+                      - null
+                required:
+                  - status
+                  - message
+                  - data
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
@@ -1723,18 +3358,39 @@ paths:
           $ref: "#/components/responses/NotFound"
   /reportes/mis-reportes:
     get:
-      tags: [ Reportes ]
+      tags:
+        - Reportes
       summary: Lista reportes del usuario autenticado.
       security:
         - bearerAuth: []
       responses:
         "200":
           description: Reportes propios obtenidos.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    $ref: "#/components/schemas/ReportesPagina"
+                required:
+                  - status
+                  - message
+                  - data
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
   /reportes/{id}/like:
     post:
-      tags: [ Reportes ]
+      tags:
+        - Reportes
       summary: Alterna like del usuario autenticado sobre un reporte.
       security:
         - bearerAuth: []
@@ -1743,13 +3399,42 @@ paths:
       responses:
         "200":
           description: Like registrado o retirado.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      liked:
+                        type: boolean
+                      likes_count:
+                        type: integer
+                    required:
+                      - liked
+                required:
+                  - status
+                  - message
+                  - data
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
   /reportes/{id}/asignaciones:
     post:
-      tags: [ Entidades ]
+      tags:
+        - Entidades
       summary: Asigna manualmente un reporte a una entidad responsable.
       security:
         - bearerAuth: []
@@ -1782,6 +3467,34 @@ paths:
       responses:
         "201":
           description: Reporte asignado a entidad.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      reporte:
+                        $ref: "#/components/schemas/Reporte"
+                      entidad:
+                        $ref: "#/components/schemas/Entidad"
+                      asignacion:
+                        $ref: "#/components/schemas/AsignacionEntidad"
+                    required:
+                      - reporte
+                      - entidad
+                      - asignacion
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -1792,7 +3505,8 @@ paths:
           $ref: "#/components/responses/NotFound"
   /reportes/{id}/evidencias:
     get:
-      tags: [ Evidencias ]
+      tags:
+        - Evidencias
       summary: Lista evidencias de un reporte.
       security:
         - bearerAuth: []
@@ -1801,6 +3515,35 @@ paths:
       responses:
         "200":
           description: Evidencias obtenidas.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      evidencias:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/Evidencia"
+                      total:
+                        type: integer
+                    required:
+                      - evidencias
+                      - total
+                required:
+                  - status
+                  - message
+                  - data
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
@@ -1808,7 +3551,8 @@ paths:
         "404":
           $ref: "#/components/responses/NotFound"
     post:
-      tags: [ Evidencias ]
+      tags:
+        - Evidencias
       summary: Agrega una evidencia a un reporte existente.
       security:
         - bearerAuth: []
@@ -1819,7 +3563,8 @@ paths:
           multipart/form-data:
             schema:
               type: object
-              required: [ file ]
+              required:
+                - file
               properties:
                 file:
                   type: string
@@ -1827,6 +3572,28 @@ paths:
       responses:
         "201":
           description: Evidencia agregada.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      evidencia:
+                        $ref: "#/components/schemas/Evidencia"
+                    required:
+                      - evidencia
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -1835,7 +3602,8 @@ paths:
           $ref: "#/components/responses/Forbidden"
   /reportes/{id}/evidencias/{evidenciaId}:
     delete:
-      tags: [ Evidencias ]
+      tags:
+        - Evidencias
       summary: Elimina logicamente una evidencia y su asset remoto.
       security:
         - bearerAuth: []
@@ -1849,6 +3617,28 @@ paths:
       responses:
         "200":
           description: Evidencia eliminada.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    nullable: true
+                    enum:
+                      - null
+                required:
+                  - status
+                  - message
+                  - data
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
@@ -1859,7 +3649,8 @@ paths:
           $ref: "#/components/responses/ServerError"
   /reportes/analizar-imagen:
     post:
-      tags: [ Reportes ]
+      tags:
+        - Reportes
       summary: Analiza una imagen para clasificacion asistida.
       security:
         - bearerAuth: []
@@ -1875,54 +3666,289 @@ paths:
       responses:
         "200":
           description: Imagen analizada.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    $ref: "#/components/schemas/Clasificacion"
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
   /reportes/sugerir-contenido:
     post:
-      tags: [ Reportes ]
+      tags:
+        - Reportes
       summary: Sugiere titulo y descripcion desde evidencias.
       security:
         - bearerAuth: []
       responses:
         "200":
           description: Contenido sugerido.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    $ref: "#/components/schemas/Sugerencia"
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                files:
+                  type: array
+                  items:
+                    type: string
+                    format: binary
+                file:
+                  type: string
+                  format: binary
+                categoria:
+                  type: string
   /reportes/stats:
     get:
-      tags: [ Analitica ]
+      tags:
+        - Analitica
       summary: Estadisticas generales de reportes.
       responses:
         "200":
           description: Estadisticas obtenidas.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      stats:
+                        $ref: "#/components/schemas/StatsReportes"
+                    required:
+                      - stats
+                required:
+                  - status
+                  - message
+                  - data
+      security: []
   /reportes/stats/categoria:
     get:
-      tags: [ Analitica ]
+      tags:
+        - Analitica
       summary: Estadisticas de reportes por categoria.
       responses:
         "200":
           description: Estadisticas obtenidas.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/StatsCategoria"
+                      total:
+                        type: integer
+                    required:
+                      - data
+                      - total
+                required:
+                  - status
+                  - message
+                  - data
+      security: []
   /reportes/stats/timeline:
     get:
-      tags: [ Analitica ]
+      tags:
+        - Analitica
       summary: Serie temporal de reportes.
       responses:
         "200":
           description: Estadisticas obtenidas.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            periodo_key:
+                              type: string
+                            periodo:
+                              type: string
+                            periodo_inicio:
+                              type: string
+                            total_reportes:
+                              type: number
+                            bajo:
+                              type: number
+                            medio:
+                              type: number
+                            alto:
+                              type: number
+                            critico:
+                              type: number
+                            resueltos:
+                              type: number
+                      bucket:
+                        type: string
+                        enum:
+                          - week
+                          - month
+                      limit:
+                        type: integer
+                      total:
+                        type: integer
+                    required:
+                      - data
+                      - bucket
+                      - limit
+                      - total
+                required:
+                  - status
+                  - message
+                  - data
+      security: []
   /reportes/stats/heatmap:
     get:
-      tags: [ Analitica ]
+      tags:
+        - Analitica
       summary: Puntos para mapa de calor.
       responses:
         "200":
           description: Puntos obtenidos.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id_reporte:
+                              type: integer
+                            tipo_contaminacion:
+                              type: string
+                            estado:
+                              $ref: "#/components/schemas/ReporteEstado"
+                            municipio:
+                              type: string
+                              nullable: true
+                            latitud:
+                              oneOf:
+                                - type: number
+                                - type: string
+                                  pattern: ^-?\d+(\.\d+)?$
+                                - type: object
+                                  nullable: true
+                                  enum:
+                                    - null
+                              description: MySQL DECIMAL se conserva como cadena en contratos heredados; geometría calculada puede ser numérica.
+                            longitud:
+                              oneOf:
+                                - type: number
+                                - type: string
+                                  pattern: ^-?\d+(\.\d+)?$
+                                - type: object
+                                  nullable: true
+                                  enum:
+                                    - null
+                              description: MySQL DECIMAL se conserva como cadena en contratos heredados; geometría calculada puede ser numérica.
+                            intensidad:
+                              oneOf:
+                                - type: number
+                                - type: string
+                            nivel_severidad:
+                              $ref: "#/components/schemas/NivelSeveridad"
+                            created_at:
+                              type: string
+                              format: date-time
+                      total:
+                        type: integer
+                    required:
+                      - data
+                      - total
+                required:
+                  - status
+                  - message
+                  - data
+      security: []
   /reportes/stats/ia:
     get:
-      tags: [ Analitica ]
+      tags:
+        - Analitica
       summary: Estadisticas de analisis IA.
       description: El conteo de procesados no mide exactitud. accuracy.aceptadas, accuracy.modificadas y accuracy.porcentaje
         son null mientras no exista evaluación humana persistida.
@@ -1931,11 +3957,91 @@ paths:
       responses:
         "200":
           description: Estadisticas obtenidas.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          total_procesados:
+                            type: integer
+                          accuracy:
+                            type: object
+                            properties:
+                              aceptadas:
+                                type: number
+                                nullable: true
+                              modificadas:
+                                type: number
+                                nullable: true
+                              porcentaje:
+                                type: number
+                                nullable: true
+                          confianza:
+                            type: object
+                            properties:
+                              promedio:
+                                type: number
+                              distribucion:
+                                type: object
+                                properties:
+                                  baja:
+                                    type: integer
+                                  media:
+                                    type: integer
+                                  alta:
+                                    type: integer
+                          top_etiquetas:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                label:
+                                  type: string
+                                nombre:
+                                  type: string
+                                count:
+                                  type: integer
+                          timeline:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                fecha:
+                                  type: string
+                                procesados:
+                                  type: integer
+                        required:
+                          - total_procesados
+                          - accuracy
+                          - confianza
+                          - top_etiquetas
+                          - timeline
+                    required:
+                      - data
+                required:
+                  - status
+                  - message
+                  - data
+        "401":
+          $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
   /reportes/trending:
     get:
-      tags: [ Analitica ]
+      tags:
+        - Analitica
       summary: Lista reportes destacados por actividad.
       security:
         - bearerAuth: []
@@ -1943,20 +4049,75 @@ paths:
       responses:
         "200":
           description: Reportes obtenidos.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    $ref: "#/components/schemas/ReportesPagina"
+                required:
+                  - status
+                  - message
+                  - data
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
   /reportes/export:
     get:
-      tags: [ Analitica ]
+      tags:
+        - Analitica
       summary: Exporta reportes para administracion.
       security:
         - bearerAuth: []
       responses:
         "200":
           description: Export generado.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      reportes:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/Reporte"
+                    required:
+                      - reportes
+                required:
+                  - status
+                  - message
+                  - data
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                type: string
+                format: binary
+        "401":
+          $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+      description: Solo administración global o moderación con alcance global. format=json devuelve JSON; los demás valores
+        producen XLSX.
   /reportes/zonas-riesgo:
     get:
-      tags: [ Analitica ]
+      tags:
+        - Analitica
       summary: Calcula zonas de riesgo.
       security:
         - bearerAuth: []
@@ -1980,11 +4141,45 @@ paths:
       responses:
         "200":
           description: Zonas obtenidas.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      actualizado_en:
+                        type: string
+                        format: date-time
+                      celda_grados:
+                        type: number
+                      zonas:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/AnalyticsRiskZone"
+                    required:
+                      - actualizado_en
+                      - celda_grados
+                      - zonas
+                required:
+                  - status
+                  - message
+                  - data
+        "401":
+          $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
   /reportes/alertas-predictivas:
     get:
-      tags: [ Analitica ]
+      tags:
+        - Analitica
       summary: Lista alertas predictivas.
       security:
         - bearerAuth: []
@@ -1994,7 +4189,11 @@ paths:
           name: nivel_min
           schema:
             type: string
-            enum: [ bajo, medio, alto, critico ]
+            enum:
+              - bajo
+              - medio
+              - alto
+              - critico
         - in: query
           name: limite
           schema:
@@ -2002,30 +4201,220 @@ paths:
       responses:
         "200":
           description: Alertas obtenidas.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      generado_en:
+                        type: string
+                        format: date-time
+                      alertas:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                              title: Id
+                            zona_id:
+                              type: string
+                              title: Zona Id
+                            centro:
+                              additionalProperties:
+                                type: number
+                              type: object
+                              title: Centro
+                            tipo_dominante:
+                              type: string
+                              title: Tipo Dominante
+                            subcategoria_dominante:
+                              title: Subcategoria Dominante
+                              type: string
+                              nullable: true
+                            municipio:
+                              title: Municipio
+                              type: string
+                              nullable: true
+                            departamento:
+                              title: Departamento
+                              type: string
+                              nullable: true
+                            n_reportes:
+                              type: integer
+                              title: N Reportes
+                            n_reportes_previo:
+                              type: integer
+                              title: N Reportes Previo
+                            tendencia:
+                              type: string
+                              enum:
+                                - subiendo
+                                - bajando
+                                - estable
+                              title: Tendencia
+                            severidad_promedio:
+                              type: number
+                              title: Severidad Promedio
+                            ultimo_reporte:
+                              title: Ultimo Reporte
+                              type: string
+                              nullable: true
+                            score:
+                              type: integer
+                              title: Score
+                            nivel:
+                              type: string
+                              enum:
+                                - bajo
+                                - medio
+                                - alto
+                                - critico
+                              title: Nivel
+                            distancia_km:
+                              type: number
+                              nullable: true
+                    required:
+                      - generado_en
+                      - alertas
+                required:
+                  - status
+                  - message
+                  - data
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
   /categorias:
     get:
-      tags: [ Categorias ]
+      tags:
+        - Categorias
       summary: Lista categorias activas.
       responses:
         "200":
           description: Categorias obtenidas.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      categorias:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/Categoria"
+                      total:
+                        type: integer
+                    required:
+                      - categorias
+                required:
+                  - status
+                  - message
+                  - data
+      security: []
     post:
-      tags: [ Categorias ]
+      tags:
+        - Categorias
       summary: Crea una categoria de riesgo.
       security:
         - bearerAuth: []
       responses:
         "201":
           description: Categoria creada.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      categoria:
+                        $ref: "#/components/schemas/Categoria"
+                    required:
+                      - categoria
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
         "409":
           $ref: "#/components/responses/Conflict"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                codigo:
+                  type: string
+                  pattern: ^[a-z0-9_]+$
+                nombre:
+                  type: string
+                  minLength: 3
+                descripcion:
+                  type: string
+                  nullable: true
+                icono:
+                  type: string
+                  nullable: true
+                color_hex:
+                  type: string
+                  pattern: ^#[a-fA-F0-9]{6}$
+                  nullable: true
+                nivel_prioridad_default:
+                  type: integer
+                  minimum: 0
+                  nullable: true
+                activo:
+                  oneOf:
+                    - type: boolean
+                    - type: integer
+                      enum:
+                        - 0
+                        - 1
+                    - type: string
+                      enum:
+                        - "true"
+                        - "false"
+                        - "1"
+                        - "0"
+              required:
+                - codigo
+                - nombre
   /categorias/{codigo}:
     get:
-      tags: [ Categorias ]
+      tags:
+        - Categorias
       summary: Obtiene detalle de una categoria.
       parameters:
         - in: path
@@ -2036,10 +4425,34 @@ paths:
       responses:
         "200":
           description: Categoria obtenida.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      categoria:
+                        $ref: "#/components/schemas/Categoria"
+                    required:
+                      - categoria
+                required:
+                  - status
+                  - message
+                  - data
         "404":
           $ref: "#/components/responses/NotFound"
+      security: []
     patch:
-      tags: [ Categorias ]
+      tags:
+        - Categorias
       summary: Actualiza una categoria.
       security:
         - bearerAuth: []
@@ -2052,62 +4465,302 @@ paths:
       responses:
         "200":
           description: Categoria actualizada.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      categoria:
+                        $ref: "#/components/schemas/Categoria"
+                    required:
+                      - categoria
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nombre:
+                  type: string
+                  minLength: 3
+                descripcion:
+                  type: string
+                  nullable: true
+                icono:
+                  type: string
+                  nullable: true
+                color_hex:
+                  type: string
+                  pattern: ^#[a-fA-F0-9]{6}$
+                  nullable: true
+                nivel_prioridad_default:
+                  type: integer
+                  minimum: 0
+                  nullable: true
   /categorias/{codigo}/estado:
     patch:
-      tags: [ Categorias ]
+      tags:
+        - Categorias
       summary: Activa o desactiva una categoria.
       security:
         - bearerAuth: []
       responses:
         "200":
           description: Estado actualizado.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      categoria:
+                        $ref: "#/components/schemas/Categoria"
+                    required:
+                      - categoria
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                activo:
+                  oneOf:
+                    - type: boolean
+                    - type: integer
+                      enum:
+                        - 0
+                        - 1
+                    - type: string
+                      enum:
+                        - "true"
+                        - "false"
+                        - "1"
+                        - "0"
+              required:
+                - activo
+      parameters:
+        - in: path
+          name: codigo
+          required: true
+          schema:
+            type: string
+            minLength: 1
   /categorias/{codigo}/reportes:
     get:
-      tags: [ Categorias ]
+      tags:
+        - Categorias
       summary: Lista reportes de una categoria.
       responses:
         "200":
           description: Reportes obtenidos.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    $ref: "#/components/schemas/ReportesPagina"
+                required:
+                  - status
+                  - message
+                  - data
         "404":
           $ref: "#/components/responses/NotFound"
+      security: []
+      parameters:
+        - in: path
+          name: codigo
+          required: true
+          schema:
+            type: string
+            minLength: 1
   /categorias/estadisticas/resumen:
     get:
-      tags: [ Analitica ]
+      tags:
+        - Analitica
       summary: Resumen estadistico de categorias.
       responses:
         "200":
           description: Resumen obtenido.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      estadisticas:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/StatsCategoria"
+                      totales:
+                        $ref: "#/components/schemas/StatsCategoria"
+                      cantidad_categorias:
+                        type: integer
+                    required:
+                      - estadisticas
+                required:
+                  - status
+                  - message
+                  - data
+      security: []
   /categorias/estadisticas/por-severidad:
     get:
-      tags: [ Analitica ]
+      tags:
+        - Analitica
       summary: Estadisticas por severidad.
       responses:
         "200":
           description: Estadisticas obtenidas.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      estadisticasPorSeveridad:
+                        type: object
+                        additionalProperties:
+                          type: object
+                          properties:
+                            nombre_categoria:
+                              type: string
+                            icono:
+                              type: string
+                              nullable: true
+                            color:
+                              type: string
+                              nullable: true
+                            por_severidad:
+                              type: object
+                              properties:
+                                bajo:
+                                  type: number
+                                medio:
+                                  type: number
+                                alto:
+                                  type: number
+                                critico:
+                                  type: number
+                              required:
+                                - bajo
+                                - medio
+                                - alto
+                                - critico
+                    required:
+                      - estadisticasPorSeveridad
+                required:
+                  - status
+                  - message
+                  - data
+      security: []
   /entidades:
     get:
-      tags: [ Entidades ]
+      tags:
+        - Entidades
       summary: Lista entidades institucionales.
       security:
         - bearerAuth: []
       responses:
         "200":
           description: Entidades obtenidas.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      entidades:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/Entidad"
+                      total:
+                        type: integer
+                    required:
+                      - entidades
+                      - total
+                required:
+                  - status
+                  - message
+                  - data
+        "401":
+          $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
   /entidades/{id}/reportes:
     get:
-      tags: [ Entidades ]
+      tags:
+        - Entidades
       summary: Lista reportes asignados a una entidad.
       security:
         - bearerAuth: []
@@ -2116,22 +4769,64 @@ paths:
       responses:
         "200":
           description: Reportes obtenidos.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    $ref: "#/components/schemas/ReportesPagina"
+                required:
+                  - status
+                  - message
+                  - data
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
   /entidades/mis-reportes:
     get:
-      tags: [ Entidades ]
+      tags:
+        - Entidades
       summary: Lista reportes de la entidad autenticada.
       security:
         - bearerAuth: []
       responses:
         "200":
           description: Reportes asignados obtenidos.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    $ref: "#/components/schemas/ReportesPagina"
+                required:
+                  - status
+                  - message
+                  - data
+        "401":
+          $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
   /entidades/mis-reportes/{id}:
     get:
-      tags: [ Entidades ]
+      tags:
+        - Entidades
       summary: Obtiene un reporte asignado a la entidad autenticada.
       security:
         - bearerAuth: []
@@ -2140,74 +4835,235 @@ paths:
       responses:
         "200":
           description: Reporte obtenido.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      reporte:
+                        $ref: "#/components/schemas/Reporte"
+                      evidencias:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/Evidencia"
+                    required:
+                      - reporte
+                      - evidencias
+                required:
+                  - status
+                  - message
+                  - data
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
   /entidades/mis-reportes/{id}/atencion:
     patch:
-      tags: [ Entidades ]
+      tags:
+        - Entidades
       summary: Actualiza estado de atencion de la entidad autenticada.
       security:
         - bearerAuth: []
       parameters:
         - $ref: "#/components/parameters/IdParam"
       requestBody:
+        required: true
         content:
           application/json:
-            example:
-              estado_atencion: en_atencion
-              comentario: Equipo en desplazamiento.
+            schema:
+              type: object
+              properties:
+                estado_atencion:
+                  $ref: "#/components/schemas/EstadoAtencion"
+                comentario:
+                  type: string
+                  nullable: true
+              required:
+                - estado_atencion
       responses:
         "200":
           description: Atencion actualizada.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      reporte:
+                        $ref: "#/components/schemas/Reporte"
+                    required:
+                      - reporte
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
   /entidades/mis-alertas:
     get:
-      tags: [ Alertas ]
+      tags:
+        - Alertas
       summary: Lista alertas de la entidad autenticada.
       security:
         - bearerAuth: []
       responses:
         "200":
           description: Alertas obtenidas.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    $ref: "#/components/schemas/AlertasPagina"
+                required:
+                  - status
+                  - message
+                  - data
+        "401":
+          $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
   /entidades/mis-alertas/no-leidas:
     get:
-      tags: [ Alertas ]
+      tags:
+        - Alertas
       summary: Lista alertas no leidas de la entidad autenticada.
       security:
         - bearerAuth: []
       responses:
         "200":
           description: Alertas no leidas obtenidas.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    $ref: "#/components/schemas/AlertasPagina"
+                required:
+                  - status
+                  - message
+                  - data
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
   /entidades/mis-alertas/no-leidas/count:
     get:
-      tags: [ Alertas ]
+      tags:
+        - Alertas
       summary: Cuenta alertas no leidas de la entidad autenticada.
       security:
         - bearerAuth: []
       responses:
         "200":
           description: Contador obtenido.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      no_leidas:
+                        type: integer
+                    required:
+                      - no_leidas
+                required:
+                  - status
+                  - message
+                  - data
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
   /entidades/mis-alertas/leer-todas:
     patch:
-      tags: [ Alertas ]
+      tags:
+        - Alertas
       summary: Marca todas las alertas propias como leidas.
       security:
         - bearerAuth: []
       responses:
         "200":
           description: Alertas actualizadas.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      actualizadas:
+                        type: integer
+                    required:
+                      - actualizadas
+                required:
+                  - status
+                  - message
+                  - data
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
   /entidades/mis-alertas/{id}/leer:
     patch:
-      tags: [ Alertas ]
+      tags:
+        - Alertas
       summary: Marca una alerta propia como leida.
       security:
         - bearerAuth: []
@@ -2216,11 +5072,40 @@ paths:
       responses:
         "200":
           description: Alerta marcada.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      id_alerta_entidad:
+                        type: integer
+                    required:
+                      - id_alerta_entidad
+                required:
+                  - status
+                  - message
+                  - data
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
   /entidades/mis-alertas/{id}:
     patch:
-      tags: [ Alertas ]
+      tags:
+        - Alertas
       summary: Alias para marcar una alerta propia como leida.
       security:
         - bearerAuth: []
@@ -2229,31 +5114,107 @@ paths:
       responses:
         "200":
           description: Alerta marcada.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      id_alerta_entidad:
+                        type: integer
+                    required:
+                      - id_alerta_entidad
+                required:
+                  - status
+                  - message
+                  - data
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
   /notificaciones:
     get:
-      tags: [ Notificaciones ]
+      tags:
+        - Notificaciones
       summary: Lista notificaciones del usuario autenticado.
       security:
         - bearerAuth: []
       responses:
         "200":
           description: Notificaciones obtenidas.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    $ref: "#/components/schemas/NotificacionesPagina"
+                required:
+                  - status
+                  - message
+                  - data
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
   /notificaciones/contador:
     get:
-      tags: [ Notificaciones ]
+      tags:
+        - Notificaciones
       summary: Cuenta notificaciones no leidas.
       security:
         - bearerAuth: []
       responses:
         "200":
           description: Contador obtenido.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      no_leidas:
+                        type: integer
+                    required:
+                      - no_leidas
+                required:
+                  - status
+                  - message
+                  - data
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
   /notificaciones/fcm-token:
     delete:
-      tags: [ Notificaciones ]
+      tags:
+        - Notificaciones
       summary: Retira el token del navegador de la cuenta autenticada antes de logout.
       security:
         - bearerAuth: []
@@ -2263,7 +5224,8 @@ paths:
           application/json:
             schema:
               type: object
-              required: [ token ]
+              required:
+                - token
               properties:
                 token:
                   type: string
@@ -2272,37 +5234,130 @@ paths:
       responses:
         "200":
           description: Baja idempotente sin revelar tokens de cuentas ajenas.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    nullable: true
+                    enum:
+                      - null
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
     post:
-      tags: [ Notificaciones ]
+      tags:
+        - Notificaciones
       summary: Registra token FCM del dispositivo.
       security:
         - bearerAuth: []
       requestBody:
+        required: true
         content:
           application/json:
-            example:
-              token: fcm-device-token
+            schema:
+              type: object
+              properties:
+                token:
+                  type: string
+                  minLength: 20
+                  maxLength: 4096
+                  pattern: ^\S+$
+              required:
+                - token
       responses:
         "200":
           description: Token registrado.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      id_fcm_token:
+                        type: integer
+                        nullable: true
+                      token_hash:
+                        type: string
+                      registrado:
+                        type: boolean
+                    required:
+                      - id_fcm_token
+                      - token_hash
+                      - registrado
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
   /notificaciones/marcar-todas:
     patch:
-      tags: [ Notificaciones ]
+      tags:
+        - Notificaciones
       summary: Marca todas las notificaciones como leidas.
       security:
         - bearerAuth: []
       responses:
         "200":
           description: Notificaciones actualizadas.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      actualizadas:
+                        type: integer
+                    required:
+                      - actualizadas
+                required:
+                  - status
+                  - message
+                  - data
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
   /notificaciones/{uuid}/leida:
     patch:
-      tags: [ Notificaciones ]
+      tags:
+        - Notificaciones
       summary: Marca una notificacion como leida.
       security:
         - bearerAuth: []
@@ -2315,11 +5370,39 @@ paths:
       responses:
         "200":
           description: Notificacion marcada.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      uuid:
+                        type: string
+                        format: uuid
+                    required:
+                      - uuid
+                required:
+                  - status
+                  - message
+                  - data
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
   /notificaciones/{uuid}:
     delete:
-      tags: [ Notificaciones ]
+      tags:
+        - Notificaciones
       summary: Elimina una notificacion.
       security:
         - bearerAuth: []
@@ -2332,33 +5415,140 @@ paths:
       responses:
         "200":
           description: Notificacion eliminada.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      uuid:
+                        type: string
+                        format: uuid
+                    required:
+                      - uuid
+                required:
+                  - status
+                  - message
+                  - data
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
   /admin/usuarios/stats:
     get:
-      tags: [ Administracion ]
+      tags:
+        - Administracion
       summary: Estadisticas administrativas de usuarios.
       security:
         - bearerAuth: []
       responses:
         "200":
           description: Estadisticas obtenidas.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      usuarios:
+                        type: object
+                        properties:
+                          total:
+                            type: number
+                          ciudadanos:
+                            type: number
+                          moderadores:
+                            type: number
+                          admins:
+                            type: number
+                          entidades:
+                            type: number
+                          activos:
+                            type: number
+                          inactivos:
+                            type: number
+                          nuevos_este_mes:
+                            type: number
+                      reportes:
+                        $ref: "#/components/schemas/StatsReportes"
+                    required:
+                      - usuarios
+                      - reportes
+                required:
+                  - status
+                  - message
+                  - data
+        "401":
+          $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
   /admin/usuarios:
     get:
-      tags: [ Administracion ]
+      tags:
+        - Administracion
       summary: Lista usuarios para administracion.
       security:
         - bearerAuth: []
       responses:
         "200":
           description: Usuarios obtenidos.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      usuarios:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/Usuario"
+                      total:
+                        type: integer
+                      limit:
+                        type: integer
+                      offset:
+                        type: integer
+                    required:
+                      - usuarios
+                      - total
+                required:
+                  - status
+                  - message
+                  - data
+        "401":
+          $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
   /admin/usuarios/{id}:
     get:
-      tags: [ Administracion ]
+      tags:
+        - Administracion
       summary: Obtiene usuario por ID.
       security:
         - bearerAuth: []
@@ -2367,10 +5557,39 @@ paths:
       responses:
         "200":
           description: Usuario obtenido.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      usuario:
+                        $ref: "#/components/schemas/Usuario"
+                    required:
+                      - usuario
+                required:
+                  - status
+                  - message
+                  - data
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
     delete:
-      tags: [ Administracion ]
+      tags:
+        - Administracion
       summary: Elimina logicamente un usuario.
       security:
         - bearerAuth: []
@@ -2379,17 +5598,43 @@ paths:
       responses:
         "200":
           description: Usuario eliminado.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    nullable: true
+                    enum:
+                      - null
+                required:
+                  - status
+                  - message
+                  - data
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
   /admin/usuarios/{id}/rol:
     patch:
-      tags: [ Administracion ]
+      tags:
+        - Administracion
       summary: Cambia rol de usuario según la jerarquía administrativa.
-      description: >-
-        Superadministrador (admin, nivel_admin=global): cualquier rol, nivel y ámbito. Administrador de ámbito
+      description: "Superadministrador (admin, nivel_admin=global): cualquier rol, nivel y ámbito. Administrador de ámbito
         (nivel_admin=ambito): solo usuarios comunes de su ámbito (comunidad: ciudadano/moderador; organización N:
         usuarios entidad de N), sin elevar a admin ni mover a otro ámbito. Nadie cambia su propio rol. Cada cambio
-        incrementa auth_version (revoca sesiones) y se registra en admin_audit en la misma transacción.
+        incrementa auth_version (revoca sesiones) y se registra en admin_audit en la misma transacción."
       security:
         - bearerAuth: []
         - cookieAuth: []
@@ -2401,26 +5646,80 @@ paths:
           application/json:
             schema:
               type: object
-              required: [ rol ]
+              required:
+                - rol
               properties:
-                rol: { type: string, enum: [ ciudadano, moderador, admin, entidad ] }
-                id_entidad: { type: integer, description: Obligatorio para rol entidad. }
-                nivel_admin: { type: string, enum: [ global, ambito ], description: Solo superadministrador. }
-                ambito_entidad: { type: integer, nullable: true, description: Ámbito de un admin de segundo nivel (null = comunidad). }
+                rol:
+                  type: string
+                  enum:
+                    - ciudadano
+                    - moderador
+                    - admin
+                    - entidad
+                id_entidad:
+                  type: integer
+                  description: Obligatorio para rol entidad.
+                nivel_admin:
+                  type: string
+                  enum:
+                    - global
+                    - ambito
+                  description: Solo superadministrador.
+                ambito_entidad:
+                  type: integer
+                  nullable: true
+                  description: Ámbito de un admin de segundo nivel (null = comunidad).
       responses:
         "200":
           description: Rol actualizado.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      usuario:
+                        $ref: "#/components/schemas/Usuario"
+                    required:
+                      - usuario
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
         "403":
           description: Fuera del ámbito administrativo o acción reservada al superadministrador.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
         "404":
           description: Usuario inexistente.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
         "409":
           description: Debe existir al menos otro superadministrador activo.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /admin/usuarios/{id}/estado:
     patch:
-      tags: [ Administracion ]
+      tags:
+        - Administracion
       summary: Activa o desactiva usuario.
       security:
         - bearerAuth: []
@@ -2429,51 +5728,246 @@ paths:
       responses:
         "200":
           description: Estado actualizado.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      usuario:
+                        $ref: "#/components/schemas/Usuario"
+                    required:
+                      - usuario
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                activo:
+                  oneOf:
+                    - type: boolean
+                    - type: integer
+                      enum:
+                        - 0
+                        - 1
+                    - type: string
+                      enum:
+                        - "true"
+                        - "false"
+                        - "1"
+                        - "0"
+              required:
+                - activo
   /admin/auditoria:
     get:
-      tags: [ Administracion ]
+      tags:
+        - Administracion
       summary: Bitácora de cambios administrativos (solo superadministrador, solo lectura).
       description: admin_audit es de solo anexado; triggers MySQL rechazan UPDATE y DELETE.
       security:
         - bearerAuth: []
         - cookieAuth: []
       parameters:
-        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 50 } }
-        - { name: offset, in: query, schema: { type: integer, minimum: 0, default: 0 } }
-        - { name: actor, in: query, schema: { type: integer } }
-        - { name: usuario, in: query, schema: { type: integer } }
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: actor
+          in: query
+          schema:
+            type: integer
+        - name: usuario
+          in: query
+          schema:
+            type: integer
       responses:
         "200":
           description: Entradas con actor, acción, usuario afectado, estado anterior y posterior.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                            accion:
+                              type: string
+                            actor_id:
+                              type: integer
+                            target_id:
+                              type: integer
+                            created_at:
+                              type: string
+                              format: date-time
+                      total:
+                        type: integer
+                      limit:
+                        type: integer
+                      offset:
+                        type: integer
+                    required:
+                      - items
+                      - total
+                required:
+                  - status
+                  - message
+                  - data
+        "401":
+          $ref: "#/components/responses/Unauthorized"
         "403":
           description: Acción reservada al superadministrador.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /chatbot/mensaje:
     post:
-      tags: [ Chatbot ]
+      tags:
+        - Chatbot
       summary: Envia un mensaje al chatbot.
       security:
         - bearerAuth: []
         - {}
       requestBody:
+        required: true
         content:
           application/json:
-            example:
-              message: Como reporto contaminacion?
-              sessionId: web-123
+            schema:
+              type: object
+              properties:
+                mensaje:
+                  type: string
+                  minLength: 1
+                  maxLength: 500
+                sessionId:
+                  type: string
+                  maxLength: 128
+                lat:
+                  type: number
+                lng:
+                  type: number
+              required:
+                - mensaje
       responses:
         "200":
           description: Respuesta generada.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    $ref: "#/components/schemas/ChatRespuesta"
+                required:
+                  - status
+                  - message
+                  - data
         "400":
           $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
   /chatbot/faqs:
     get:
-      tags: [ Chatbot ]
+      tags:
+        - Chatbot
       summary: Lista preguntas frecuentes del chatbot.
       responses:
         "200":
           description: FAQs obtenidas.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      grupos:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            titulo:
+                              type: string
+                            items:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  pregunta:
+                                    type: string
+                                  prompt:
+                                    type: string
+                                required:
+                                  - pregunta
+                                  - prompt
+                          required:
+                            - titulo
+                            - items
+                    required:
+                      - grupos
+                required:
+                  - status
+                  - message
+                  - data
+      security: []
   /integracion/ml/entrenamientos:
     post:
       tags:
@@ -2493,16 +5987,30 @@ paths:
                 $ref: "#/components/schemas/MlJobEnvelope"
         "400":
           $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
         "422":
           description: Dataset insuficiente o datos incompatibles con el modelo.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
         "429":
           description: Capacidad de cálculo ocupada.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
         "503":
           description: Dependencia no disponible.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
       requestBody:
         required: true
         content:
@@ -2538,16 +6046,30 @@ paths:
                 $ref: "#/components/schemas/MlJobsEnvelope"
         "400":
           $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
         "422":
           description: Dataset insuficiente o datos incompatibles con el modelo.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
         "429":
           description: Capacidad de cálculo ocupada.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
         "503":
           description: Dependencia no disponible.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /integracion/ml/entrenamientos/{id}:
     get:
       tags:
@@ -2567,16 +6089,30 @@ paths:
                 $ref: "#/components/schemas/MlJobEnvelope"
         "400":
           $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
         "422":
           description: Dataset insuficiente o datos incompatibles con el modelo.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
         "429":
           description: Capacidad de cálculo ocupada.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
         "503":
           description: Dependencia no disponible.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
       parameters:
         - name: id
           in: path
@@ -2604,16 +6140,30 @@ paths:
                 $ref: "#/components/schemas/MlRunEnvelope"
         "400":
           $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
         "422":
           description: Dataset insuficiente o datos incompatibles con el modelo.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
         "429":
           description: Capacidad de cálculo ocupada.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
         "503":
           description: Dependencia no disponible.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
       parameters:
         - name: id
           in: path
@@ -2641,16 +6191,30 @@ paths:
                 $ref: "#/components/schemas/MlRunEnvelope"
         "400":
           $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
         "422":
           description: Dataset insuficiente o datos incompatibles con el modelo.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
         "429":
           description: Capacidad de cálculo ocupada.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
         "503":
           description: Dependencia no disponible.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
       parameters:
         - name: id
           in: path
@@ -2693,13 +6257,27 @@ paths:
                 $ref: "#/components/schemas/MlSummaryEnvelope"
         "400":
           $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
         "422":
           description: Dataset insuficiente o datos incompatibles con el modelo.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
         "429":
           description: Capacidad de cálculo ocupada.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
         "503":
           description: Dependencia no disponible.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"

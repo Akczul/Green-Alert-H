@@ -28,7 +28,11 @@ Plataforma ciudadana para registrar y consultar problemáticas ambientales. Inte
 
 SMTP: recepción, recuperación y nuevo login aceptados personalmente. ML: StandardScaler + Ridge con 12 ajustes temporales distribuidos entre dos procesos, inferencia e historial visibles en React. La demostración usa datos sintéticos: el historial real es insuficiente para validación ambiental. El benchmark conserva un caso paralelo más lento.
 
-Suites afectadas aprobadas: 486 Express, 64 React, 63 móvil, 48 casos Python únicos y 11 Java. Consultar condiciones y logs en el cierre; son ejecuciones separadas. La compilación APK nueva se interrumpió durante un bloqueo de Docker/WSL y sigue pendiente; la APK anterior se conserva localmente. No se declara aceptación física nueva.
+Continuación del 3 de diciembre: 519 pruebas Express, 65 React y 64 móvil aprobadas; typecheck y lint correctos. OpenAPI: 96 operaciones Express y 71 contratos históricos independientes validados. Las regresiones Python afectadas pasan (26); las suites HTTP/Java anteriores y sus condiciones están en el cierre. Son ejecuciones separadas.
+
+[APK arm64 de evaluación](https://github.com/Akczul/Green-Alert-H/releases/tag/h-evaluacion-20261203-f613ba91): compilación correcta con dos CPU, un trabajo nativo y 2 GiB; firma, hash y bundle verificados. Está firmada con certificado debug y habilita HTTP para laboratorio. La URL inicial es un ejemplo: seleccionar un servidor accesible antes de entrar. Instalación física, TalkBack y aceptación por rol pendientes. [Procedencia exacta](docs/cierre-smtp-ml/evidencias/apk-procedencia.json).
+
+Contraseñas nuevas: mínimo 15, u 8 únicamente con MFA administrativo obligatorio verificado por el servidor. Las contraseñas existentes conservan validez.
 
 La matriz registra 191/226 aplicables completos (84,51 %) y 188/223 obligatorios (84,30 %), con parciales/no verificados sin crédito. No equivale a una calificación docente.
 

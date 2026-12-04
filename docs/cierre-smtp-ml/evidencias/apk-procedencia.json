@@ -1,19 +1,26 @@
 {
-  "built": false,
+  "built": true,
   "physicalAcceptance": false,
-  "sha256": "c558a6ad015bcd089bae2c0551b736bd78db876d65c049c58afa5a07bb745d71",
-  "sourceCommit": "3739d44d8ba515a9cc1853f0dedb6b244c77ffc0",
-  "mobileSourceTree": "7467f2f8b931d13f8b7f2deb87ee0a8b7ea682a2",
+  "sha256": "f613ba910d48f8043319b5842b7b7941568390acfeeb98e945f03eefa54b6574",
+  "sourceCommit": "48c7219164414e3c827412466e0083c7b20d8899",
+  "mobileSourceTree": "fccdac982deb5c5591e4959ef6d85471822390a7",
   "nativeAbis": [
     "arm64-v8a"
   ],
-  "signing": "V2 verificada",
-  "limit": "Hash y árbol de fuentes; no equivale a instalación ni aceptación física nueva. URL inicial privada excluida.",
-  "latestAttempt": {
-    "exitCode": 4294967295,
-    "elapsedMs": 1271213,
-    "finishedAt": "2026-12-03T04:05:36.487Z",
-    "outcome": "interrupted",
-    "detail": "Build detenido cuando Docker/WSL dejó de responder durante CMake; no se acredita APK nueva. Artefacto anterior respaldado."
-  }
+  "certificateSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+  "signing": "debug (solo evaluación; no es distribución de producción)",
+  "productionReady": false,
+  "sourceMatch": true,
+  "privateConfiguredValuesChecked": 22,
+  "privateValueFindings": 0,
+  "release": "https://github.com/Akczul/Green-Alert-H/releases/tag/h-evaluacion-20261203-f613ba91",
+  "download": "https://github.com/Akczul/Green-Alert-H/releases/download/h-evaluacion-20261203-f613ba91/GreenAlert-H-evaluacion-arm64.apk",
+  "build": {
+    "exitCode": 0,
+    "oomKilled": false,
+    "memoryMiB": 2048,
+    "workers": 2,
+    "nativeJobs": 1
+  },
+  "limit": "Evaluación arm64, sin aceptación física ni TalkBack. URL inicial de ejemplo; seleccionar servidor accesible. HTTP solo en laboratorio. La revisión de secretos está acotada a nombres de archivos y valores privados configurados."
 }

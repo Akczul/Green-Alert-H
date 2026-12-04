@@ -223,3 +223,55 @@ class ListEnvelope(BaseModel):
     status: Literal["success"] = "success"
     message: str = "ok"
     data: RunListing
+
+
+class TrainingJob(StrictModel):
+    run_id: UUID
+    status: Literal["queued", "running", "completed", "failed"]
+    stage: str = Field(min_length=1)
+    source_kind: Literal["mysql", "synthetic"]
+    created_at: datetime
+    updated_at: datetime
+    model_id: UUID | None = None
+    error_code: str | None = None
+
+
+class JobEnvelope(StrictModel):
+    status: Literal["success"]
+    data: TrainingJob
+
+
+class JobsEnvelope(StrictModel):
+    status: Literal["success"]
+    data: list[TrainingJob]
+
+
+class SnapshotEnvelope(StrictModel):
+    status: Literal["success"]
+    data: TrainingRequest
+
+
+class ModelSummary(StrictModel):
+    source_kind: Literal["mysql", "synthetic"]
+    version: str
+    runs: int = Field(ge=1)
+    mean_mae: FiniteFloat | None
+    mean_baseline_mae: FiniteFloat | None
+    latest_run_id: UUID
+    latest_at: datetime
+
+
+class SummaryEnvelope(StrictModel):
+    status: Literal["success"]
+    data: list[ModelSummary]
+
+
+class LiveHealth(StrictModel):
+    status: Literal["ok"]
+    service: Literal["greenalert-analytics"]
+    version: str
+
+
+class ReadyHealth(StrictModel):
+    status: Literal["ok"]
+    mongodb: Literal["ok"]

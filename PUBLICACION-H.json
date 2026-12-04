@@ -1,13 +1,13 @@
 {
-  "sourceLocalCommit": "56022fd347a912d51050874368d7b0a861616e19",
+  "sourceLocalCommit": "503800197099308c7a574647422f48ab946a2f46",
   "codeMapCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419",
   "target": "https://github.com/Akczul/Green-Alert-H.git",
-  "files": 738,
+  "files": 750,
   "excludedFiles": 39,
   "privateValueFindings": 0,
   "history": "Historial publicable independiente; no se publican ancestros académicos.",
   "workflowsIncluded": false,
   "smtp": "Recuperación aceptada personalmente",
-  "apk": "Nueva compilación pendiente; intento interrumpido durante fallo de respuesta de Docker/WSL",
+  "apk": "APK evaluación arm64 verificada y publicada; instalación y TalkBack pendientes",
   "folderRename": "Preparado para ejecución externa a D:/Green Alert H"
 }

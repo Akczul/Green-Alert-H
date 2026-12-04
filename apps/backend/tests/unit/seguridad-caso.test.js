@@ -80,6 +80,9 @@ test('dominio/aplicación de seguridad no importan infraestructura ni entorno',a
   for(const layer of ['domain','application'])for(const file of await readdir(new URL(`${layer}/`,root))){
     const source=await readFile(new URL(`${layer}/${file}`,root),'utf8');
     assert.doesNotMatch(source,/process\.env|from\s+['"](?:express|mysql2|jsonwebtoken)|models\/|config\/|bootstrap\/|adapters\//);
-    for(const match of source.matchAll(/from\s*['"]([^'"]+)['"]/g))assert.ok(new URL(match[1],new URL(`${layer}/${file}`,root)).href.startsWith(new URL('domain/',root).href));
+    for(const match of source.matchAll(/from\s*['"]([^'"]+)['"]/g)){
+      const dependency=new URL(match[1],new URL(`${layer}/${file}`,root)).href;
+      assert.ok(dependency.startsWith(new URL('domain/',root).href) || dependency.startsWith(new URL('../comun/domain/',root).href), 'Solo dominio propio o errores de dominio compartidos');
+    }
   }
 });

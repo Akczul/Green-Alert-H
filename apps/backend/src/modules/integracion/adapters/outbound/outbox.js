@@ -35,8 +35,9 @@ export function createOutbox({ pool, publish }) {
         }
         return { delivered, selected: rows.length };
       } finally {
-        if (locked) await connection.query("SELECT RELEASE_LOCK(CONCAT(DATABASE(), ':outbox'))");
-        connection.release();
+        try {
+          if (locked) await connection.query("SELECT RELEASE_LOCK(CONCAT(DATABASE(), ':outbox'))");
+        } finally { connection.release(); }
       }
     },
   };

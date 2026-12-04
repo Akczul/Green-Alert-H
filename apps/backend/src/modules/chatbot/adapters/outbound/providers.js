@@ -1,8 +1,9 @@
 // Máximo cuatro peticiones a proveedores y cuatro segundos por intento. Saturación/fallo: respuesta offline.
-export function createChatProviders({limit=4}={}) {
+export function createChatProviders({limit=4,fetchImpl=fetch}={}) {
+if (!Number.isInteger(limit) || limit < 1 || limit > 4) throw Error('Concurrencia de chatbot inválida');
 let active=0;
 const fetchJson = async (url, options) => {
-  const response = await fetch(url, {
+  const response = await fetchImpl(url, {
     ...options,
     signal: AbortSignal.timeout(4000),
   });

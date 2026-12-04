@@ -24,6 +24,7 @@ from .repository import RunRepository
 from .risk import ALGORITHM_VERSION as RISK_VERSION, risk_job
 from .runtime import ComputeRuntime, ServiceError
 from .schemas import ErrorEnvelope, ForecastRequest, ListEnvelope, RiskRequest, RunEnvelope, TrainingRequest
+from .schemas import JobEnvelope, JobsEnvelope, SnapshotEnvelope, SummaryEnvelope, LiveHealth, ReadyHealth
 
 
 def error(status, code, message):
@@ -124,11 +125,11 @@ def create_app(settings=None):
     async def unexpected(request, exc):
         return error(500, "INTERNAL_ERROR", "No fue posible completar la operación analítica")
 
-    @app.get("/health/live", tags=["health"])
+    @app.get("/health/live", response_model=LiveHealth, tags=["health"])
     async def live():
         return {"status": "ok", "service": "greenalert-analytics", "version": "1.0.0"}
 
-    @app.get("/health/ready", dependencies=[Depends(authorize)], tags=["health"])
+    @app.get("/health/ready", response_model=ReadyHealth, dependencies=[Depends(authorize)], tags=["health"])
     async def ready():
         await app.state.client.admin.command("ping")
         if app.state.runtime.broken:
@@ -189,33 +190,33 @@ def create_app(settings=None):
     async def training(payload: TrainingRequest, scope=Depends(scoped_scope)):
         return await execute(payload, "training", scope)
 
-    @app.post("/internal/v1/training-jobs", status_code=202, tags=["models"])
+    @app.post("/internal/v1/training-jobs", response_model=JobEnvelope, response_model_exclude_unset=True, status_code=202, tags=["models"])
     async def submit_training(payload: TrainingRequest, scope=Depends(scoped_scope)):
         digest = input_hash(payload.model_dump(mode="json"), "training", ML_VERSION)
         return {"status": "success", "data": await app.state.jobs.submit(payload, scope, digest)}
 
-    @app.post("/internal/v1/demo-training-jobs", status_code=202, tags=["models"])
+    @app.post("/internal/v1/demo-training-jobs", response_model=JobEnvelope, response_model_exclude_unset=True, status_code=202, tags=["models"])
     async def submit_demo(scope=Depends(scoped_scope)):
         payload = TrainingRequest.model_validate(training_payload())
         digest = input_hash(payload.model_dump(mode="json"), "training", ML_VERSION)
         return {"status": "success", "data": await app.state.jobs.submit(payload, scope, digest)}
 
-    @app.get("/internal/v1/training-jobs", tags=["models"])
+    @app.get("/internal/v1/training-jobs", response_model=JobsEnvelope, response_model_exclude_unset=True, tags=["models"])
     async def list_jobs(scope=Depends(scoped_scope)):
         return {"status": "success", "data": await app.state.jobs.listing(scope)}
 
-    @app.get("/internal/v1/training-jobs/{run_id}", tags=["models"])
+    @app.get("/internal/v1/training-jobs/{run_id}", response_model=JobEnvelope, response_model_exclude_unset=True, tags=["models"])
     async def get_job(run_id: UUID, scope=Depends(scoped_scope)):
         return {"status": "success", "data": await app.state.jobs.find(run_id, scope)}
 
-    @app.get("/internal/v1/models/{model_id}/snapshot", tags=["models"])
+    @app.get("/internal/v1/models/{model_id}/snapshot", response_model=SnapshotEnvelope, tags=["models"])
     async def model_snapshot(model_id: UUID, scope=Depends(scoped_scope)):
         job = await app.state.jobs.find(model_id, scope, private=True)
         if job["status"] != "completed":
             raise ServiceError(409, "MODEL_NOT_READY", "Modelo aún no disponible")
         return {"status": "success", "data": job["payload"]}
 
-    @app.get("/internal/v1/model-summary", tags=["models"])
+    @app.get("/internal/v1/model-summary", response_model=SummaryEnvelope, tags=["models"])
     async def model_summary(scope=Depends(scoped_scope)):
         return {"status": "success", "data": await app.state.repository.summary(scope)}
 
