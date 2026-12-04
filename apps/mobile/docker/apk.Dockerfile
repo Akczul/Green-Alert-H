@@ -3,11 +3,9 @@
 # Evita el límite Win32 de 260 caracteres que bloqueó Ninja/CMake en Windows
 # (ver docs/compilacion-android-local.md). Solo produce el artefacto; no publica nada.
 #
-# Uso desde la raíz del repositorio (ver npm run apk:docker):
-#   docker build -f apps/mobile/docker/apk.Dockerfile --target apk \
-#     --build-arg EXPO_PUBLIC_API_URL=http://IP_LAN:8080/api --build-arg EXPO_PUBLIC_ALLOW_HTTP=true \
-#     --output type=local,dest=.local/apk apps/mobile
-FROM node:24.11.1-bookworm AS build
+# Usar npm run apk:docker: prepara esta imagen y ejecuta Gradle/CMake mediante
+# docker run con memoria/CPU/PID acotados. No hay un RUN nativo ilimitado en BuildKit.
+FROM node:24.11.1-bookworm AS prepare
 
 ARG CMDLINE_TOOLS_BUILD=15859902
 ARG CMDLINE_TOOLS_SHA256
@@ -51,18 +49,13 @@ ENV EXPO_PUBLIC_API_URL=${EXPO_PUBLIC_API_URL} \
 RUN test -n "$EXPO_PUBLIC_API_URL" || (echo "Define EXPO_PUBLIC_API_URL" >&2; exit 1)
 RUN npx expo prebuild --platform android --no-install
 
-# Firma debug generada por la plantilla de Expo: válida para instalar en evaluación, nunca para publicar.
-RUN --mount=type=cache,target=/gradle \
-    cd android \
- && ./gradlew :app:assembleRelease --no-daemon --max-workers=2 --no-parallel \
-      -PreactNativeArchitectures="${ANDROID_ABIS}" \
- && mkdir -p /out \
- && cp app/build/outputs/apk/release/app-release.apk /out/greenalert.apk \
- && "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs /out/greenalert.apk > /out/firma.txt \
- && "$ANDROID_HOME/build-tools/37.0.0/aapt" dump badging /out/greenalert.apk > /out/contenido.txt \
- && unzip -l /out/greenalert.apk >> /out/contenido.txt \
- && grep -q 'assets/index.android.bundle' /out/contenido.txt \
- && sha256sum /out/greenalert.apk > /out/greenalert.apk.sha256
+# Instalar el límite después de npm/prebuild conserva esas capas al ajustar el wrapper.
+RUN mv "$ANDROID_HOME/cmake/3.22.1/bin/ninja" "$ANDROID_HOME/cmake/3.22.1/bin/ninja.real" \
+ && cp /src/docker/ninja-limited.sh "$ANDROID_HOME/cmake/3.22.1/bin/ninja" \
+ && chmod 755 "$ANDROID_HOME/cmake/3.22.1/bin/ninja" \
+ && "$ANDROID_HOME/cmake/3.22.1/bin/ninja" --version \
+ && "$ANDROID_HOME/cmake/3.22.1/bin/ninja" -t list > /dev/null
 
-FROM scratch AS apk
-COPY --from=build /out/ /
+# La compilación nativa se ejecuta con docker run y límites cgroup en el driver.
+# No usar un RUN BuildKit sin límites de memoria para alojar Gradle/CMake.
+ENTRYPOINT ["/bin/bash", "/src/docker/compile-apk.sh"]
