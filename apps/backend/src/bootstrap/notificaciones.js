@@ -1,0 +1,17 @@
+import { NotificacionModel } from '../models/notificacion.model.js';
+import { FcmTokenModel } from '../models/fcm-token.model.js';
+import { UsuarioModel } from '../models/usuario.model.js';
+import { enviarPush } from '../services/fcm.service.js';
+import { createNotificacionPorts } from '../modules/notificaciones/adapters/outbound/puertos.js';
+import { createNotificaciones } from '../modules/notificaciones/application/notificaciones.js';
+import { casoHttp } from '../modules/comun/adapters/inbound/http-caso.js';
+export const notificaciones = createNotificaciones(createNotificacionPorts({notifications:NotificacionModel,tokens:FcmTokenModel,users:UsuarioModel,push:args=>enviarPush(args),failure:()=>console.error('[notificaciones] error al crear notificación')}));
+export const crearNotificacion = notificaciones.crearNotificacion;
+const input = req => ({owner:req.user?.sub, uuid:req.params?.uuid, filters:req.query, fields:req.body, userAgent:req.get?.('user-agent') ?? req.headers?.['user-agent'] ?? null});
+export const listarNotificaciones = casoHttp(notificaciones.listarNotificaciones, input, {privateResponse:true});
+export const contadorNotificaciones = casoHttp(notificaciones.contadorNotificaciones, input, {privateResponse:true});
+export const marcarLeida = casoHttp(notificaciones.marcarLeida, input, {privateResponse:true});
+export const marcarTodasLeidas = casoHttp(notificaciones.marcarTodasLeidas, input, {privateResponse:true});
+export const eliminarNotificacion = casoHttp(notificaciones.eliminarNotificacion, input, {privateResponse:true});
+export const registrarFcmToken = casoHttp(notificaciones.registrarFcmToken, input, {privateResponse:true});
+export const retirarFcmToken = casoHttp(notificaciones.retirarFcmToken, input, {privateResponse:true});

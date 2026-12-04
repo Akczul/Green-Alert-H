@@ -1,0 +1,15 @@
+import { CategoriaRiesgoModel } from '../models/categoria-riesgo.model.js';
+import { ReporteModel } from '../models/reporte.model.js';
+import { createCatalogoPorts } from '../modules/catalogo/adapters/outbound/persistencia.js';
+import { createCatalogo } from '../modules/catalogo/application/catalogo.js';
+import { casoHttp } from '../modules/comun/adapters/inbound/http-caso.js';
+export const catalogo = createCatalogo(createCatalogoPorts({ categories: CategoriaRiesgoModel, reports: ReporteModel }));
+const input = req => ({ codigo:req.params?.codigo, fields:req.body, filters:req.query });
+export const obtenerTodasLasCategorias = casoHttp(catalogo.obtenerTodasLasCategorias, input);
+export const crearCategoria = casoHttp(catalogo.crearCategoria, input, { status:201 });
+export const actualizarCategoria = casoHttp(catalogo.actualizarCategoria, input);
+export const cambiarEstadoCategoria = casoHttp(catalogo.cambiarEstadoCategoria, input);
+export const obtenerCategoriaPorCodigo = casoHttp(catalogo.obtenerCategoriaPorCodigo, input);
+export const obtenerReportesPorCategoria = casoHttp(catalogo.obtenerReportesPorCategoria, input);
+export const obtenerEstadisticasCategorias = casoHttp(catalogo.obtenerEstadisticasCategorias, input);
+export const obtenerEstadisticasSeveridad = casoHttp(catalogo.obtenerEstadisticasSeveridad, input);

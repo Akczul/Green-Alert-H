@@ -1,0 +1,3 @@
+export const createAtencionPorts = ({entities,assignments,evidence,alerts}) => ({entities:{findActiveAllowedByIdOrCodigo:(...args)=>entities.findActiveAllowedByIdOrCodigo(...args),findActive:(...args)=>entities.findActive(...args)},
+assignments:{findByEntidad:(...args)=>assignments.findByEntidad(...args),findReporteAsignadoByEntidad:(...args)=>assignments.findReporteAsignadoByEntidad(...args),findOneByReporteAndEntidad:(...args)=>assignments.findOneByReporteAndEntidad(...args),updateEstadoAtencion:(...args)=>assignments.updateEstadoAtencion(...args)},
+evidence:{findByReporte:(...args)=>evidence.findByReporte(...args)},alerts});

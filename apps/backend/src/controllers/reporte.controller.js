@@ -1,40 +1,19 @@
 export { createReporte } from '../bootstrap/reportes-creacion.js';
-import { evidenceStorage } from '../bootstrap/reportes-creacion.js';
+
 export { getReportes, getMisReportes, getReporteById, getTrendingReportes } from '../bootstrap/reportes-lectura.js';
-import {
-  ESTADO_INICIAL_REPORTE,
-  ReporteModel,
-} from '../models/reporte.model.js';
+import { ReporteModel } from "../models/reporte.model.js";
 import ExcelJS from 'exceljs';
 import fs from 'node:fs/promises';
-import { UsuarioModel }   from '../models/usuario.model.js';
-import { EvidenciaModel } from '../models/evidencia.model.js';
+
+
 import { EntidadModel } from '../models/entidad.model.js';
-import { LikeModel } from '../models/like.model.js';
-import { ReporteEntidadModel } from '../models/reporte-entidad.model.js';
+
+
 import { clasificarImagen, sugerirContenidoDesdeImagen } from '../services/clasificacion.service.js';
-import { calcularScoreEvidencias } from '../services/evidencia-score.service.js';
-import { deleteFileByPublicId } from '../services/cloudinary.service.js';
-import { invalidatePrediccionCache } from '../services/prediccion.service.js';
-import { crearAlertaDesdeAsignacionReporte } from '../services/alerta-entidad.service.js';
-import { notificarReporteCriticoAsignado } from '../config/socket.js';
+
 import { errorResponse, successResponse } from '../utils/response.js';
-import { crearNotificacion } from './notificacion.controller.js';
+
 import { validateUploadedFilesContent } from '../../middlewares/upload.middleware.js';
-
-
-const normalizeEnumValue = (value) => (
-  typeof value === 'string' ? value.trim().toLowerCase() : ''
-);
-
-const buildAllowedValuesMessage = (field, allowedValues) => (
-  `${field} debe ser uno de: ${allowedValues.join(', ')}.`
-);
-
-const TIPOS_ASIGNACION_PERMITIDOS = ['principal', 'apoyo'];
-const PRIORIDADES_ASIGNACION_PERMITIDAS = ['baja', 'media', 'alta', 'critica'];
-
-const buildReporteLink = (reporte) => `/reports/${reporte.uuid ?? reporte.id_reporte}`;
 
 const getEntidadIdFromUser = (user) => Number(user?.id_entidad ?? user?.entidad_id);
 
@@ -44,35 +23,6 @@ const getEntidadActivaIdFromUser = async (user) => {
 
   const entidad = await EntidadModel.findActiveAllowedByIdOrCodigo({ id_entidad: idEntidad });
   return entidad?.id_entidad ?? null;
-};
-
-const canManageReporteEvidence = (reporte, user) => {
-  if (!reporte || !user) {
-    return false;
-  }
-
-  return (
-    Number(reporte.id_usuario) === Number(user.sub) ||
-    user.rol === 'moderador' ||
-    user.rol === 'admin'
-  );
-};
-
-const getReporteForEvidenceManagement = async (req, res) => {
-  const id = Number(req.params.id);
-  const reporte = await ReporteModel.findById(id);
-
-  if (!reporte) {
-    errorResponse(res, 'Reporte no encontrado.', 404);
-    return null;
-  }
-
-  if (!canManageReporteEvidence(reporte, req.user)) {
-    errorResponse(res, 'No tienes permiso para gestionar evidencias de este reporte.', 403);
-    return null;
-  }
-
-  return reporte;
 };
 
 const toCsvValue = (value) => {
@@ -136,26 +86,6 @@ export const sugerirContenidoReporte = async (req, res, next) => {
   } catch (error) {
     return next(error);
   }
-};
-
-const uploadEvidenceToCloudinary = evidenceStorage.upload;
-const cleanupCloudinaryUploads = evidenceStorage.cleanup;
-
-const shouldDeleteFromCloudinary = (evidencia) => (
-  evidencia?.storage_provider === 'cloudinary' &&
-  typeof evidencia.cloudinary_public_id === 'string' &&
-  evidencia.cloudinary_public_id.trim().length > 0
-);
-
-const deleteEvidenceCloudinaryAsset = async (evidencia) => {
-  if (!shouldDeleteFromCloudinary(evidencia)) {
-    return;
-  }
-
-  const resourceType = evidencia.cloudinary_resource_type ||
-    (evidencia.tipo_archivo === 'video' ? 'video' : 'image');
-
-  await deleteFileByPublicId(evidencia.cloudinary_public_id, { resourceType });
 };
 
 export const exportReportes = async (req, res, next) => {
@@ -401,124 +331,6 @@ export const getAlertasPredictivas = async (req, res, next) => {
   }
 };
 
-export const toggleLikeReporte = async (req, res, next) => {
-  try {
-    const id = Number(req.params.id);
-    const idUsuario = req.user?.sub;
-
-    const reporte = await ReporteModel.findById(id);
-    if (!reporte) return errorResponse(res, 'Reporte no encontrado.', 404);
-
-    if (Number(reporte.id_usuario) === Number(idUsuario)) {
-      return errorResponse(res, 'No puedes reaccionar a tu propio reporte.', 400);
-    }
-
-    const result = await LikeModel.toggle(id, idUsuario);
-
-    return successResponse(
-      res,
-      result,
-      result.liked ? 'Like registrado.' : 'Like retirado.'
-    );
-  } catch (error) {
-    return next(error);
-  }
-};
-
-export const asignarEntidadReporte = async (req, res, next) => {
-  try {
-    const id = Number(req.params.id);
-    const { id_entidad, codigo_entidad, comentario = null } = req.body ?? {};
-    const tipoAsignacion = normalizeEnumValue(req.body?.tipo_asignacion) || 'principal';
-    const prioridad = normalizeEnumValue(req.body?.prioridad) || 'media';
-
-    if (!TIPOS_ASIGNACION_PERMITIDOS.includes(tipoAsignacion)) {
-      return errorResponse(
-        res,
-        buildAllowedValuesMessage('El tipo_asignacion', TIPOS_ASIGNACION_PERMITIDOS),
-        400
-      );
-    }
-
-    if (!PRIORIDADES_ASIGNACION_PERMITIDAS.includes(prioridad)) {
-      return errorResponse(
-        res,
-        buildAllowedValuesMessage('La prioridad', PRIORIDADES_ASIGNACION_PERMITIDAS),
-        400
-      );
-    }
-
-    const reporte = await ReporteModel.findById(id);
-    if (!reporte) return errorResponse(res, 'Reporte no encontrado.', 404);
-
-    const entidad = await EntidadModel.findActiveAllowedByIdOrCodigo({
-      id_entidad: id_entidad ? Number(id_entidad) : null,
-      codigo: codigo_entidad,
-    });
-
-    if (!entidad) {
-      return errorResponse(
-        res,
-        'Entidad invalida, inactiva o fuera del alcance institucional definido.',
-        400
-      );
-    }
-
-    await ReporteEntidadModel.createAssignment({
-      id_reporte: id,
-      id_entidad: entidad.id_entidad,
-      tipo_asignacion: tipoAsignacion,
-      prioridad,
-      estado_atencion: 'pendiente',
-      comentario: typeof comentario === 'string' ? comentario.trim() || null : null,
-    });
-
-    const asignacion = await ReporteEntidadModel.findOneByReporteAndEntidad(
-      id,
-      entidad.id_entidad
-    );
-
-    const assignmentForAlerts = {
-      ...asignacion,
-      id_reporte: id,
-      id_entidad: entidad.id_entidad,
-      tipo_asignacion: asignacion?.tipo_asignacion ?? tipoAsignacion,
-      prioridad: asignacion?.prioridad ?? prioridad,
-      entidad,
-    };
-
-    await crearAlertaDesdeAsignacionReporte({
-      reporte,
-      assignment: assignmentForAlerts,
-    });
-    notificarReporteCriticoAsignado({
-      reporte,
-      assignments: [assignmentForAlerts],
-    });
-
-    if (reporte.id_usuario) {
-      await crearNotificacion({
-        id_usuario: reporte.id_usuario,
-        tipo: 'reporte_asignado_entidad',
-        titulo: 'Reporte asignado a entidad responsable',
-        mensaje: `Tu reporte "${reporte.titulo}" fue asignado a ${entidad.nombre}.`,
-        referencia_tipo: 'reporte',
-        referencia_uuid: reporte.uuid,
-        link: buildReporteLink(reporte),
-      });
-    }
-
-    return successResponse(
-      res,
-      { reporte, entidad, asignacion },
-      'Reporte asignado a entidad correctamente.',
-      201
-    );
-  } catch (error) {
-    return next(error);
-  }
-};
-
 export const analizarImagen = async (req, res, next) => {
   try {
     if (!req.file) {
@@ -542,124 +354,4 @@ export const analizarImagen = async (req, res, next) => {
 
 export { updateReporte } from '../bootstrap/moderacion.js';
 
-export const deleteReporte = async (req, res, next) => {
-  try {
-    const id = Number(req.params.id);
-    const reporte = await ReporteModel.findById(id);
-    if (!reporte) return errorResponse(res, 'Reporte no encontrado.', 404);
-
-    const { rol, sub } = req.user;
-    const isOwner = reporte.id_usuario === sub;
-    const isMod   = rol === 'moderador' || rol === 'admin';
-
-    if (!isOwner && !isMod) {
-      return errorResponse(res, 'No tienes permiso para eliminar este reporte.', 403);
-    }
-
-    // Owners solo pueden eliminar reportes en estado inicial.
-    if (isOwner && !isMod && reporte.estado !== ESTADO_INICIAL_REPORTE) {
-      return errorResponse(
-        res,
-        'No puedes eliminar un reporte que ya esta en proceso, resuelto o rechazado.',
-        403
-      );
-    }
-
-    await ReporteModel.remove(id);
-    invalidatePrediccionCache();
-    return successResponse(res, null, 'Reporte eliminado.');
-  } catch (error) {
-    return next(error);
-  }
-};
-
-export const listEvidenciasReporte = async (req, res, next) => {
-  try {
-    const reporte = await getReporteForEvidenceManagement(req, res);
-    if (!reporte) return null;
-
-    const evidencias = await EvidenciaModel.findByReporte(reporte.id_reporte);
-
-    return successResponse(
-      res,
-      { evidencias, total: evidencias.length },
-      'Evidencias obtenidas correctamente.'
-    );
-  } catch (error) {
-    return next(error);
-  }
-};
-
-export const addEvidenciaReporte = async (req, res, next) => {
-  try {
-    const reporte = await getReporteForEvidenceManagement(req, res);
-    if (!reporte) return null;
-
-    if (!req.file) {
-      return errorResponse(res, 'Archivo de evidencia requerido.', 400);
-    }
-
-    const contentError = validateUploadedFilesContent([req.file]);
-    if (contentError) {
-      return errorResponse(res, contentError, 400);
-    }
-
-    const scoreEvidencia = await calcularScoreEvidencias([req.file], reporte.nivel_severidad);
-    const { uploadResult, evidencia: evidenciaPayload } = await uploadEvidenceToCloudinary(req.file, {
-      idReporte: reporte.id_reporte,
-      idUsuario: req.user.sub,
-      hashSha256: scoreEvidencia.evidencias[0]?.hash_sha256 ?? null,
-      orden: 0,
-    });
-
-    let idEvidencia;
-    try {
-      idEvidencia = await EvidenciaModel.create(evidenciaPayload);
-    } catch (error) {
-      await cleanupCloudinaryUploads([uploadResult]);
-      throw error;
-    }
-
-    const evidencia = await EvidenciaModel.findById(idEvidencia);
-
-    return successResponse(
-      res,
-      { evidencia },
-      'Evidencia agregada correctamente.',
-      201
-    );
-  } catch (error) {
-    return next(error);
-  }
-};
-
-export const deleteEvidenciaReporte = async (req, res, next) => {
-  try {
-    const reporte = await getReporteForEvidenceManagement(req, res);
-    if (!reporte) return null;
-
-    const evidenciaId = Number(req.params.evidenciaId);
-    const evidencia = await EvidenciaModel.findById(evidenciaId);
-
-    if (!evidencia || Number(evidencia.id_reporte) !== Number(reporte.id_reporte)) {
-      return errorResponse(res, 'Evidencia no encontrada.', 404);
-    }
-
-    try {
-      await deleteEvidenceCloudinaryAsset(evidencia);
-    } catch (error) {
-      console.error('[cloudinary] no se pudo eliminar evidencia:', error.message);
-      return errorResponse(
-        res,
-        'No se pudo eliminar el archivo asociado en Cloudinary. Intenta nuevamente.',
-        502
-      );
-    }
-
-    await EvidenciaModel.remove(evidenciaId);
-
-    return successResponse(res, null, 'Evidencia eliminada correctamente.');
-  } catch (error) {
-    return next(error);
-  }
-};
+export { toggleLikeReporte, asignarEntidadReporte, deleteReporte, listEvidenciasReporte, addEvidenciaReporte, deleteEvidenciaReporte } from '../bootstrap/reportes-gestion.js';

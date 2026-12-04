@@ -1,0 +1,18 @@
+import { ReporteModel } from '../models/reporte.model.js';
+import { calcularAlertasPredictivas,parseAlertasParams } from '../services/prediccion.service.js';
+import { FAQ_GROUPS,buildOfflineResponse } from '../modules/chatbot/domain/offline.js';
+import { createContexto } from '../modules/chatbot/application/contexto.js';
+import { createResponder } from '../modules/chatbot/application/responder.js';
+import { createConversacion } from '../modules/chatbot/application/conversar.js';
+import { createChatbotMemory } from '../modules/chatbot/adapters/outbound/memory.js';
+import { createChatProviders } from '../modules/chatbot/adapters/outbound/providers.js';
+import { casoHttp } from '../modules/comun/adapters/inbound/http-caso.js';
+const memory=createChatbotMemory();
+export const clearChatbotCache=()=>memory.cache.clear();
+export const getChatbotCacheSize=()=>memory.cache.size();
+export const clearChatbotRateLimit=()=>memory.limiter.clear();
+export const construirContextoChatbot=createContexto({reports:Object.fromEntries(['getStats','findByUsuario','countByUsuario'].map(name=>[name,(...a)=>ReporteModel[name](...a)])),alerts:input=>calcularAlertasPredictivas(parseAlertasParams(input))});
+export const generarRespuestaChatbot=createResponder({context:construirContextoChatbot,offline:buildOfflineResponse,provider:createChatProviders(),cache:memory.cache});
+const cases=createConversacion({responder:generarRespuestaChatbot,limiter:memory.limiter,clock:{now:Date.now},faqs:FAQ_GROUPS});
+export const enviarMensajeChatbot=casoHttp(cases.enviar,req=>({...req.body,actor:req.user,ip:req.ip||req.socket?.remoteAddress}));
+export const obtenerFaqsChatbot=casoHttp(cases.faqs,()=>({}));

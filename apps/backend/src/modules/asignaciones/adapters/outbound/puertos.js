@@ -1,0 +1,1 @@
+export const createAsignacionPorts = ({users,entities,assignments,...effects}) => ({users:{findActiveByEntidad:(...a)=>users.findActiveByEntidad(...a)},entities:{findManyByCodigos:(...a)=>entities.findManyByCodigos(...a)},assignments:{bulkCreateAssignments:(...a)=>assignments.bulkCreateAssignments(...a)},...effects});

@@ -178,10 +178,10 @@ export const ReporteModel = {
   
     // Soft-delete de un reporte
   
-  remove: async (id_reporte) => {
+  remove: async (id_reporte, expected) => {
     const [result] = await pool.execute(
-      `UPDATE reportes SET deleted_at = NOW() WHERE id_reporte = ? AND deleted_at IS NULL`,
-      [id_reporte]
+      `UPDATE reportes SET deleted_at = NOW() WHERE id_reporte = ? AND deleted_at IS NULL${expected ? ' AND id_usuario = ? AND estado = ?' : ''}`,
+      expected ? [id_reporte, expected.owner, expected.state] : [id_reporte]
     );
     return result.affectedRows > 0;
   },

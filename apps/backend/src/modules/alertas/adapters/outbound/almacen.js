@@ -1,0 +1,1 @@
+export const createAlertStore = store => Object.fromEntries(['create','findByEntidad','countNoLeidasByEntidad','markAsReadByEntidad','markAllAsReadByEntidad'].map(name=>[name,(...args)=>store[name](...args)]));
