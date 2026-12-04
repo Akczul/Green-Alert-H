@@ -222,6 +222,8 @@ export const updateNotifications  = (preferences)                               
 export const getMisReportes     = (params)                                            => api.get('/reportes/mis-reportes', { params });
 export const forgotPassword     = (email)                                              => api.post('/auth/forgot-password', { email });
 export const resetPasswordToken = (token, newPassword, confirmPassword)                => api.post('/auth/reset-password', { token, newPassword, confirmPassword });
+export const getPasswordPolicy = (config) => api.get('/auth/password-policy',config);
+export const getResetPasswordPolicy = (token,config) => api.post('/auth/reset-password/policy',{token},config);
 export const enviarVerificacionOtp = ()                                                => api.post('/auth/enviar-verificacion');
 export const verificarEmailOtp     = (codigo)                                          => api.post('/auth/verificar-email', { codigo });
 

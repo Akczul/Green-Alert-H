@@ -55,10 +55,11 @@ test('contraseñas cortas/comunes/repetidas y equivalentes NFKC se rechazan',asy
   await usecase.validarNuevaPassword('Largas palabras independientes recuerdan senderos y rios al amanecer. '.repeat(3));
 });
 
-test('la política vigente admite ocho caracteres y rechaza siete, sin omitir la lista de contraseñas comunes', async()=>{
+test('la política sin MFA exige quince caracteres y conserva la lista de contraseñas comunes', async()=>{
   const usecase=compose();
   await assert.rejects(usecase.validarNuevaPassword('rUv9@kP'),PasswordPolicyError);
-  await usecase.validarNuevaPassword('rUv9@kP2');
+  await assert.rejects(usecase.validarNuevaPassword('rUv9@kP2'),PasswordPolicyError);
+  await usecase.validarNuevaPassword('rUv9@kP2 bosque');
   await assert.rejects(usecase.validarNuevaPassword('password'),PasswordPolicyError);
 });
 test('hash asíncrono conserva formato scrypt y valida sin truncar frases',async()=>{

@@ -55,6 +55,8 @@ const expectedFrontendContracts = [
   { method: 'get', path: '/reportes/mis-reportes' },
   { method: 'post', path: '/auth/forgot-password' },
   { method: 'post', path: '/auth/reset-password' },
+  { method: 'get', path: '/auth/password-policy' },
+  { method: 'post', path: '/auth/reset-password/policy' },
   { method: 'post', path: '/auth/enviar-verificacion' },
   { method: 'post', path: '/auth/verificar-email' },
   { method: 'get', path: '/admin/usuarios/stats' },

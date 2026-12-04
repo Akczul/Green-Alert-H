@@ -1,4 +1,4 @@
-import { seguridad, sessionLimits } from '../bootstrap/seguridad.js';
+import { seguridad, sessionLimits, passwordPolicyQueries } from '../bootstrap/seguridad.js';
 import { adminMfa } from '../bootstrap/admin-mfa.js';
 import { hashPassword, verifyPassword } from '../modules/identidad/adapters/outbound/passwords.js';
 import { CredencialRechazada, PasswordPolicyError } from '../modules/identidad/domain/seguridad.js';
@@ -743,8 +743,6 @@ export const changePassword = async (req, res, next) => {
       return errorResponse(res, 'La nueva contrasena y la confirmacion no coinciden.', 400);
     }
 
-    await seguridad.validarNuevaPassword(newPassword);
-
     if (!tokenEmail) {
       return errorResponse(res, 'No autorizado.', 401);
     }
@@ -758,14 +756,16 @@ export const changePassword = async (req, res, next) => {
       return errorResponse(res, 'La contrasena actual es incorrecta.', 401);
     }
 
+    const passwordPolicy = await seguridad.validarNuevaPassword(newPassword, user);
+
     const newPasswordHash = await hashPassword(newPassword);
-    const updatedUser = await UsuarioModel.updatePassword(id_usuario, newPasswordHash);
+    const updatedUser = await UsuarioModel.updatePassword(id_usuario, newPasswordHash, {
+      authVersion: Number(user.auth_version ?? 0), role: user.rol, mfaGuaranteed: passwordPolicy.mfaGuaranteed,
+    });
 
     if (!updatedUser) {
       return errorResponse(res, 'Usuario no encontrado.', 404);
     }
-
-    await seguridad.revocarTodas(id_usuario);
 
     return successResponse(res, null, 'Contrasena actualizada. Se cerraron las sesiones activas.', 200);
   } catch (error) {
@@ -847,8 +847,6 @@ export const resetPassword = async (req, res, next) => {
       return errorResponse(res, 'La nueva contrasena y la confirmacion no coinciden.', 400);
     }
 
-    await seguridad.validarNuevaPassword(newPassword);
-
     const tokenHash = hashToken(token);
     const user = await UsuarioModel.findByResetToken(tokenHash);
 
@@ -862,8 +860,12 @@ export const resetPassword = async (req, res, next) => {
       return errorResponse(res, 'Token invalido o expirado.', 400);
     }
 
+    const passwordPolicy = await seguridad.validarNuevaPassword(newPassword, user);
+
     const newPasswordHash = await hashPassword(newPassword);
-    const consumed = await UsuarioModel.consumeResetToken(user.id_usuario, tokenHash, newPasswordHash);
+    const consumed = await UsuarioModel.consumeResetToken(user.id_usuario, tokenHash, newPasswordHash, {
+      authVersion: Number(user.auth_version ?? 0), role: user.rol, mfaGuaranteed: passwordPolicy.mfaGuaranteed,
+    });
     if (!consumed) {
       return errorResponse(res, 'Token invalido o expirado.', 400);
     }
@@ -873,6 +875,15 @@ export const resetPassword = async (req, res, next) => {
   } catch (error) {
     return forwardAuthError(error, res, next);
   }
+};
+
+export const getPasswordPolicy = async (req, res, next) => {
+  try { return successResponse(res, await passwordPolicyQueries.forUser(req.user.sub), 'Politica de contrasena actual.'); }
+  catch (error) { return forwardAuthError(error, res, next); }
+};
+export const getResetPasswordPolicy = async (req, res, next) => {
+  try { return successResponse(res, await passwordPolicyQueries.forReset(req.body?.token), 'Politica de contrasena actual.'); }
+  catch (error) { return forwardAuthError(error, res, next); }
 };
 
 export const verifyEmail = async (req, res, next) => {

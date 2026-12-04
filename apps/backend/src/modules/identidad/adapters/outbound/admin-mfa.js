@@ -26,6 +26,11 @@ export function createAdminMfa({ pool, keyHex, required = true, now = Date.now }
     return Buffer.concat([cipher.update(bytes.subarray(28)),cipher.final()]);
   };
   return {
+    async isGuaranteed(user) {
+      if (!required || user?.rol !== 'admin') return false;
+      const [rows] = await pool.execute('SELECT 1 FROM admin_mfa WHERE id_usuario=? LIMIT 1', [user.id_usuario]);
+      return rows.length === 1;
+    },
     async verify(user, code) {
       if (!required || user.rol !== 'admin') return;
       const reject = () => { throw Object.assign(new Error('MFA administrativa requerida: introduce un código vigente del autenticador. Si no tienes enrolamiento, contacta al operador.'), { statusCode: 403 }); };

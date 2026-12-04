@@ -79,7 +79,9 @@ test('CAS transaccional revoca sesiones antes de commit y revierte si falla la r
   const calls = []; let fail = false, affected = 1;
   const connection = { async beginTransaction() { calls.push('begin'); },
     async execute(sql, args) {
-      if (sql.includes('UPDATE usuarios')) { assert.match(sql, /token_reset = \?/); assert.match(sql, /token_reset_exp > NOW\(\)/); assert.deepEqual(args, ['password', 7, 'hash']); calls.push('CAS'); return [{ affectedRows: affected }]; }
+      if (sql.includes('UPDATE usuarios')) { assert.match(sql, /token_reset = \?/); assert.match(sql, /token_reset_exp > NOW\(\)/);
+        assert.match(sql,/auth_version = \?/);assert.match(sql,/EXISTS \(SELECT 1 FROM admin_mfa/);
+        assert.deepEqual(args, ['password',7,'hash',0,0,'',0,7]); calls.push('CAS'); return [{ affectedRows: affected }]; }
       calls.push('revoke'); if (fail) throw Error('fallo'); return [{ affectedRows: 2 }];
     }, async commit() { calls.push('commit'); }, async rollback() { calls.push('rollback'); }, release() { calls.push('release'); } };
   const store = createPasswordResetStore({ pool: { getConnection: async () => connection } });

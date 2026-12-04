@@ -26,18 +26,21 @@ const createResponse = () => ({
   },
 });
 
-test('changePassword revoca refresh tokens del usuario', async (t) => {
+test('changePassword entrega al writer transaccional rol/versión comprobados para revocar sesiones', async (t) => {
   const user = {
     id_usuario: 7,
     email: 'user@example.com',
+    rol:'ciudadano',auth_version:3,
     password_hash: hashPassword('Current123'),
   };
 
   t.mock.method(UsuarioModel, 'findByEmail', async () => user);
-  t.mock.method(UsuarioModel, 'updatePassword', async (idUsuario) => ({
+  t.mock.method(UsuarioModel, 'updatePassword', async (idUsuario, hash, guard) => {
+    assert.deepEqual(guard,{authVersion:3,role:'ciudadano',mfaGuaranteed:false});
+    assert.match(hash,/^[a-f0-9]{32}:[a-f0-9]{128}$/);
+    return ({
     id_usuario: idUsuario,
-  }));
-  t.mock.method(RefreshTokenModel, 'revokeAllForUser', async () => 2);
+  });});
 
   const req = {
     user: { sub: 7, email: 'user@example.com' },
@@ -53,8 +56,8 @@ test('changePassword revoca refresh tokens del usuario', async (t) => {
   await changePassword(req, res, next);
 
   assert.equal(res.statusCode, 200);
-  assert.equal(RefreshTokenModel.revokeAllForUser.mock.callCount(), 1);
-  assert.equal(RefreshTokenModel.revokeAllForUser.mock.calls[0].arguments[0], 7);
+  assert.equal(UsuarioModel.updatePassword.mock.callCount(), 1);
+  assert.equal(UsuarioModel.updatePassword.mock.calls[0].arguments[0], 7);
   assert.equal(next.mock.callCount(), 0);
 });
 
@@ -63,6 +66,7 @@ test('resetPassword consume mediante CAS transaccional con revocación de sesion
   const user = {
     id_usuario: 11,
     email: 'reset@example.com',
+    rol:'ciudadano',auth_version:0,activo:1,
     token_reset_exp: new Date(Date.now() + 60_000).toISOString(),
   };
 
@@ -78,8 +82,8 @@ test('resetPassword consume mediante CAS transaccional con revocación de sesion
   const req = {
     body: {
       token: resetToken,
-      newPassword: 'rUv9@kP2',
-      confirmPassword: 'rUv9@kP2',
+      newPassword: 'rUv9@kP2 mTq5wV',
+      confirmPassword: 'rUv9@kP2 mTq5wV',
     },
   };
   const res = createResponse();

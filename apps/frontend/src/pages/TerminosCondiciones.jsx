@@ -72,7 +72,7 @@ export default function TerminosCondiciones() {
             <ul className="list-disc pl-5 space-y-1.5">
               <li>Eres responsable de mantener la confidencialidad de tus credenciales.</li>
               <li>Debes notificarnos inmediatamente si detectas un uso no autorizado de tu cuenta.</li>
-              <li>Tu contraseña debe cumplir con los requisitos mínimos de seguridad (al menos 8 caracteres, admitiendo frases largas y rechazando contraseñas comunes).</li>
+              <li>Las contraseñas nuevas requieren al menos 15 caracteres; se admiten ocho cuando el servidor garantiza autenticación multifactor obligatoria. Se permiten frases largas y se rechazan contraseñas comunes. Las contraseñas existentes conservan su acceso.</li>
               <li>GreenAlert no es responsable de pérdidas derivadas del uso no autorizado de tu cuenta.</li>
             </ul>
           </SubSection>

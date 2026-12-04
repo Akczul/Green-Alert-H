@@ -59,7 +59,8 @@ try {
   await db.changeUser({ database: 'greenalert_cierre_sintetico' });
   pool = mysql.createPool({ ...sandbox.config, database: 'greenalert_cierre_sintetico', connectionLimit: 5, timezone: 'Z' });
   await db.query(`CREATE TABLE usuarios (id_usuario INT PRIMARY KEY, password_hash VARCHAR(200), token_reset CHAR(64),
-    token_reset_exp DATETIME, auth_version INT DEFAULT 0, activo INT DEFAULT 1, deleted_at DATETIME, updated_at DATETIME)`);
+    token_reset_exp DATETIME, auth_version INT DEFAULT 0, activo INT DEFAULT 1, rol VARCHAR(20) DEFAULT 'ciudadano', deleted_at DATETIME, updated_at DATETIME)`);
+  await db.query('CREATE TABLE admin_mfa (id_usuario INT PRIMARY KEY)');
   await db.query('CREATE TABLE refresh_tokens (id INT PRIMARY KEY, id_usuario INT, revoked_at DATETIME)');
   const raw = randomBytes(32).toString('hex');
   const token = createHash('sha256').update(raw).digest('hex');
@@ -77,6 +78,21 @@ try {
   await db.execute('UPDATE usuarios SET token_reset=?, token_reset_exp=TIMESTAMPADD(SECOND,-1,NOW()) WHERE id_usuario=1', [token]);
   assert.equal(await store.consume(1, token, 'expired'), false);
   checks.push('Token vencido rechazado por MySQL, sin depender del reloj del controlador');
+  await db.query("UPDATE usuarios SET rol='admin',token_reset_exp=TIMESTAMPADD(MINUTE,30,NOW()) WHERE id_usuario=1");
+  const mfaGuard={authVersion:1,role:'admin',mfaGuaranteed:true};
+  assert.equal(await store.consume(1,token,'sin-factor',mfaGuard),false);
+  await db.query('INSERT INTO admin_mfa VALUES(1)');
+  await db.query("UPDATE usuarios SET rol='ciudadano',auth_version=2 WHERE id_usuario=1");
+  assert.equal(await store.consume(1,token,'rol-cambio',mfaGuard),false);
+  assert.equal(await store.change(1,'cambio-obsoleto',mfaGuard),false);
+  await db.query("UPDATE usuarios SET rol='admin' WHERE id_usuario=1");
+  await db.query('UPDATE refresh_tokens SET revoked_at=NULL');
+  assert.equal(await store.change(1,'admin-con-mfa',{...mfaGuard,authVersion:2}),true);
+  const [[changedUser]]=await db.query('SELECT auth_version,token_reset,token_reset_exp FROM usuarios WHERE id_usuario=1');
+  assert.equal(changedUser.auth_version,3);assert.equal(changedUser.token_reset,null);assert.equal(changedUser.token_reset_exp,null);
+  const [[changedSessions]]=await db.query('SELECT COUNT(*) AS n FROM refresh_tokens WHERE revoked_at IS NULL');assert.equal(changedSessions.n,0);
+  assert.equal(await store.consume(1,token,'enlace-anterior'),false);
+  checks.push('Política ocho exige factor persistido, rol y versión sin carrera; cambio revoca sesiones en transacción');
   await db.query(`CREATE TABLE reportes (id_reporte INT AUTO_INCREMENT PRIMARY KEY, uuid CHAR(36),
     tipo_contaminacion VARCHAR(64), nivel_severidad VARCHAR(20), latitud DECIMAL(10,6), longitud DECIMAL(10,6),
     estado VARCHAR(20), created_at DATETIME, deleted_at DATETIME)`);

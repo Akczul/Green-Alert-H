@@ -6,6 +6,7 @@ import { resetPasswordToken } from '../services/api';
 import { useToast } from '../context/ToastContext';
 import PasswordStrengthIndicator from '../components/PasswordStrengthIndicator';
 import NebulaBackground from '../components/NebulaBackground';
+import { usePasswordPolicy } from '../hooks/usePasswordPolicy';
 
 const panelVariants = {
   hidden: (x) => ({ opacity: 0, x }),
@@ -36,7 +37,7 @@ function PwInput({ label, value, onChange, error, placeholder = '•••••
           {show ? 'Ocultar' : 'Ver'}
         </button>
       </div>
-      {error && <p className="text-xs text-red-400 mt-1">{error}</p>}
+      {error && <p role="alert" className="text-xs text-red-400 mt-1">{error}</p>}
     </div>
   );
 }
@@ -46,6 +47,7 @@ export default function ResetPassword() {
   const navigate       = useNavigate();
   const { showToast }  = useToast();
   const [token] = useState(() => new URLSearchParams(location.hash.slice(1)).get('token') ?? new URLSearchParams(location.search).get('token') ?? '');
+  const passwordPolicy=usePasswordPolicy({resetToken:token,enabled:!!token});
   useEffect(() => {
     if (location.hash || location.search) navigate('/reset-password', { replace: true });
   }, [location.hash, location.search, navigate]);
@@ -57,7 +59,7 @@ export default function ResetPassword() {
 
   const validate = () => {
     const errs = {};
-    if ([...newPassword].length < 8)               errs.newPassword     = 'Mínimo 8 caracteres.';
+    if ([...newPassword].length < passwordPolicy.minLength) errs.newPassword = `Mínimo ${passwordPolicy.minLength} caracteres.`;
     if (newPassword !== confirmPassword)       errs.confirmPassword = 'Las contraseñas no coinciden.';
     return errs;
   };
@@ -149,7 +151,7 @@ export default function ResetPassword() {
           <div className="mb-6">
             <h1 className="text-2xl font-bold text-white mb-1">Nueva contraseña</h1>
             <p className="text-sm text-gray-400">
-              Elige una contraseña segura de al menos 8 caracteres.
+              Elige una frase segura de al menos {passwordPolicy.minLength} caracteres.
             </p>
           </div>
 
@@ -162,7 +164,10 @@ export default function ResetPassword() {
             />
 
             {newPassword && (
-              <PasswordStrengthIndicator password={newPassword} />
+              <>
+              <p role="status" className="text-xs text-gray-400">{passwordPolicy.loading?'Consultando requisitos…':`Mínimo ${passwordPolicy.minLength} caracteres.`}</p>
+              <PasswordStrengthIndicator password={newPassword} minLength={passwordPolicy.minLength} />
+              </>
             )}
 
             <PwInput
@@ -174,7 +179,7 @@ export default function ResetPassword() {
 
             <button
               type="submit"
-              disabled={loading}
+              disabled={loading||passwordPolicy.loading}
               className="w-full btn-primary py-2.5 font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? (

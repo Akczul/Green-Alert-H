@@ -36,6 +36,7 @@ services:
       SECURITY_AUDIT_ENABLED: 'true'
       ADMIN_MFA_REQUIRED: 'true'
       MFA_ENCRYPTION_KEY: ${MFA_ENCRYPTION_KEY:?Ejecutar setup:integracion}
+      PASSWORD_COMPROMISED_SHA256_FILE: ${PASSWORD_COMPROMISED_SHA256_FILE:-}
       EMAIL_TRANSPORT: ${EMAIL_TRANSPORT:-json}
       EMAIL_FROM: ${EMAIL_FROM:-no-reply@greenalert.test}
       EMAIL_HOST: ${EMAIL_HOST:-localhost}
@@ -89,6 +90,7 @@ services:
       MICROSOFT_REDIRECT_URI: ${MICROSOFT_REDIRECT_URI:-https://localhost:8443/api/auth/microsoft/callback}
     volumes:
       - backend_uploads:/app/uploads
+      - ./.local/password-security:/run/password-security:ro
     healthcheck:
       test: [CMD, node, -e, "fetch('http://localhost:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 15s

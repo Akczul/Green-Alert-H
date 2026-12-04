@@ -1,9 +1,10 @@
 export class CredencialRechazada extends Error {}
 export class PasswordPolicyError extends Error {}
 
-export const validarLongitudPassword = (password) => {
-  if (typeof password !== 'string' || !password.trim() || [...password].length < 8) {
-    throw new PasswordPolicyError('La contrasena debe tener al menos 8 caracteres.');
+export const validarLongitudPassword = (password, { mfaGuaranteed = false } = {}) => {
+  const minimum = mfaGuaranteed === true ? 8 : 15;
+  if (typeof password !== 'string' || !password.trim() || [...password].length < minimum) {
+    throw new PasswordPolicyError(`La contrasena debe tener al menos ${minimum} caracteres.`);
   }
 };
 

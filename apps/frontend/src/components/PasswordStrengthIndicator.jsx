@@ -4,15 +4,15 @@
  *  password — string a evaluar
  *  focused  — boolean, muestra el popover con los requisitos (sin afectar el layout)
  */
-const checks = [
-  { label: 'Mínimo 8 caracteres',          test: (p) => [...p].length >= 8 },
+const checksFor = (minimum) => [
+  { label: `Mínimo ${minimum} caracteres`, test: (p) => [...p].length >= minimum },
   { label: 'Sugerencia: combinar mayúsculas',        test: (p) => /[A-Z]/.test(p) },
   { label: 'Sugerencia: usar varias palabras',        test: (p) => p.trim().split(/\s+/).length >= 3 },
   { label: 'Sugerencia: añadir números',            test: (p) => /\d/.test(p) },
   { label: 'Sugerencia: añadir separadores', test: (p) => /[^A-Za-z0-9]/.test(p) },
 ];
 
-function getStrength(password) {
+function getStrength(password,checks) {
   if (!password) return 0;
   return checks.filter((c) => c.test(password)).length;
 }
@@ -26,8 +26,9 @@ const strengthConfig = [
   { label: 'Fuerte',    color: 'bg-green-500' },
 ];
 
-export default function PasswordStrengthIndicator({ password, focused = false }) {
-  const strength    = getStrength(password);
+export default function PasswordStrengthIndicator({ password, focused = false, minLength=15 }) {
+  const checks=checksFor(minLength);
+  const strength    = getStrength(password,checks);
   const config      = strengthConfig[strength];
   const showPopover = focused && password.length > 0;
 

@@ -246,15 +246,9 @@ export const UsuarioModel = {
   },
 
   // Actualiza password_hash y updated_at
-  updatePassword: async (id_usuario, newPasswordHash) => {
-    const [result] = await pool.execute(
-      `UPDATE usuarios
-       SET password_hash = ?, auth_version = auth_version + 1, updated_at = NOW()
-       WHERE id_usuario = ? AND deleted_at IS NULL`,
-      [newPasswordHash, id_usuario]
-    );
-
-    if (result.affectedRows === 0) {
+  updatePassword: async (id_usuario, newPasswordHash, policyGuard) => {
+    const changed = await createPasswordResetStore({ pool }).change(id_usuario, newPasswordHash, policyGuard);
+    if (!changed) {
       return null;
     }
 
@@ -295,7 +289,7 @@ export const UsuarioModel = {
   // Busca usuario por token de recuperacion
   findByResetToken: async (tokenReset) => {
     const [rows] = await pool.execute(
-      `SELECT id_usuario, email, token_reset_exp
+      `SELECT id_usuario, email, token_reset_exp, rol, auth_version, activo, deleted_at
        FROM usuarios
        WHERE token_reset = ? AND deleted_at IS NULL
        LIMIT 1`,
@@ -306,7 +300,7 @@ export const UsuarioModel = {
   },
 
   // Limpia token de recuperacion
-  consumeResetToken: (id, expectedHash, passwordHash) => createPasswordResetStore({ pool }).consume(id, expectedHash, passwordHash),
+  consumeResetToken: (id, expectedHash, passwordHash, guard) => createPasswordResetStore({ pool }).consume(id, expectedHash, passwordHash, guard),
 
   clearResetToken: async (id_usuario, expectedHash = null) => {
     const [result] = await pool.execute(

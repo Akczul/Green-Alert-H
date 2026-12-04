@@ -57,6 +57,15 @@ if (@($before | Where-Object { $_.service -ne 'schema' }).Count -ne 14 -or
 }
 $before | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $external 'auditoria-final-local\renombrado-montajes-antes.json') -Encoding utf8
 if (!(Test-Path -LiteralPath $launcher)) { throw 'Falta el lanzador externo existente.' }
+# ADB instalado dentro del checkout puede mantener el directorio abierto.
+# Detener únicamente ese servidor propio; no tocar instalaciones externas.
+$ownAdb = Join-Path $old '.local\android-tools\platform-tools\adb.exe'
+$ownServer = @(Get-Process adb -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $ownAdb })
+if ($ownServer.Count) {
+  $env:ANDROID_USER_HOME = Join-Path $old '.local\android-tools\user'
+  & $ownAdb kill-server
+  if ($LASTEXITCODE) { throw 'No se pudo detener el servidor ADB propio antes de renombrar.' }
+}
 # El lanzador detiene solo este proyecto con compose stop; no elimina recursos.
 & $launcher -Action stop
 if ($LASTEXITCODE) { throw 'No se completó la detención. El origen no se renombró.' }

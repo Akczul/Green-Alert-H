@@ -14,6 +14,8 @@ import {
 	logout,
 	forgotPassword,
 	resetPassword,
+	getPasswordPolicy,
+	getResetPasswordPolicy,
 	verifyEmail,
 	getPerfil,
 	updatePerfil,
@@ -43,6 +45,8 @@ authRouter.post('/logout', authRateLimit, verifyTokenWhenAllDevicesLogout, logou
 authRouter.get('/verify-email', authRateLimit, verifyEmail);
 authRouter.post('/forgot-password', passwordResetRateLimit, forgotPassword);
 authRouter.post('/reset-password', passwordResetRateLimit, resetPassword);
+authRouter.post('/reset-password/policy', authRateLimit, getResetPasswordPolicy);
+authRouter.get('/password-policy', verifyToken, getPasswordPolicy);
 authRouter.get('/perfil', verifyToken, getPerfil);
 authRouter.patch('/perfil', verifyToken, updatePerfil);
 authRouter.patch('/avatar', verifyToken, upload.single('avatar'), updateAvatar);

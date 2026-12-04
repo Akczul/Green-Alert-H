@@ -52,7 +52,7 @@ export const validarTelefono = (telefono) => {
  * Valida password para cambio de clave.
  * Reglas:
  * - Debe ser string no vacio (null, undefined y solo espacios -> false)
- * - Minimo 8 caracteres, sin imponer composición a frases largas.
+ * - Mínimo 15 por defecto, sin imponer composición a frases largas; MFA se decide en el servidor.
  * Solo comprueba formato; alta/cambio/reset usan seguridad.validarNuevaPassword
  * y la lista local de contraseñas comunes.
  *

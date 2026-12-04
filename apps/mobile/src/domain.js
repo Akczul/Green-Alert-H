@@ -32,8 +32,8 @@ export function validateAuth(form, register = false) {
   if (register) {
     if (form.nombre.trim().length < 2 || form.apellido.trim().length < 2)
       return "Nombre y apellido: mínimo 2 caracteres.";
-    if ([...form.password].length < 8)
-      return "Usa una frase de al menos 8 caracteres.";
+    if ([...form.password].length < 15)
+      return "Usa una frase de al menos 15 caracteres.";
     if (form.password !== form.confirmar)
       return "Las contraseñas no coinciden.";
   }
@@ -125,11 +125,13 @@ export function validateApiUrl(input, allowHttp = false) {
     throw new Error(
       "La URL de API no debe contener credenciales, parámetros ni fragmentos.",
     );
-  if (["localhost", "127.0.0.1", "[::1]", "0.0.0.0"].includes(url.hostname))
+  const laboratory = allowHttp === true;
+  if (url.hostname === "0.0.0.0" ||
+      (!laboratory && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)))
     throw new Error(
       "Usa la IP LAN o dominio del servidor, accesible desde el teléfono.",
     );
-  if (url.protocol !== "https:" && !allowHttp)
+  if (url.protocol !== "https:" && !laboratory)
     throw new Error(
       "La API requiere HTTPS; HTTP solo se permite en el perfil local explícito.",
     );

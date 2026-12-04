@@ -1,6 +1,6 @@
 # Contrato de autenticación para integrar los otros clientes
 
-Rama: **feat/security**, worktree **D:\Juan Diego\7. Septimo Semestre\GreenAlert3.0-security**. Base común: **9a463dbb046e54c7f87cced82b649a2b58d64d36**. Este contrato incorpora cambios de seguridad autorizados; no introduce MFA, otro proveedor OIDC, otra API, otro motor ni móvil.
+Contrato de identidad vigente de GreenAlert H. Base histórica: **9a463dbb046e54c7f87cced82b649a2b58d64d36**; ampliaciones posteriores incluyen cookies web, MFA, OIDC y cliente móvil. La revisión del **3 de diciembre de 2026** sustituye el mínimo general de ocho de la intervención anterior por una política dependiente de MFA efectivamente garantizada.
 
 ## Transporte y respuestas conservadas
 
@@ -8,7 +8,7 @@ Las rutas y métodos siguen iguales, con API_PREFIX vigente (local: /api). Login
 
 | Operación | Cambio y contrato |
 | --- | --- |
-| POST /auth/register | Nueva contraseña: mínimo 8 puntos de código Unicode, no solo espacios y no presente en lista local/versionada. Sin límite que impida frases de 64+ caracteres; sin composición obligatoria. Rechazo 400 antes de insertar usuario. Se mantiene rol ciudadano asignado localmente. |
+| POST /auth/register | Nueva contraseña: mínimo 15 puntos de código Unicode, no solo espacios y no presente en lista local/versionada. Admite frases de 64+ caracteres sin truncar ni exigir composición. Rechazo 400 antes de insertar usuario; siempre ciudadano. |
 | POST /auth/login | Verifica los hashes históricos salt:key scrypt, sin aplicar la nueva longitud a la contraseña anterior. No se borran ni reescriben hashes. Devuelve una sesión nueva revocable. Una cuenta inactiva no obtiene sesión. |
 | PATCH /auth/cambiar-contrasena | Misma solicitud actual. Nueva política de contraseña y confirmación; al cambiar se incrementa auth_version y se revocan los refresh previos. El JWT usado deja de servir en la siguiente petición; iniciar sesión otra vez. |
 | POST /auth/reset-password | Misma solicitud token/newPassword/confirmPassword. Política nueva, token temporal de un uso; se invalidan sesiones previas al completar el cambio. |
@@ -18,7 +18,13 @@ Las rutas y métodos siguen iguales, con API_PREFIX vigente (local: /api). Login
 | API protegida | Sin Bearer: 401, como antes. Firma/expiración/sesión/estado/versión/rol/entidad inválidos: 403 con mensaje `token inválido o expirado.`. Si MySQL no permite verificar sesión: 503 genérico, sin SQL ni autenticación por fallback. |
 | optionalAuth | Conserva semántica pública: token inválido/revocado se trata como anónimo. Esto no concede acceso privado; listado público continúa siendo público. Fallo del almacén: 503. |
 
-Los 400 de contraseña mantienen `{status:'error',message}`. Textos actuales: `La contrasena debe tener al menos 8 caracteres.` y `La contrasena es comun o conocida como insegura. Elige una frase diferente.`. No usar estos mensajes para inferir que se consultó una base completa de filtraciones. El mínimo se ajustó por solicitud expresa del usuario el 02/12/2026; se conservan scrypt y la lista de bloqueo.
+Los 400 de contraseña mantienen `{status:'error',message}`. El mínimo es quince por defecto y ocho exclusivamente cuando el servidor exige MFA administrativa y verifica un factor persistido. La interfaz consulta `GET /auth/password-policy` con sesión o `POST /auth/reset-password/policy` con el token vigente; no hay consulta de roles por correo. No se confía en campos de rol/MFA enviados por el cliente.
+
+La garantía se vuelve a comprobar al guardar: rol, versión y presencia de factor forman parte del CAS SQL. El cambio y el reset revocan sesiones en la misma transacción; cambiar contraseña también invalida enlaces de recuperación anteriores. No se permite que una degradación de rol concurrente guarde ocho caracteres como contraseña de factor único.
+
+**Transición:** se aplica a nuevas contraseñas, no al login de hashes existentes. No se fuerzan cambios, no se reescriben hashes y no se bloquean cuentas anteriores. La próxima modificación voluntaria aplica la política actual. Las contraseñas ya aceptadas en pruebas anteriores conservan su validez.
+
+La lista SecLists local/versionada contiene 10.001 entradas. Se amplía con variantes leet, sufijos y repeticiones simples/contextuales. El operador puede aportar un corpus local de SHA-256 (uno por línea, máximo 32 MiB): guardarlo en `.local/password-security/compromised.sha256` y configurar únicamente en `.env.integracion` `PASSWORD_COMPROMISED_SHA256_FILE=/run/password-security/compromised.sha256`. Compose monta el directorio de solo lectura en el backend. Es opcional; sin él se conserva la lista incorporada. Nunca se envía una contraseña a terceros y se rechaza configuración malformada. Esto no acredita detección exhaustiva de todas las filtraciones.
 
 ## Claims y validación de autoridad
 

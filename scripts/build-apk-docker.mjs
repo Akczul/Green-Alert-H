@@ -16,11 +16,19 @@ const commit = gitAt(root, ['rev-parse', 'HEAD']);
 const api = process.env.EXPO_PUBLIC_API_URL;
 if (!api) throw new Error('Define EXPO_PUBLIC_API_URL (URL accesible desde el teléfono).');
 const allowHttp = process.env.EXPO_PUBLIC_ALLOW_HTTP === 'true' ? 'true' : 'false';
+// La configuración pública tampoco puede incrustar credenciales o tokens.
+const initialUrl = new URL(api);
+if (!['https:','http:'].includes(initialUrl.protocol) || !initialUrl.hostname ||
+    initialUrl.username || initialUrl.password || initialUrl.search || initialUrl.hash ||
+    (initialUrl.protocol === 'http:' && allowHttp !== 'true'))
+  throw Error('API pública inválida: exige HTTPS o perfil HTTP explícito, sin credenciales, query ni fragmento.');
 const abis = process.env.GREENALERT_ANDROID_ABIS || 'arm64-v8a';
 if (!/^(arm64-v8a|x86_64|armeabi-v7a|x86)(,(arm64-v8a|x86_64|armeabi-v7a|x86))*$/.test(abis)) throw new Error('Arquitecturas Android inválidas.');
 // Hash SHA-256 del ZIP oficial commandlinetools-linux-15859902_latest.zip (comprobado al descargarlo).
 const toolsSha = '4e4c464f145a7512b57d088ac6c278c03c9eea610886b35a5e0804e74eedf583';
 const dest = '.local/apk';
+// Reservar recursos con el stack completo ya operativo, no solo con las apps en reinicio.
+execFileSync(process.execPath,['scripts/verificar-salud.mjs'],{cwd:root,windowsHide:true,stdio:['ignore','pipe','pipe'],timeout:20000});
 const compose=['compose','-p','ga-android-20261125223033','--env-file','.env.integracion','-f','compose.datos.yml','-f','compose.apps.yml'];
 const probe='const fs=require("node:fs"),os=require("node:os");const m=fs.readFileSync("/proc/meminfo","utf8"),s=fs.readFileSync("/proc/self/status","utf8");console.log(JSON.stringify({availableMiB:Number(m.match(/MemAvailable:\\s+(\\d+)/)[1])/1024,cpuCount:os.cpus().length,cpusAllowed:s.match(/Cpus_allowed_list:\\s+([^\\n]+)/)[1].trim()}));';
 const resources=JSON.parse(execFileSync('docker',[...compose,'exec','-T','backend-prod','node','-e',probe],{cwd:root,encoding:'utf8',windowsHide:true,timeout:15000}));
@@ -79,7 +87,7 @@ const evidence = {
   bytes: readFileSync(apk).length, nativeAbis,
   certificateSha256: signingCertificateSha256(signature),
   abis, initialApiUrl: api, allowHttp: allowHttp === 'true', builtAt: new Date().toISOString(),
-  signing: 'debug (evaluación, no publicar)', builder: 'apps/mobile/docker/apk.Dockerfile (Linux)',
+  signing: 'debug (solo evaluación; no es distribución de producción)', builder: 'apps/mobile/docker/apk.Dockerfile (Linux)',
   distribution:'evaluacion-debug',productionReady:false,execution,
 };
 validateApk(root, evidence);

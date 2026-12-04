@@ -2,7 +2,14 @@ import { CredencialRechazada, PasswordPolicyError, normalizarParaLista, validarL
 
 /** Puertos: tokens.verify; sesiones.findActive/create; usuarios.findState;
  * identificadores.next; passwords.isBlocked. Sin framework, SQL ni entorno. */
-export const createSeguridad = ({ tokens, sesiones, usuarios, identificadores, passwords }) => ({
+export const createSeguridad = ({ tokens, sesiones, usuarios, identificadores, passwords }) => {
+ const policyFor = async user => {
+   // El puerto consulta garantía del servidor y factor persistido; jamás se toma del cuerpo HTTP.
+   const mfaGuaranteed = user?.rol === 'admin' && await passwords.mfaGuaranteed?.(user) === true;
+   return { minLength: mfaGuaranteed ? 8 : 15, mfaGuaranteed };
+ };
+ return ({
+  passwordPolicy: policyFor,
   revocarSesion: (hash) => sesiones.revokeByHash(hash),
   revocarTodas: (userId) => sesiones.revokeAllForUser(userId),
   async verificarAcceso(token) {
@@ -22,10 +29,13 @@ export const createSeguridad = ({ tokens, sesiones, usuarios, identificadores, p
     await sesiones.create({ ...metadata, id_usuario: userId, session_id: sessionId, auth_version: Number(state.auth_version) });
     return { sid: sessionId, ver: Number(state.auth_version), rol: state.rol, id_entidad: state.id_entidad ?? null };
   },
-  async validarNuevaPassword(password) {
-    validarLongitudPassword(password);
-    if (await passwords.isBlocked(normalizarParaLista(password))) {
+  async validarNuevaPassword(password, user) {
+    const policy = await policyFor(user);
+    validarLongitudPassword(password, policy);
+    if (await passwords.isBlocked(normalizarParaLista(password), password)) {
       throw new PasswordPolicyError('La contrasena es comun o conocida como insegura. Elige una frase diferente.');
     }
+    return policy;
   },
-});
+ });
+};

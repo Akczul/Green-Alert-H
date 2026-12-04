@@ -16,6 +16,7 @@ import PasswordStrengthIndicator from '../components/PasswordStrengthIndicator';
 import { helpers } from '../constants/categorias';
 import { canManageCitizenReport, getEstadoSeguimientoReporte } from '../utils/reporteEstado';
 import { getValidIaAnalysis } from '../utils/reporteIA';
+import {usePasswordPolicy} from '../hooks/usePasswordPolicy';
 
 const rolLabel = { ciudadano: 'Ciudadano', moderador: 'Moderador', admin: 'Administrador', entidad: 'Entidad' };
 const rolColor  = {
@@ -208,6 +209,7 @@ const NAV = [
 ];
 
 export default function Profile() {
+  const passwordPolicy=usePasswordPolicy();
   const { user, refreshUser } = useAuth();
   const { showToast }  = useToast();
   const [section, setSection] = useState('perfil');
@@ -366,7 +368,7 @@ export default function Profile() {
   const validatePw = () => {
     const errs = {};
     if (!pwForm.actual)            errs.actual    = 'Ingresa tu contraseña actual.';
-    if ([...pwForm.nueva].length < 8)   errs.nueva     = 'Mínimo 8 caracteres.';
+    if ([...pwForm.nueva].length < passwordPolicy.minLength) errs.nueva=`Mínimo ${passwordPolicy.minLength} caracteres.`;
     if (pwForm.nueva !== pwForm.confirmar) errs.confirmar = 'Las contraseñas no coinciden.';
     return errs;
   };
@@ -665,7 +667,7 @@ export default function Profile() {
                     onToggleShow={() => setShowPw((s) => ({ ...s, nueva: !s.nueva }))}
                     error={pwErrors.nueva}
                   />
-                  {pwForm.nueva && <PasswordStrengthIndicator password={pwForm.nueva} />}
+                  {pwForm.nueva && <PasswordStrengthIndicator password={pwForm.nueva} minLength={passwordPolicy.minLength} />}
                   <PwField
                     label="Confirmar nueva contraseña *"
                     value={pwForm.confirmar}
@@ -679,7 +681,7 @@ export default function Profile() {
                   )}
                   <button
                     type="submit"
-                    disabled={pwSaving}
+                    disabled={pwSaving||passwordPolicy.loading}
                     className="btn-primary text-sm disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {pwSaving ? 'Actualizando...' : 'Actualizar contraseña'}

@@ -27,9 +27,11 @@ test("registro acepta frases de más de 64 caracteres sin truncar", () =>
       true,
     ),
   ).toBeNull());
-test("registro requiere 8 caracteres y confirmación", () => {
-  expect(validateAuth({ ...auth, password: "corta" }, true)).toMatch(/8/);
-  expect(validateAuth({ ...auth, password: "rUv9@kP2", confirmar: "rUv9@kP2" }, true)).toBeNull();
+test("registro ciudadano requiere quince; login conserva contraseñas anteriores", () => {
+  expect(validateAuth({ ...auth, password: "corta" }, true)).toMatch(/15/);
+  expect(validateAuth({ ...auth, password: "rUv9@kP2", confirmar: "rUv9@kP2" }, true)).toMatch(/15/);
+  expect(validateAuth({ ...auth, password: "rUv9@kP2 mTq5wV", confirmar: "rUv9@kP2 mTq5wV" }, true)).toBeNull();
+  expect(validateAuth({...auth,password:"rUv9@kP2"},false)).toBeNull();
   expect(validateAuth({ ...auth, confirmar: "otra" }, true)).toMatch(
     /coinciden/,
   );
@@ -110,4 +112,11 @@ test("URL prohíbe loopback, credenciales y HTTP implícito", () => {
   expect(validateApiUrl("http://192.168.1.2:3000/api/", true)).toBe(
     "http://192.168.1.2:3000/api",
   );
+});
+test("USB reverse solo admite loopback en el perfil de laboratorio explícito", () => {
+  expect(validateApiUrl("http://127.0.0.1:18080/api", true)).toBe("http://127.0.0.1:18080/api");
+  expect(() => validateApiUrl("http://127.0.0.1:18080/api", "false")).toThrow();
+  expect(() => validateApiUrl("https://localhost/api")).toThrow();
+  expect(() => validateApiUrl("http://0.0.0.0/api", true)).toThrow();
+  expect(() => validateApiUrl("http://user:secret@localhost/api", true)).toThrow();
 });

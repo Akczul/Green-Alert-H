@@ -79,7 +79,7 @@ export function AuthScreen({ client, onUser }) {
         label="Contraseña"
         error={
           attempted &&
-          (!form.password || (register && [...form.password].length < 8))
+          (!form.password || (register && [...form.password].length < 15))
             ? "Revisa la contraseña."
             : ""
         }
@@ -96,7 +96,7 @@ export function AuthScreen({ client, onUser }) {
       {register && (
         <>
           <Text style={styles.muted}>
-            Mínimo 8 caracteres. Puedes usar una frase larga.
+            Mínimo 15 caracteres. Puedes usar una frase larga.
           </Text>
           <Field
             label="Confirmar contraseña"
