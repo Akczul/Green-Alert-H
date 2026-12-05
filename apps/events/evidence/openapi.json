@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "http://127.0.0.1:32775",
+      "url": "http://events:8080",
       "description": "Generated server url"
     }
   ],
@@ -45,8 +45,84 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Tipos, límites o rango UTC inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético de error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Credencial interna inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético de error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Cuerpo mayor de 256 KiB",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético de error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Capacidad ocupada; Retry-After: 5",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético de error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Dependencia o timeout; resultado parcial posible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético de error"
+                }
+              }
+            }
           }
-        }
+        },
+        "security": [
+          {
+            "reconciliation": []
+          }
+        ],
+        "description": " Validación adicional en EventService: UTC desde 2000 hasta ahora +5 minutos; milisegundos. Lotes parciales: reintentar IDs originales. Sin autorización basada en correo."
       }
     },
     "/api/v1/events": {
@@ -61,12 +137,32 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/EnvironmentalEvent"
+              },
+              "example": {
+                "eventId": "00000000-0000-4000-8000-000000000001",
+                "reportId": "00000000-0000-4000-8000-000000000002",
+                "schemaVersion": 1,
+                "type": "REPORT_CREATED",
+                "occurredAt": "2026-12-01T00:00:00Z",
+                "sourceRevision": 1,
+                "category": "agua",
+                "severity": 3
               }
             }
           },
           "required": true
         },
         "responses": {
+          "200": {
+            "description": "Reintento idempotente",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnvelopeReceipt"
+                }
+              }
+            }
+          },
           "201": {
             "description": "Persistido en Cassandra",
             "content": {
@@ -77,12 +173,30 @@
               }
             }
           },
-          "200": {
-            "description": "Reintento idempotente",
+          "400": {
+            "description": "Tipos, límites o rango UTC inválidos",
             "content": {
-              "*/*": {
+              "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/EnvelopeReceipt"
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético de error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Credencial interna inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético de error"
                 }
               }
             }
@@ -96,8 +210,56 @@
                 }
               }
             }
+          },
+          "413": {
+            "description": "Cuerpo mayor de 256 KiB",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético de error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Capacidad ocupada; Retry-After: 5",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético de error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Dependencia o timeout; resultado parcial posible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético de error"
+                }
+              }
+            }
           }
-        }
+        },
+        "security": [
+          {
+            "service": []
+          }
+        ],
+        "description": " Validación adicional en EventService: UTC desde 2000 hasta ahora +5 minutos; milisegundos. Lotes parciales: reintentar IDs originales. Sin autorización basada en correo."
       }
     },
     "/api/v1/events/batches": {
@@ -127,6 +289,20 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/Batch"
+              },
+              "example": {
+                "events": [
+                  {
+                    "eventId": "00000000-0000-4000-8000-000000000001",
+                    "reportId": "00000000-0000-4000-8000-000000000002",
+                    "schemaVersion": 1,
+                    "type": "REPORT_CREATED",
+                    "occurredAt": "2026-12-01T00:00:00Z",
+                    "sourceRevision": 1,
+                    "category": "agua",
+                    "severity": 3
+                  }
+                ]
               }
             }
           },
@@ -142,8 +318,84 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Tipos, límites o rango UTC inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético de error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Credencial interna inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético de error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Cuerpo mayor de 256 KiB",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético de error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Capacidad ocupada; Retry-After: 5",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético de error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Dependencia o timeout; resultado parcial posible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético de error"
+                }
+              }
+            }
           }
-        }
+        },
+        "security": [
+          {
+            "service": []
+          }
+        ],
+        "description": " Validación adicional en EventService: UTC desde 2000 hasta ahora +5 minutos; milisegundos. Lotes parciales: reintentar IDs originales. Sin autorización basada en correo."
       }
     },
     "/api/v1/reports/{reportId}/events": {
@@ -202,8 +454,84 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Tipos, límites o rango UTC inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético de error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Credencial interna inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético de error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Cuerpo mayor de 256 KiB",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético de error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Capacidad ocupada; Retry-After: 5",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético de error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Dependencia o timeout; resultado parcial posible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético de error"
+                }
+              }
+            }
           }
-        }
+        },
+        "security": [
+          {
+            "service": []
+          }
+        ],
+        "description": " Validación adicional en EventService: UTC desde 2000 hasta ahora +5 minutos; milisegundos. Lotes parciales: reintentar IDs originales. Sin autorización basada en correo."
       }
     },
     "/api/v1/indicators": {
@@ -272,8 +600,84 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Tipos, límites o rango UTC inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético de error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Credencial interna inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético de error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Cuerpo mayor de 256 KiB",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético de error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Capacidad ocupada; Retry-After: 5",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético de error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Dependencia o timeout; resultado parcial posible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético de error"
+                }
+              }
+            }
           }
-        }
+        },
+        "security": [
+          {
+            "service": []
+          }
+        ],
+        "description": " Validación adicional en EventService: UTC desde 2000 hasta ahora +5 minutos; milisegundos. Lotes parciales: reintentar IDs originales. Sin autorización basada en correo."
       }
     }
   },
@@ -346,25 +750,47 @@
             "minimum": 0
           },
           "category": {
-            "type": "string",
-            "pattern": "[a-zA-Z0-9_-]{1,64}"
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "[a-zA-Z0-9_-]{1,64}"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "severity": {
-            "type": "integer",
-            "format": "int32",
-            "maximum": 5,
-            "minimum": 0
+            "anyOf": [
+              {
+                "type": "integer",
+                "format": "int32",
+                "maximum": 5,
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "zone": {
-            "type": "string",
-            "pattern": "[a-zA-Z0-9_-]{1,64}"
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "[a-zA-Z0-9_-]{1,64}"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
           "eventId",
           "occurredAt",
           "reportId",
-          "type"
+          "type",
+          "schemaVersion"
         ]
       },
       "EnvelopeReceipt": {
@@ -457,12 +883,59 @@
           }
         }
       },
-      "JsonNode": {}
+      "JsonNode": {
+        "oneOf": [
+          {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": true
+          }
+        ]
+      },
+      "ApiError": {
+        "type": "object",
+        "required": [
+          "status",
+          "message"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "error"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "correlationId": {
+            "type": "string"
+          },
+          "taskId": {
+            "type": "string"
+          },
+          "projectionState": {
+            "type": "string"
+          }
+        }
+      }
     },
     "securitySchemes": {
       "service": {
         "type": "http",
-        "scheme": "bearer"
+        "scheme": "bearer",
+        "description": "EVENTS_SERVICE_TOKEN; credencial interna, no JWT de usuario."
+      },
+      "reconciliation": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "EVENTS_RECONCILE_TOKEN; distinto del token de servicio y de cualquier JWT de usuario."
       }
     }
   }

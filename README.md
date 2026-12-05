@@ -14,6 +14,9 @@ Plataforma ciudadana para registrar y consultar problemáticas ambientales. Inte
 - [Fase 2: seguridad, permisos, parámetros y concurrencia](docs/seguridad-permisos-concurrencia.md).
 - [Matriz original de 227 criterios](docs/auditoria-final-local/05-matriz-cumplimiento-final.md).
 
+- [Fase 3: OpenAPI, diccionarios y referencias](docs/fase3-openapi-documentacion.md).
+- [Identificación de la versión H publicada](docs/VERSION-H.md).
+
 ## Organización
 
 | Ruta | Responsabilidad |

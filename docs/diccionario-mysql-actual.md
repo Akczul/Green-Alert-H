@@ -1,8 +1,8 @@
 # Diccionario MySQL consolidado del estado local
 
-Captura estructural: 2026-12-01T07:51:57.575Z. Fuente: INFORMATION_SCHEMA del sandbox marcado, después de las migraciones aplicadas. No contiene filas, credenciales, semillas MFA ni datos personales. No ejecutar el bootstrap ni las migraciones históricas para reproducir este documento sobre una base existente.
+Captura estructural: 2026-12-05T12:13:27.434Z. Fuente: INFORMATION_SCHEMA del sandbox marcado, después de las migraciones aplicadas. No contiene filas, credenciales, semillas MFA ni datos personales. No ejecutar el bootstrap ni las migraciones históricas para reproducir este documento sobre una base existente.
 
-Cobertura: 19 tablas, 261 columnas, 135 entradas de índices, 19 referencias y 2 CHECK. El resto de motores se mantiene en [diccionario de cinco motores](diccionario-cinco-motores.md). Se incluyen los campos vigentes de sesiones/auditoría/jerarquía y las migraciones 023–025; este documento describe estructura, no la custodia de valores privados.
+Cobertura: 20 tablas, 265 columnas, 136 entradas de índices, 19 referencias y 3 CHECK. El resto de motores se mantiene en [diccionario de cinco motores](diccionario-cinco-motores.md). Se incluyen los campos vigentes de sesiones/auditoría/jerarquía y las migraciones 023–026; este documento describe estructura, no la custodia de valores privados.
 
 ## admin_audit
 
@@ -18,6 +18,8 @@ Cambios administrativos de solo anexado; actor, destino y estados anterior/poste
 | before_state | json | No | Sin valor / NULL | — | before state |
 | after_state | json | No | Sin valor / NULL | — | after state |
 | correlation_id | char(36) | No | Sin valor / NULL | — | correlation id |
+
+Ejemplo sintético parcial (no es un INSERT ni una fila real): `{"id":1,"occurred_at":"2026-12-01T00:00:00Z","actor_id":1}`
 
 Índices:
 
@@ -38,6 +40,8 @@ Factor TOTP cifrado con AES-GCM y contador de uso; no se muestra ni se exporta i
 | last_counter | bigint | Sí | -1 | — | last counter |
 | created_at | datetime(3) | Sí | CURRENT_TIMESTAMP(3) | DEFAULT_GENERATED | created at |
 
+Ejemplo sintético parcial (no es un INSERT ni una fila real): `{"id_usuario":1,"last_counter":1,"created_at":"2026-12-01T00:00:00Z"}`
+
 Índices:
 
 - `PRIMARY`: único, BTREE sobre `id_usuario`.
@@ -46,7 +50,7 @@ Referencias: ninguna FK declarada.
 
 ## alertas_entidad
 
-Tabla del modelo persistido; los nombres de campo identifican su información de negocio. Motor: InnoDB.
+Bandeja de avisos institucionales y estado de lectura de una asignación. Motor: InnoDB.
 
 | Campo | Tipo / valores admitidos | Obligatorio (NOT NULL) | Predeterminado | Clave / generación | Descripción adicional |
 | --- | --- | --- | --- | --- | --- |
@@ -65,6 +69,8 @@ Tabla del modelo persistido; los nombres de campo identifican su información de
 | metadata | json | No | Sin valor / NULL | — | metadata |
 | created_at | datetime | Sí | CURRENT_TIMESTAMP | DEFAULT_GENERATED | created at |
 | updated_at | datetime | Sí | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP | updated at |
+
+Ejemplo sintético parcial (no es un INSERT ni una fila real): `{"id_alerta_entidad":1,"uuid":"00000000-0000-4000-8000-000000000001","id_reporte_entidad":1}`
 
 Índices:
 
@@ -90,12 +96,14 @@ Referencias:
 
 ## cache_generation
 
-Tabla del modelo persistido; los nombres de campo identifican su información de negocio. Motor: InnoDB.
+Generación durable de invalidación de caché; Redis no decide la vigencia. Motor: InnoDB.
 
 | Campo | Tipo / valores admitidos | Obligatorio (NOT NULL) | Predeterminado | Clave / generación | Descripción adicional |
 | --- | --- | --- | --- | --- | --- |
 | id | tinyint | Sí | Sin valor / NULL | PRI | id |
 | revision | bigint unsigned | Sí | 0 | — | revision |
+
+Ejemplo sintético parcial (no es un INSERT ni una fila real): `{"id":1,"revision":1}`
 
 Índices:
 
@@ -105,7 +113,7 @@ Referencias: ninguna FK declarada.
 
 ## categorias_riesgo
 
-Tabla del modelo persistido; los nombres de campo identifican su información de negocio. Motor: InnoDB.
+Catálogo de clasificación, presentación y prioridad ambiental. Motor: InnoDB.
 
 | Campo | Tipo / valores admitidos | Obligatorio (NOT NULL) | Predeterminado | Clave / generación | Descripción adicional |
 | --- | --- | --- | --- | --- | --- |
@@ -121,6 +129,8 @@ Tabla del modelo persistido; los nombres de campo identifican su información de
 | updated_at | timestamp | No | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP | updated at |
 | deleted_at | datetime | No | Sin valor / NULL | MUL | deleted at |
 
+Ejemplo sintético parcial (no es un INSERT ni una fila real): `{"id_categoria":1,"codigo":"ejemplo_sintetico","nombre":"ejemplo_sintetico"}`
+
 Índices:
 
 - `codigo`: único, BTREE sobre `codigo`.
@@ -133,7 +143,7 @@ Referencias: ninguna FK declarada.
 
 ## entidades
 
-Tabla del modelo persistido; los nombres de campo identifican su información de negocio. Motor: InnoDB.
+Organizaciones responsables del seguimiento institucional. Motor: InnoDB.
 
 | Campo | Tipo / valores admitidos | Obligatorio (NOT NULL) | Predeterminado | Clave / generación | Descripción adicional |
 | --- | --- | --- | --- | --- | --- |
@@ -144,6 +154,8 @@ Tabla del modelo persistido; los nombres de campo identifican su información de
 | activo | tinyint(1) | Sí | 1 | MUL | activo |
 | created_at | timestamp | No | CURRENT_TIMESTAMP | DEFAULT_GENERATED | created at |
 | updated_at | timestamp | No | Sin valor / NULL | on update CURRENT_TIMESTAMP | updated at |
+
+Ejemplo sintético parcial (no es un INSERT ni una fila real): `{"id_entidad":1,"nombre":"ejemplo_sintetico","codigo":"ejemplo_sintetico"}`
 
 Índices:
 
@@ -156,7 +168,7 @@ Referencias: ninguna FK declarada.
 
 ## evidencias
 
-Tabla del modelo persistido; los nombres de campo identifican su información de negocio. Motor: InnoDB.
+Metadatos y referencias a archivos; no almacena el binario. Motor: InnoDB.
 
 | Campo | Tipo / valores admitidos | Obligatorio (NOT NULL) | Predeterminado | Clave / generación | Descripción adicional |
 | --- | --- | --- | --- | --- | --- |
@@ -183,6 +195,8 @@ Tabla del modelo persistido; los nombres de campo identifican su información de
 | created_at | timestamp | No | CURRENT_TIMESTAMP | MUL; DEFAULT_GENERATED | created at |
 | deleted_at | datetime | No | Sin valor / NULL | MUL | deleted at |
 
+Ejemplo sintético parcial (no es un INSERT ni una fila real): `{"id_evidencia":1,"uuid":"00000000-0000-4000-8000-000000000001","id_reporte":1}`
+
 Índices:
 
 - `idx_cloudinary_public_id`: no único, BTREE sobre `cloudinary_public_id`.
@@ -205,7 +219,7 @@ Referencias:
 
 ## fcm_tokens
 
-Tabla del modelo persistido; los nombres de campo identifican su información de negocio. Motor: InnoDB.
+Registro de dispositivos y hash de token para entrega push; información privada. Motor: InnoDB.
 
 | Campo | Tipo / valores admitidos | Obligatorio (NOT NULL) | Predeterminado | Clave / generación | Descripción adicional |
 | --- | --- | --- | --- | --- | --- |
@@ -218,6 +232,8 @@ Tabla del modelo persistido; los nombres de campo identifican su información de
 | last_seen_at | datetime | No | CURRENT_TIMESTAMP | MUL; DEFAULT_GENERATED | last seen at |
 | created_at | timestamp | No | CURRENT_TIMESTAMP | DEFAULT_GENERATED | created at |
 | updated_at | timestamp | No | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP | updated at |
+
+Ejemplo sintético parcial (no es un INSERT ni una fila real): `{"id_usuario":1,"activo":1,"user_agent":"ejemplo_sintetico"}`
 
 Índices:
 
@@ -232,7 +248,7 @@ Referencias:
 
 ## federated_identities
 
-Tabla del modelo persistido; los nombres de campo identifican su información de negocio. Motor: InnoDB.
+Vínculo explícito entre identidad externa y usuario, único por proveedor/sujeto y proveedor/usuario. Motor: InnoDB.
 
 | Campo | Tipo / valores admitidos | Obligatorio (NOT NULL) | Predeterminado | Clave / generación | Descripción adicional |
 | --- | --- | --- | --- | --- | --- |
@@ -242,6 +258,8 @@ Tabla del modelo persistido; los nombres de campo identifican su información de
 | id_usuario | bigint unsigned | Sí | Sin valor / NULL | MUL | id usuario |
 | email | varchar(100) | Sí | Sin valor / NULL | — | email |
 | created_at | datetime(3) | Sí | CURRENT_TIMESTAMP(3) | DEFAULT_GENERATED | created at |
+
+Ejemplo sintético parcial (no es un INSERT ni una fila real): `{"id":1,"provider":"ejemplo_sintetico","subject":"ejemplo_sintetico"}`
 
 Índices:
 
@@ -270,6 +288,8 @@ Hechos pendientes de publicación hacia servicios derivados; reintentos e identi
 | last_error | varchar(100) | No | Sin valor / NULL | — | last error |
 | created_at | datetime(3) | Sí | CURRENT_TIMESTAMP(3) | DEFAULT_GENERATED | created at |
 
+Ejemplo sintético parcial (no es un INSERT ni una fila real): `{"id":1,"event_id":"ejemplo_sintetico","report_uuid":"00000000-0000-4000-8000-000000000001"}`
+
 Índices:
 
 - `event_id`: único, BTREE sobre `event_id`.
@@ -280,7 +300,7 @@ Referencias: ninguna FK declarada.
 
 ## notificaciones
 
-Tabla del modelo persistido; los nombres de campo identifican su información de negocio. Motor: InnoDB.
+Bandeja individual de avisos y lectura. Motor: InnoDB.
 
 | Campo | Tipo / valores admitidos | Obligatorio (NOT NULL) | Predeterminado | Clave / generación | Descripción adicional |
 | --- | --- | --- | --- | --- | --- |
@@ -297,6 +317,8 @@ Tabla del modelo persistido; los nombres de campo identifican su información de
 | leida_at | datetime | No | Sin valor / NULL | — | leida at |
 | created_at | timestamp | No | CURRENT_TIMESTAMP | DEFAULT_GENERATED | created at |
 
+Ejemplo sintético parcial (no es un INSERT ni una fila real): `{"id_notificacion":1,"uuid":"00000000-0000-4000-8000-000000000001","id_usuario":1}`
+
 Índices:
 
 - `idx_notificaciones_referencia`: no único, BTREE sobre `referencia_tipo`, `referencia_uuid`.
@@ -308,6 +330,29 @@ Tabla del modelo persistido; los nombres de campo identifican su información de
 Referencias:
 
 - `fk_notificaciones_usuario`: `id_usuario` → `usuarios.id_usuario`; ON UPDATE CASCADE, ON DELETE CASCADE.
+
+## parametros_sistema
+
+Parámetros operativos de lista cerrada, con revisión para actualización optimista. Motor: InnoDB.
+
+| Campo | Tipo / valores admitidos | Obligatorio (NOT NULL) | Predeterminado | Clave / generación | Descripción adicional |
+| --- | --- | --- | --- | --- | --- |
+| clave | varchar(80) | Sí | Sin valor / NULL | PRI | clave |
+| valor | int | Sí | Sin valor / NULL | — | valor |
+| revision | bigint unsigned | Sí | 0 | — | revision |
+| updated_at | datetime(3) | Sí | CURRENT_TIMESTAMP(3) | DEFAULT_GENERATED | updated at |
+
+Ejemplo sintético parcial (no es un INSERT ni una fila real): `{"clave":"usuarios.pagina_por_defecto","valor":20,"revision":1}`
+
+Índices:
+
+- `PRIMARY`: único, BTREE sobre `clave`.
+
+Referencias: ninguna FK declarada.
+
+Restricciones CHECK:
+
+- `chk_parametro_valor`: `('valor' between 10 and 100)`.
 
 ## refresh_tokens
 
@@ -326,6 +371,8 @@ Sesiones revocables: solo hashes de refresh, UUID de sesión, versión y tiempos
 | ip_address | varchar(45) | No | Sin valor / NULL | — | ip address |
 | created_at | timestamp | No | CURRENT_TIMESTAMP | DEFAULT_GENERATED | created at |
 
+Ejemplo sintético parcial (no es un INSERT ni una fila real): `{"id_usuario":1,"session_id":"ejemplo_sintetico","auth_version":1}`
+
 Índices:
 
 - `idx_refresh_expires_at`: no único, BTREE sobre `expires_at`.
@@ -342,7 +389,7 @@ Referencias:
 
 ## reporte_entidades
 
-Tabla del modelo persistido; los nombres de campo identifican su información de negocio. Motor: InnoDB.
+Relación reporte-entidad con prioridad y ciclo de atención independiente. Motor: InnoDB.
 
 | Campo | Tipo / valores admitidos | Obligatorio (NOT NULL) | Predeterminado | Clave / generación | Descripción adicional |
 | --- | --- | --- | --- | --- | --- |
@@ -355,6 +402,8 @@ Tabla del modelo persistido; los nombres de campo identifican su información de
 | comentario | text | No | Sin valor / NULL | — | comentario |
 | asignado_at | timestamp | No | CURRENT_TIMESTAMP | MUL; DEFAULT_GENERATED | asignado at |
 | actualizado_at | timestamp | No | Sin valor / NULL | on update CURRENT_TIMESTAMP | actualizado at |
+
+Ejemplo sintético parcial (no es un INSERT ni una fila real): `{"id_reporte_entidad":1,"id_reporte":1,"id_entidad":1}`
 
 Índices:
 
@@ -375,7 +424,7 @@ Referencias:
 
 ## reporte_likes
 
-Tabla del modelo persistido; los nombres de campo identifican su información de negocio. Motor: InnoDB.
+Reacciones únicas de usuarios sobre reportes. Motor: InnoDB.
 
 | Campo | Tipo / valores admitidos | Obligatorio (NOT NULL) | Predeterminado | Clave / generación | Descripción adicional |
 | --- | --- | --- | --- | --- | --- |
@@ -383,6 +432,8 @@ Tabla del modelo persistido; los nombres de campo identifican su información de
 | id_reporte | bigint unsigned | Sí | Sin valor / NULL | MUL | id reporte |
 | id_usuario | bigint unsigned | Sí | Sin valor / NULL | MUL | id usuario |
 | created_at | timestamp | No | CURRENT_TIMESTAMP | MUL; DEFAULT_GENERATED | created at |
+
+Ejemplo sintético parcial (no es un INSERT ni una fila real): `{"id_like":1,"id_reporte":1,"id_usuario":1}`
 
 Índices:
 
@@ -399,7 +450,7 @@ Referencias:
 
 ## reporte_vistas
 
-Tabla del modelo persistido; los nombres de campo identifican su información de negocio. Motor: InnoDB.
+Registro de consultas de reportes para métricas. Motor: InnoDB.
 
 | Campo | Tipo / valores admitidos | Obligatorio (NOT NULL) | Predeterminado | Clave / generación | Descripción adicional |
 | --- | --- | --- | --- | --- | --- |
@@ -407,6 +458,8 @@ Tabla del modelo persistido; los nombres de campo identifican su información de
 | id_reporte | bigint unsigned | Sí | Sin valor / NULL | MUL | id reporte |
 | id_usuario | bigint unsigned | Sí | Sin valor / NULL | MUL | id usuario |
 | created_at | timestamp | No | CURRENT_TIMESTAMP | MUL; DEFAULT_GENERATED | created at |
+
+Ejemplo sintético parcial (no es un INSERT ni una fila real): `{"id_vista":1,"id_reporte":1,"id_usuario":1}`
 
 Índices:
 
@@ -453,6 +506,8 @@ Reporte ambiental transaccional: autor, categoría, estado, coordenadas, fechas 
 | updated_at | timestamp | No | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP | updated at |
 | deleted_at | datetime | No | Sin valor / NULL | MUL | deleted at |
 
+Ejemplo sintético parcial (no es un INSERT ni una fila real): `{"id_reporte":1,"uuid":"00000000-0000-4000-8000-000000000001","id_usuario":1}`
+
 Índices:
 
 - `idx_comentario_moderacion`: no único, BTREE sobre `comentario_moderacion`.
@@ -489,6 +544,8 @@ Eventos de seguridad de solo anexado; excluye contraseñas y tokens. Motor: Inno
 | status_code | smallint unsigned | Sí | Sin valor / NULL | — | status code |
 | correlation_id | char(36) | Sí | Sin valor / NULL | — | correlation id |
 
+Ejemplo sintético parcial (no es un INSERT ni una fila real): `{"id":1,"occurred_at":"2026-12-01T00:00:00Z","actor_id":1}`
+
 Índices:
 
 - `actor_time`: no único, BTREE sobre `actor_id`, `occurred_at`.
@@ -498,7 +555,7 @@ Referencias: ninguna FK declarada.
 
 ## session_activity
 
-Tabla del modelo persistido; los nombres de campo identifican su información de negocio. Motor: InnoDB.
+Actividad temporal de cada sesión para caducidad por inactividad y absoluta. Motor: InnoDB.
 
 | Campo | Tipo / valores admitidos | Obligatorio (NOT NULL) | Predeterminado | Clave / generación | Descripción adicional |
 | --- | --- | --- | --- | --- | --- |
@@ -506,6 +563,8 @@ Tabla del modelo persistido; los nombres de campo identifican su información de
 | id_usuario | bigint unsigned | Sí | Sin valor / NULL | MUL | id usuario |
 | started_at | datetime(3) | Sí | CURRENT_TIMESTAMP(3) | DEFAULT_GENERATED | started at |
 | last_seen_at | datetime(3) | Sí | CURRENT_TIMESTAMP(3) | DEFAULT_GENERATED | last seen at |
+
+Ejemplo sintético parcial (no es un INSERT ni una fila real): `{"session_id":"ejemplo_sintetico","id_usuario":1,"started_at":"2026-12-01T00:00:00Z"}`
 
 Índices:
 
@@ -551,6 +610,8 @@ Identidad, perfil y privilegios locales. El registro público crea ciudadano; lo
 | updated_at | timestamp | No | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP | updated at |
 | deleted_at | datetime | No | Sin valor / NULL | MUL | deleted at |
 
+Ejemplo sintético parcial (no es un INSERT ni una fila real): `{"id_usuario":1,"uuid":"00000000-0000-4000-8000-000000000001","google_id":"ejemplo_sintetico"}`
+
 Índices:
 
 - `email`: único, BTREE sobre `email`.
@@ -583,3 +644,88 @@ Restricciones CHECK:
 - `chk_usuarios_global_sin_ambito`: `(('nivel_admin' is null) or ('nivel_admin' = _latin1\'ambito\') or ('ambito_entidad' is null))`.
 
 - `chk_usuarios_nivel_solo_admin`: `(('rol' = _latin1\'admin\') or (('nivel_admin' is null) and ('ambito_entidad' is null)))`.
+
+
+## Vista v_reportes_con_autor
+
+Proyección de lectura de reportes y sus relaciones. Sin índices físicos ni FK propios. Ejemplo sintético parcial: identificador 1.
+
+| Campo | Tipo | Nullable |
+| --- | --- | --- |
+| id_reporte | bigint unsigned | NO |
+| uuid | varchar(36) | NO |
+| id_usuario | bigint unsigned | NO |
+| tipo_contaminacion | varchar(50) | NO |
+| subcategoria | varchar(100) | YES |
+| estado | enum('pendiente','en_proceso','resuelto','rechazado') | YES |
+| nivel_severidad | enum('bajo','medio','alto','critico') | YES |
+| titulo | varchar(255) | NO |
+| descripcion | text | YES |
+| latitud | decimal(10,8) | YES |
+| longitud | decimal(11,8) | YES |
+| punto_geo | point | YES |
+| direccion | varchar(255) | YES |
+| municipio | varchar(100) | YES |
+| departamento | varchar(100) | YES |
+| votos_relevancia | int | YES |
+| vistas | int | YES |
+| ia_etiquetas | json | YES |
+| ia_confianza | decimal(5,2) | YES |
+| ia_procesado | tinyint(1) | YES |
+| confianza_evidencia | tinyint unsigned | YES |
+| comentario_moderacion | text | YES |
+| created_at | timestamp | YES |
+| updated_at | timestamp | YES |
+| deleted_at | datetime | YES |
+| autor_nombre | varchar(100) | YES |
+| autor_apellido | varchar(100) | YES |
+| autor_email | varchar(100) | YES |
+| autor_rol | enum('ciudadano','moderador','admin','entidad') | YES |
+
+## Vista v_reportes_con_evidencias
+
+Proyección de lectura de reportes y sus relaciones. Sin índices físicos ni FK propios. Ejemplo sintético parcial: identificador 1.
+
+| Campo | Tipo | Nullable |
+| --- | --- | --- |
+| id_reporte | bigint unsigned | NO |
+| uuid | varchar(36) | NO |
+| titulo | varchar(255) | NO |
+| estado | enum('pendiente','en_proceso','resuelto','rechazado') | YES |
+| municipio | varchar(100) | YES |
+| evidencia_count | bigint | NO |
+
+## Vista v_usuarios_activos
+
+Proyección de lectura de usuarios activos. Sin índices físicos ni FK propios. Ejemplo sintético parcial: identificador 1.
+
+| Campo | Tipo | Nullable |
+| --- | --- | --- |
+| id_usuario | bigint unsigned | NO |
+| uuid | varchar(36) | NO |
+| google_id | varchar(255) | YES |
+| facebook_id | varchar(255) | YES |
+| nombre | varchar(100) | NO |
+| apellido | varchar(100) | NO |
+| email | varchar(100) | NO |
+| password_hash | varchar(255) | YES |
+| auth_version | int unsigned | NO |
+| rol | enum('ciudadano','moderador','admin','entidad') | YES |
+| id_entidad | int | YES |
+| activo | tinyint(1) | YES |
+| email_verificado | tinyint(1) | YES |
+| avatar_url | varchar(255) | YES |
+| telefono | varchar(20) | YES |
+| notification_preferences | json | YES |
+| ultimo_acceso | datetime | YES |
+| token_reset | varchar(64) | YES |
+| token_reset_exp | datetime | YES |
+| email_verification_token | varchar(64) | YES |
+| email_verification_exp | datetime | YES |
+| otp_code_hash | varchar(64) | YES |
+| otp_exp | datetime | YES |
+| otp_attempts | int | YES |
+| otp_last_request | datetime | YES |
+| created_at | timestamp | YES |
+| updated_at | timestamp | YES |
+| deleted_at | datetime | YES |

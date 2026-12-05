@@ -1,8 +1,6 @@
 # Mapa técnico para sustentación
 
-Commit local de código: `2ac6ed81a19ed40ad2aae287966d4fa03caae419`. Rutas exactas bajo `D:\Green Alerts`. Fragmentos extraídos de ese commit; se limita su longitud, no el rango completo de la función.
-
-Este mapa conserva ese corte histórico. Las referencias actuales de identidad, reportes y sus adaptadores están en [cierre hexagonal](../hexagonal-identidad-reportes.md); el generador ya apunta al caso de uso de recuperación extraído.
+Commit local de código: `a4e1713019a9befe6de4c8be792dde341a3b8a9c`. Rutas exactas bajo `D:\Green Alerts`. Fragmentos extraídos de ese commit; se limita su longitud, no el rango completo de la función.
 
 ## Inventario de métodos
 
@@ -10,7 +8,7 @@ Las categorías se solapan; no se suman. Cuenta AST de funciones nombradas, con 
 
 | Backend | Funciones únicas con mecanismo | Categorías |
 | --- | --- | --- |
-| Express | 294 | async_await: 294; bloqueo_mysql_y_lote_acotado: 1; crypto_libuv: 2; promesas_independientes: 9; transaccion_sql: 5 |
+| Express | 307 | async_await: 307; bloqueo_mysql_y_lote_acotado: 1; crypto_libuv: 2; promesas_independientes: 9; transaccion_sql: 7 |
 | FastAPI | 40 | async_await: 35; bloqueo_jobs: 1; calculo_ml_distribuido: 1; concurrencia_async: 5; envio_a_procesos: 2; grupo_cpu_coordinado: 2; pool_procesos_configuracion: 1; proteccion_capacidad: 5 |
 | Spring Boot | 6 | atomicos: 1; cas_cassandra_lwt: 1; coordinacion_futuros: 1; envio_pool_hilos: 1; exclusion_mutua: 2; hilos_driver_configuracion: 1; pool_hilos_configuracion: 1 |
 
@@ -49,12 +47,13 @@ Archivo: `D:/Green Alerts/apps/frontend/src/components/dashboard/MachineLearning
 
 **Explicación técnica:** Acepta fragmento #token= para que no viaje en la petición GET ni en los logs HTTP. Mantiene enlaces previos y envía el token solo en el POST de cambio.
 
-Archivo: `D:/Green Alerts/apps/frontend/src/pages/ResetPassword.jsx`. Función/clase: `ResetPassword`. Líneas **44–201**. Fragmento desde línea 46:
+Archivo: `D:/Green Alerts/apps/frontend/src/pages/ResetPassword.jsx`. Función/clase: `ResetPassword`. Líneas **45–206**. Fragmento desde línea 47:
 
 ```javascript
   const navigate       = useNavigate();
   const { showToast }  = useToast();
   const [token] = useState(() => new URLSearchParams(location.hash.slice(1)).get('token') ?? new URLSearchParams(location.search).get('token') ?? '');
+  const passwordPolicy=usePasswordPolicy({resetToken:token,enabled:!!token});
   useEffect(() => {
     if (location.hash || location.search) navigate('/reset-password', { replace: true });
   }, [location.hash, location.search, navigate]);
@@ -63,7 +62,6 @@ Archivo: `D:/Green Alerts/apps/frontend/src/pages/ResetPassword.jsx`. Función/c
   const [confirmPassword, setConfirmPassword] = useState('');
   const [errors,          setErrors]          = useState({});
   const [loading,         setLoading]         = useState(false);
-
 ```
 
 **Prueba:** `apps/frontend/src/pages/ResetPassword.test.jsx`.
@@ -97,21 +95,21 @@ export const smtpOptions = ({ host, port, user, pass }) => ({
 
 **Explicación técnica:** Una cola volátil acotada procesa solo cuentas locales; token aleatorio, hash SHA-256 y 30 minutos. No es una cola durable.
 
-Archivo: `D:/Green Alerts/apps/backend/src/controllers/auth.controller.js`. Función/clase: `forgotPassword`. Líneas **776–825**. Fragmento desde línea 783:
+Archivo: `D:/Green Alerts/apps/backend/src/modules/identidad/application/mensajes-cuenta.js`. Función/clase: `createMensajesCuenta.recuperar`. Líneas **27–39**. Fragmento desde línea 28:
 
 ```javascript
-    }
-
-    const accepted = passwordResetMailQueue.enqueue(async () => {
-      const user = await UsuarioModel.findByEmail(normalizedEmail);
-      if (!user?.activo || !/^[a-f0-9]{32}:[a-f0-9]{128}$/i.test(user.password_hash ?? '')) return;
-      const { rawToken, tokenHash } = buildResetToken();
-      const tokenExp = new Date(Date.now() + RESET_TOKEN_MINUTES * 60 * 1000);
-
-      await UsuarioModel.setResetToken(user.id_usuario, tokenHash, tokenExp);
-
-      const resetLink = buildResetLink(rawToken);
-      const html = generarTemplateBaseCorreo({
+      const normalized=typeof email==='string'?email.trim().toLowerCase():'';
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized))throw new FalloCaso('validation','Correo electronico invalido.');
+      const accepted=cola.enqueue(async()=>{
+        const user=await usuarios.porCorreo(normalized);
+        if(!user?.activo||!/^[a-f0-9]{32}:[a-f0-9]{128}$/i.test(user.password_hash??''))return;
+        const {rawToken,tokenHash}=tokens.reset();
+        await usuarios.guardarReset(user.id_usuario,tokenHash,new Date(clock.now()+RESET_MINUTES*60000));
+        await correo.recuperacion(user,rawToken,RESET_MINUTES);
+      });
+      if(!accepted)logger.saturacion();
+      return {data:null,message:'Si el correo existe, recibiras un enlace de recuperacion.'};
+    },
 ```
 
 **Prueba:** `apps/backend/tests/unit/smtp-reset-security.test.js`.
@@ -124,7 +122,7 @@ Archivo: `D:/Green Alerts/apps/backend/src/controllers/auth.controller.js`. Func
 
 **Explicación técnica:** CAS SQL, caducidad y cuenta activa en WHERE; cambio, incremento auth_version y revocación de refresh tokens en la misma transacción.
 
-Archivo: `D:/Green Alerts/apps/backend/src/modules/identidad/adapters/outbound/password-reset-store.js`. Función/clase: `createPasswordResetStore.consume`. Líneas **4–18**. Fragmento desde línea 6:
+Archivo: `D:/Green Alerts/apps/backend/src/modules/identidad/adapters/outbound/password-reset-store.js`. Función/clase: `createPasswordResetStore.consume`. Líneas **21–39**. Fragmento desde línea 23:
 
 ```javascript
       try {
@@ -132,13 +130,13 @@ Archivo: `D:/Green Alerts/apps/backend/src/modules/identidad/adapters/outbound/p
         const [result] = await connection.execute(`UPDATE usuarios SET password_hash = ?,
           token_reset = NULL, token_reset_exp = NULL, auth_version = auth_version + 1, updated_at = NOW()
           WHERE id_usuario = ? AND token_reset = ? AND token_reset_exp > NOW()
-          AND activo = 1 AND deleted_at IS NULL`, [passwordHash, id, expectedHash]);
+          AND activo = 1 AND deleted_at IS NULL
+          AND (? = 0 OR (auth_version = ? AND rol = ?))
+          AND (? = 0 OR (rol = 'admin' AND EXISTS (SELECT 1 FROM admin_mfa WHERE id_usuario = ?)))`,
+          [passwordHash, id, expectedHash, policyGuard ? 1 : 0, policyGuard?.authVersion ?? 0,
+            policyGuard?.role ?? '', policyGuard?.mfaGuaranteed ? 1 : 0, id]);
         if (!result.affectedRows) { await connection.rollback(); return false; }
         await connection.execute('UPDATE refresh_tokens SET revoked_at = NOW() WHERE id_usuario = ? AND revoked_at IS NULL', [id]);
-        await connection.commit();
-        return true;
-      } catch (error) { await connection.rollback(); throw error; }
-      finally { connection.release(); }
 ```
 
 **Prueba:** `scripts/validate-closure-sql.mjs`.
@@ -351,7 +349,7 @@ Archivo: `D:/Green Alerts/apps/analytics/greenalert_analytics/ml.py`. Función/c
 
 **Explicación técnica:** Semaphore, grupo <=workers, gather return_exceptions y shield. Se esperan todos los hijos antes de liberar cupo; BrokenProcessPool produce 503.
 
-Archivo: `D:/Green Alerts/apps/analytics/greenalert_analytics/runtime.py`. Función/clase: `ComputeRuntime.execute_many`. Líneas **32–72**. Fragmento desde línea 46:
+Archivo: `D:/Green Alerts/apps/analytics/greenalert_analytics/runtime.py`. Función/clase: `ComputeRuntime.execute_many`. Líneas **37–78**. Fragmento desde línea 52:
 
 ```python
             except BaseException:
@@ -450,7 +448,7 @@ Archivo: `D:/Green Alerts/apps/analytics/greenalert_analytics/repository.py`. Fu
 
 **Explicación técnica:** GET_LOCK serializa drenadores; Promise.allSettled acota E/S; mismo eventId, backoff y confirmación posterior. Entrega al menos una vez, no exactamente una vez.
 
-Archivo: `D:/Green Alerts/apps/backend/src/modules/integracion/adapters/outbound/outbox.js`. Función/clase: `createOutbox.drain`. Líneas **5–41**. Fragmento desde línea 15:
+Archivo: `D:/Green Alerts/apps/backend/src/modules/integracion/adapters/outbound/outbox.js`. Función/clase: `createOutbox.drain`. Líneas **5–43**. Fragmento desde línea 16:
 
 ```javascript
         // Paralelismo acotado sobre eventos independientes; cada publicación conserva su ID.
@@ -529,7 +527,7 @@ Archivo: `D:/Green Alerts/apps/events/src/main/java/org/greenalert/events/config
 
 **Explicación técnica:** submit por evento, Future.get con deadline compartido y cancelación de pendientes; los IDs originales permiten recuperar fallos parciales.
 
-Archivo: `D:/Green Alerts/apps/events/src/main/java/org/greenalert/events/application/EventService.java`. Función/clase: `EventService.batch`. Líneas **47–64**. Fragmento desde línea 50:
+Archivo: `D:/Green Alerts/apps/events/src/main/java/org/greenalert/events/application/EventService.java`. Función/clase: `EventService.batch`. Líneas **47–68**. Fragmento desde línea 50:
 
 ```java
         var futures=new ArrayList<Future<Receipt>>();
@@ -583,7 +581,7 @@ Archivo: `D:/Green Alerts/apps/events/src/main/java/org/greenalert/events/applic
 
 **Explicación técnica:** Semáforo de un cupo, write lock, máximo 10.000 eventos/día y liberación en finally. No es streaming ni tiempo real.
 
-Archivo: `D:/Green Alerts/apps/events/src/main/java/org/greenalert/events/application/EventService.java`. Función/clase: `EventService.reconcile`. Líneas **65–76**. Fragmento desde línea 71:
+Archivo: `D:/Green Alerts/apps/events/src/main/java/org/greenalert/events/application/EventService.java`. Función/clase: `EventService.reconcile`. Líneas **69–80**. Fragmento desde línea 75:
 
 ```java
             acquired=lock.tryLock(10,TimeUnit.SECONDS);

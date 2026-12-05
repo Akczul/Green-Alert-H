@@ -2,7 +2,7 @@
 
 DDL y modelos de la versión integrada. Los bloques SQL describen tablas, no instrucciones para ejecutar el bootstrap sobre una base existente.
 
-La estructura MySQL vigente completa, incluidas las migraciones 023–025, está consolidada por campo, tipo, obligatoriedad, predeterminado, índice, FK y CHECK en el [diccionario MySQL actual](diccionario-mysql-actual.md). La captura solo consulta INFORMATION_SCHEMA y no exporta datos de usuarios ni secretos.
+La estructura MySQL vigente completa, incluidas las migraciones 023–026, está consolidada por campo, tipo, obligatoriedad, predeterminado, índice, FK y CHECK en el [diccionario MySQL actual](diccionario-mysql-actual.md). La captura solo consulta INFORMATION_SCHEMA y no exporta datos de usuarios ni secretos.
 
 ## MySQL
 
@@ -507,3 +507,36 @@ Clave greenalert:zonas:public:v1:<revision>:<sha256>. Valor JSON de zonas o aler
 ## Apache Druid
 
 Datasource greenalert_events_v1. Origen: snapshot diario Cassandra enviado por Spring como JSON inline. Timestamp timestamp → __time ISO UTC. Dimensiones string: type, category, severity, zone. Medidas: events (count) y reportsCreated (longSum de created, 1 para REPORT_CREATED). QueryGranularity HOUR; segmentGranularity DAY; rollup true; reemplazo de intervalo diario, no append en replay. Índices/segmentos son administrados por Druid; el metastore MySQL auxiliar no sustituye la fuente Cassandra. Ejemplo: categoría agua, severidad 3, reportsCreated=1.
+
+## Complemento vigente: migración 026 y colecciones de trabajos
+
+La captura estructural actual y todos los campos/tipos/restricciones MySQL están en `diccionario-mysql-actual.md` y su JSON, regenerados sin exportar filas. Los bloques DDL anteriores muestran su procedencia histórica, no sustituyen esa captura.
+
+### parametros_sistema (026)
+
+Finalidad: valores de paginación operativa. `clave VARCHAR(80)` PK admite por aplicación usuarios.pagina_por_defecto y auditoria.pagina_por_defecto; `valor INT NOT NULL` CHECK 10..100; `revision BIGINT UNSIGNED NOT NULL DEFAULT 0` controla CAS; `updated_at DATETIME(3) NOT NULL` registra cambio. No tiene FK: el actor se conserva en admin_audit, en la misma transacción. Ejemplo sintético: `{ "clave":"usuarios.pagina_por_defecto", "valor":20, "revision":0, "updated_at":"2026-12-01T00:00:00Z" }`.
+
+### analytics_jobs (MongoDB)
+
+Finalidad: recuperar el estado de un entrenamiento sin bloquear la petición. Modelo de aplicación en jobs.py/schemas.py; a diferencia de analytics_runs, no crea un validador Mongo $jsonSchema. Índices únicos job_run_unique(run_id) y job_scope_time(scope,created_at DESC). Relación lógica run_id con analytics_runs.run_id; no FK entre colecciones.
+
+| Campo | Tipo y restricción | Finalidad |
+| --- | --- | --- |
+| run_id | string UUID, único | ID idempotente de trabajo/modelo |
+| scope | string del servicio | Aislar resultados por usuario autorizado |
+| input_hash | string SHA-256 | Evitar reutilizar ID con otra entrada |
+| payload | objeto TrainingRequest validado | Entrada agregada para trazabilidad; excluida de respuesta pública |
+| status | queued/running/completed/failed | Estado real del procesamiento |
+| stage | string no vacío | Etapa de avance |
+| source_kind | mysql/synthetic | Distinguir datos reales y demostración |
+| created_at, updated_at | fechas BSON UTC | Alta y última transición |
+| model_id | UUID opcional | Modelo confirmado si completed |
+| error_code | string opcional | Fallo seguro, sin excepción privada |
+
+Ejemplo sintético de proyección pública: `{ "run_id":"00000000-0000-4000-8000-000000000001", "status":"queued", "stage":"validado", "source_kind":"synthetic", "created_at":"2026-12-01T00:00:00Z", "updated_at":"2026-12-01T00:00:00Z" }`. analytics_runs conserva parámetros, resultados y coeficientes bajo results; sus DTO completos están en los schemas de la especificación FastAPI regenerada (13 operaciones).
+
+### Ejemplos de estructuras derivadas
+
+Todos son sintéticos y no son instrucciones de inserción. Cassandra: events_by_id `{event_id: UUID-demo, payload: JSON-del-evento}` deduplica; events_by_report `{report_id: UUID-demo, month: "2026-12", occurred_at: UTC, event_id: UUID-demo, payload: JSON}` permite historial; events_by_day `{day: "2026-12-01", shard: 0, occurred_at: UTC, event_id: UUID-demo, payload: JSON}` permite reconstrucción diaria. Los campos payload son text con JSON EnvironmentalEvent; claves/orden/tipos figuran en el CQL anterior.
+
+Redis: clave conceptual `greenalert:zonas:public:v1:1:<sha256-del-parametro>` → JSON agregado `{ "zonas":[] }`, expiración 300 s. No hay relaciones físicas ni usuarios almacenados; la revisión refiere a cache_generation. Druid: fila agregada conceptual `{ "__time":"2026-12-01T00:00:00Z", "type":"REPORT_CREATED", "category":"agua", "severity":"3", "zone":null, "events":1, "reportsCreated":1 }`. No tiene FK ni ID de usuario: dimensiones y medidas agregan hechos de Cassandra, con reconciliación explícita.

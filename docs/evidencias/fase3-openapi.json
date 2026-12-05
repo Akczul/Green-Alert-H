@@ -1,0 +1,34 @@
+{
+  "checkedAt": "2026-12-05T12:15:20.752Z",
+  "expressOperations": 98,
+  "services": [
+    {
+      "app": "analytics",
+      "operations": 13,
+      "examplesValidated": 125,
+      "parity": true,
+      "schemasValidated": true
+    },
+    {
+      "app": "events",
+      "operations": 5,
+      "examplesValidated": 27,
+      "parity": true,
+      "schemasValidated": true
+    }
+  ],
+  "limit": "Contraste estructural, ejemplos sintéticos y rutas reales; no ejecuta entrenamiento ni prueba recepción SMTP.",
+  "mysql": {
+    "tables": 20,
+    "columns": 265,
+    "indexEntries": 136,
+    "foreignKeys": 19,
+    "checks": 3,
+    "rowsExported": 0,
+    "allStructuresHaveExamples": true
+  },
+  "pydanticRequestExamplesPassed": 3,
+  "historicalExpressContractsPassed": 71,
+  "negativeValidatorTestsPassed": 1,
+  "sourceCodeCommit": "a4e1713019a9befe6de4c8be792dde341a3b8a9c"
+}

@@ -18,7 +18,14 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/LiveHealth"
+                },
+                "example": {
+                  "status": "ok",
+                  "service": "greenalert-analytics",
+                  "version": "1.0.0"
+                }
               }
             }
           },
@@ -28,6 +35,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             }
@@ -38,6 +50,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             }
@@ -48,6 +65,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             }
@@ -58,6 +80,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             }
@@ -68,6 +95,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             }
@@ -78,6 +110,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             }
@@ -88,6 +125,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             }
@@ -98,6 +140,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             }
@@ -108,11 +155,18 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             }
           }
-        }
+        },
+        "security": [],
+        "description": " Servicio interno: Bearer y X-Analytics-Scope derivados por Express; el cliente no elige ámbito. Los límites estructurales están en schemas y los temporales/semánticos en datasets/training. Datos sintéticos no acreditan precisión ambiental."
       }
     },
     "/health/ready": {
@@ -127,7 +181,9 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/ReadyHealth"
+                }
               }
             }
           },
@@ -137,6 +193,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             }
@@ -147,6 +208,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             }
@@ -157,6 +223,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             }
@@ -167,6 +238,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             }
@@ -177,6 +253,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             }
@@ -187,6 +268,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             }
@@ -197,6 +283,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             }
@@ -207,6 +298,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             }
@@ -217,6 +313,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             }
@@ -226,7 +327,8 @@
           {
             "HTTPBearer": []
           }
-        ]
+        ],
+        "description": " Servicio interno: Bearer y X-Analytics-Scope derivados por Express; el cliente no elige ámbito. Los límites estructurales están en schemas y los temporales/semánticos en datasets/training. Datos sintéticos no acreditan precisión ambiental."
       }
     },
     "/internal/v1/risk-runs": {
@@ -259,6 +361,16 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/RiskRequest"
+              },
+              "example": {
+                "run_id": "00000000-0000-4000-8000-000000000001",
+                "source_revision": "synthetic-doc-v1",
+                "source_kind": "synthetic",
+                "period": {
+                  "start": "2026-11-01T00:00:00Z",
+                  "end": "2026-12-01T00:00:00Z"
+                },
+                "reports": []
               }
             }
           }
@@ -279,6 +391,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -289,6 +406,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -299,6 +421,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -309,6 +436,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -319,6 +451,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -329,6 +466,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -339,6 +481,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -349,6 +496,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -359,12 +511,18 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
             "description": "Gateway Timeout"
           }
-        }
+        },
+        "description": " Servicio interno: Bearer y X-Analytics-Scope derivados por Express; el cliente no elige ámbito. Los límites estructurales están en schemas y los temporales/semánticos en datasets/training. Datos sintéticos no acreditan precisión ambiental."
       }
     },
     "/internal/v1/training-runs": {
@@ -397,6 +555,98 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/TrainingRequest"
+              },
+              "example": {
+                "run_id": "00000000-0000-4000-8000-000000000001",
+                "source_revision": "synthetic-weekly-v1-seed-20261124",
+                "source_kind": "synthetic",
+                "histories": [
+                  {
+                    "zone_id": "1.0000:-76.6500",
+                    "points": [
+                      {
+                        "week": "2024-01-01",
+                        "count": 27
+                      },
+                      {
+                        "week": "2024-01-08",
+                        "count": 24
+                      },
+                      {
+                        "week": "2024-01-15",
+                        "count": 31
+                      },
+                      {
+                        "week": "2024-01-22",
+                        "count": 29
+                      },
+                      {
+                        "week": "2024-01-29",
+                        "count": 30
+                      },
+                      {
+                        "week": "2024-02-05",
+                        "count": 30
+                      },
+                      {
+                        "week": "2024-02-12",
+                        "count": 30
+                      },
+                      {
+                        "week": "2024-02-19",
+                        "count": 31
+                      },
+                      {
+                        "week": "2024-02-26",
+                        "count": 34
+                      },
+                      {
+                        "week": "2024-03-04",
+                        "count": 35
+                      },
+                      {
+                        "week": "2024-03-11",
+                        "count": 34
+                      },
+                      {
+                        "week": "2024-03-18",
+                        "count": 32
+                      },
+                      {
+                        "week": "2024-03-25",
+                        "count": 37
+                      },
+                      {
+                        "week": "2024-04-01",
+                        "count": 36
+                      },
+                      {
+                        "week": "2024-04-08",
+                        "count": 31
+                      },
+                      {
+                        "week": "2024-04-15",
+                        "count": 32
+                      },
+                      {
+                        "week": "2024-04-22",
+                        "count": 37
+                      },
+                      {
+                        "week": "2024-04-29",
+                        "count": 33
+                      },
+                      {
+                        "week": "2024-05-06",
+                        "count": 33
+                      },
+                      {
+                        "week": "2024-05-13",
+                        "count": 33
+                      }
+                    ]
+                  }
+                ]
               }
             }
           }
@@ -417,6 +667,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -427,6 +682,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -437,6 +697,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -447,6 +712,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -457,6 +727,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -467,6 +742,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -477,6 +757,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -487,6 +772,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -497,12 +787,1285 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
             "description": "Gateway Timeout"
           }
-        }
+        },
+        "description": " Servicio interno: Bearer y X-Analytics-Scope derivados por Express; el cliente no elige ámbito. Los límites estructurales están en schemas y los temporales/semánticos en datasets/training. Datos sintéticos no acreditan precisión ambiental."
+      }
+    },
+    "/internal/v1/training-jobs": {
+      "post": {
+        "tags": [
+          "models"
+        ],
+        "summary": "Submit Training",
+        "operationId": "submit_training_internal_v1_training_jobs_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "x-analytics-scope",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_-]{1,100}$",
+              "title": "X-Analytics-Scope"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrainingRequest"
+              },
+              "example": {
+                "run_id": "00000000-0000-4000-8000-000000000001",
+                "source_revision": "synthetic-weekly-v1-seed-20261124",
+                "source_kind": "synthetic",
+                "histories": [
+                  {
+                    "zone_id": "1.0000:-76.6500",
+                    "points": [
+                      {
+                        "week": "2024-01-01",
+                        "count": 27
+                      },
+                      {
+                        "week": "2024-01-08",
+                        "count": 24
+                      },
+                      {
+                        "week": "2024-01-15",
+                        "count": 31
+                      },
+                      {
+                        "week": "2024-01-22",
+                        "count": 29
+                      },
+                      {
+                        "week": "2024-01-29",
+                        "count": 30
+                      },
+                      {
+                        "week": "2024-02-05",
+                        "count": 30
+                      },
+                      {
+                        "week": "2024-02-12",
+                        "count": 30
+                      },
+                      {
+                        "week": "2024-02-19",
+                        "count": 31
+                      },
+                      {
+                        "week": "2024-02-26",
+                        "count": 34
+                      },
+                      {
+                        "week": "2024-03-04",
+                        "count": 35
+                      },
+                      {
+                        "week": "2024-03-11",
+                        "count": 34
+                      },
+                      {
+                        "week": "2024-03-18",
+                        "count": 32
+                      },
+                      {
+                        "week": "2024-03-25",
+                        "count": 37
+                      },
+                      {
+                        "week": "2024-04-01",
+                        "count": 36
+                      },
+                      {
+                        "week": "2024-04-08",
+                        "count": 31
+                      },
+                      {
+                        "week": "2024-04-15",
+                        "count": 32
+                      },
+                      {
+                        "week": "2024-04-22",
+                        "count": 37
+                      },
+                      {
+                        "week": "2024-04-29",
+                        "count": 33
+                      },
+                      {
+                        "week": "2024-05-06",
+                        "count": 33
+                      },
+                      {
+                        "week": "2024-05-13",
+                        "count": 33
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Gateway Timeout"
+          }
+        },
+        "description": " Servicio interno: Bearer y X-Analytics-Scope derivados por Express; el cliente no elige ámbito. Los límites estructurales están en schemas y los temporales/semánticos en datasets/training. Datos sintéticos no acreditan precisión ambiental."
+      },
+      "get": {
+        "tags": [
+          "models"
+        ],
+        "summary": "List Jobs",
+        "operationId": "list_jobs_internal_v1_training_jobs_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "x-analytics-scope",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_-]{1,100}$",
+              "title": "X-Analytics-Scope"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobsEnvelope"
+                },
+                "example": {
+                  "status": "success",
+                  "data": []
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Gateway Timeout"
+          }
+        },
+        "description": " Servicio interno: Bearer y X-Analytics-Scope derivados por Express; el cliente no elige ámbito. Los límites estructurales están en schemas y los temporales/semánticos en datasets/training. Datos sintéticos no acreditan precisión ambiental."
+      }
+    },
+    "/internal/v1/demo-training-jobs": {
+      "post": {
+        "tags": [
+          "models"
+        ],
+        "summary": "Submit Demo",
+        "operationId": "submit_demo_internal_v1_demo_training_jobs_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "x-analytics-scope",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_-]{1,100}$",
+              "title": "X-Analytics-Scope"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Gateway Timeout"
+          }
+        },
+        "description": " Servicio interno: Bearer y X-Analytics-Scope derivados por Express; el cliente no elige ámbito. Los límites estructurales están en schemas y los temporales/semánticos en datasets/training. Datos sintéticos no acreditan precisión ambiental."
+      }
+    },
+    "/internal/v1/training-jobs/{run_id}": {
+      "get": {
+        "tags": [
+          "models"
+        ],
+        "summary": "Get Job",
+        "operationId": "get_job_internal_v1_training_jobs__run_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "x-analytics-scope",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_-]{1,100}$",
+              "title": "X-Analytics-Scope"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Gateway Timeout"
+          }
+        },
+        "description": " Servicio interno: Bearer y X-Analytics-Scope derivados por Express; el cliente no elige ámbito. Los límites estructurales están en schemas y los temporales/semánticos en datasets/training. Datos sintéticos no acreditan precisión ambiental."
+      }
+    },
+    "/internal/v1/models/{model_id}/snapshot": {
+      "get": {
+        "tags": [
+          "models"
+        ],
+        "summary": "Model Snapshot",
+        "operationId": "model_snapshot_internal_v1_models__model_id__snapshot_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "model_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Model Id"
+            }
+          },
+          {
+            "name": "x-analytics-scope",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_-]{1,100}$",
+              "title": "X-Analytics-Scope"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SnapshotEnvelope"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "run_id": "00000000-0000-4000-8000-000000000001",
+                    "source_revision": "synthetic-weekly-v1-seed-20261124",
+                    "source_kind": "synthetic",
+                    "histories": [
+                      {
+                        "zone_id": "1.0000:-76.6500",
+                        "points": [
+                          {
+                            "week": "2024-01-01",
+                            "count": 27
+                          },
+                          {
+                            "week": "2024-01-08",
+                            "count": 24
+                          },
+                          {
+                            "week": "2024-01-15",
+                            "count": 31
+                          },
+                          {
+                            "week": "2024-01-22",
+                            "count": 29
+                          },
+                          {
+                            "week": "2024-01-29",
+                            "count": 30
+                          },
+                          {
+                            "week": "2024-02-05",
+                            "count": 30
+                          },
+                          {
+                            "week": "2024-02-12",
+                            "count": 30
+                          },
+                          {
+                            "week": "2024-02-19",
+                            "count": 31
+                          },
+                          {
+                            "week": "2024-02-26",
+                            "count": 34
+                          },
+                          {
+                            "week": "2024-03-04",
+                            "count": 35
+                          },
+                          {
+                            "week": "2024-03-11",
+                            "count": 34
+                          },
+                          {
+                            "week": "2024-03-18",
+                            "count": 32
+                          },
+                          {
+                            "week": "2024-03-25",
+                            "count": 37
+                          },
+                          {
+                            "week": "2024-04-01",
+                            "count": 36
+                          },
+                          {
+                            "week": "2024-04-08",
+                            "count": 31
+                          },
+                          {
+                            "week": "2024-04-15",
+                            "count": 32
+                          },
+                          {
+                            "week": "2024-04-22",
+                            "count": 37
+                          },
+                          {
+                            "week": "2024-04-29",
+                            "count": 33
+                          },
+                          {
+                            "week": "2024-05-06",
+                            "count": 33
+                          },
+                          {
+                            "week": "2024-05-13",
+                            "count": 33
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Gateway Timeout"
+          }
+        },
+        "description": " Servicio interno: Bearer y X-Analytics-Scope derivados por Express; el cliente no elige ámbito. Los límites estructurales están en schemas y los temporales/semánticos en datasets/training. Datos sintéticos no acreditan precisión ambiental."
+      }
+    },
+    "/internal/v1/model-summary": {
+      "get": {
+        "tags": [
+          "models"
+        ],
+        "summary": "Model Summary",
+        "operationId": "model_summary_internal_v1_model_summary_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "x-analytics-scope",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_-]{1,100}$",
+              "title": "X-Analytics-Scope"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryEnvelope"
+                },
+                "example": {
+                  "status": "success",
+                  "data": []
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
+                }
+              }
+            },
+            "description": "Gateway Timeout"
+          }
+        },
+        "description": " Servicio interno: Bearer y X-Analytics-Scope derivados por Express; el cliente no elige ámbito. Los límites estructurales están en schemas y los temporales/semánticos en datasets/training. Datos sintéticos no acreditan precisión ambiental."
       }
     },
     "/internal/v1/forecast-runs": {
@@ -535,6 +2098,100 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ForecastRequest"
+              },
+              "example": {
+                "run_id": "00000000-0000-4000-8000-000000000001",
+                "source_revision": "synthetic-weekly-v1-seed-20261124",
+                "source_kind": "synthetic",
+                "histories": [
+                  {
+                    "zone_id": "1.0000:-76.6500",
+                    "points": [
+                      {
+                        "week": "2024-01-01",
+                        "count": 27
+                      },
+                      {
+                        "week": "2024-01-08",
+                        "count": 24
+                      },
+                      {
+                        "week": "2024-01-15",
+                        "count": 31
+                      },
+                      {
+                        "week": "2024-01-22",
+                        "count": 29
+                      },
+                      {
+                        "week": "2024-01-29",
+                        "count": 30
+                      },
+                      {
+                        "week": "2024-02-05",
+                        "count": 30
+                      },
+                      {
+                        "week": "2024-02-12",
+                        "count": 30
+                      },
+                      {
+                        "week": "2024-02-19",
+                        "count": 31
+                      },
+                      {
+                        "week": "2024-02-26",
+                        "count": 34
+                      },
+                      {
+                        "week": "2024-03-04",
+                        "count": 35
+                      },
+                      {
+                        "week": "2024-03-11",
+                        "count": 34
+                      },
+                      {
+                        "week": "2024-03-18",
+                        "count": 32
+                      },
+                      {
+                        "week": "2024-03-25",
+                        "count": 37
+                      },
+                      {
+                        "week": "2024-04-01",
+                        "count": 36
+                      },
+                      {
+                        "week": "2024-04-08",
+                        "count": 31
+                      },
+                      {
+                        "week": "2024-04-15",
+                        "count": 32
+                      },
+                      {
+                        "week": "2024-04-22",
+                        "count": 37
+                      },
+                      {
+                        "week": "2024-04-29",
+                        "count": 33
+                      },
+                      {
+                        "week": "2024-05-06",
+                        "count": 33
+                      },
+                      {
+                        "week": "2024-05-13",
+                        "count": 33
+                      }
+                    ]
+                  }
+                ],
+                "model_id": "00000000-0000-4000-8000-000000000001",
+                "horizon_weeks": 1
               }
             }
           }
@@ -555,6 +2212,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -565,6 +2227,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -575,6 +2242,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -585,6 +2257,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -595,6 +2272,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -605,6 +2287,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -615,6 +2302,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -625,6 +2317,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -635,12 +2332,18 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
             "description": "Gateway Timeout"
           }
-        }
+        },
+        "description": " Servicio interno: Bearer y X-Analytics-Scope derivados por Express; el cliente no elige ámbito. Los límites estructurales están en schemas y los temporales/semánticos en datasets/training. Datos sintéticos no acreditan precisión ambiental."
       }
     },
     "/internal/v1/runs/{run_id}": {
@@ -693,6 +2396,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -703,6 +2411,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -713,6 +2426,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -723,6 +2441,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -733,6 +2456,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -743,6 +2471,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -753,6 +2486,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -763,6 +2501,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -773,12 +2516,18 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
             "description": "Gateway Timeout"
           }
-        }
+        },
+        "description": " Servicio interno: Bearer y X-Analytics-Scope derivados por Express; el cliente no elige ámbito. Los límites estructurales están en schemas y los temporales/semánticos en datasets/training. Datos sintéticos no acreditan precisión ambiental."
       }
     },
     "/internal/v1/runs": {
@@ -859,6 +2608,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -869,6 +2623,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -879,6 +2638,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -889,6 +2653,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -899,6 +2668,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -909,6 +2683,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -919,6 +2698,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -929,6 +2713,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
@@ -939,12 +2728,18 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorEnvelope"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético",
+                  "code": "SYNTHETIC_ERROR"
                 }
               }
             },
             "description": "Gateway Timeout"
           }
-        }
+        },
+        "description": " Servicio interno: Bearer y X-Analytics-Scope derivados por Express; el cliente no elige ámbito. Los límites estructurales están en schemas y los temporales/semánticos en datasets/training. Datos sintéticos no acreditan precisión ambiental."
       }
     }
   },
@@ -1078,8 +2873,8 @@
           },
           "horizon_weeks": {
             "type": "integer",
-            "maximum": 8.0,
-            "minimum": 1.0,
+            "maximum": 8,
+            "minimum": 1,
             "title": "Horizon Weeks",
             "default": 1
           }
@@ -1151,6 +2946,48 @@
         ],
         "title": "ForecastResult"
       },
+      "JobEnvelope": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "success",
+            "title": "Status"
+          },
+          "data": {
+            "$ref": "#/components/schemas/TrainingJob"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "data"
+        ],
+        "title": "JobEnvelope"
+      },
+      "JobsEnvelope": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "success",
+            "title": "Status"
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/TrainingJob"
+            },
+            "type": "array",
+            "title": "Data"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "data"
+        ],
+        "title": "JobsEnvelope"
+      },
       "ListEnvelope": {
         "properties": {
           "status": {
@@ -1174,6 +3011,97 @@
         ],
         "title": "ListEnvelope"
       },
+      "LiveHealth": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          },
+          "service": {
+            "type": "string",
+            "const": "greenalert-analytics",
+            "title": "Service"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "service",
+          "version"
+        ],
+        "title": "LiveHealth"
+      },
+      "ModelSummary": {
+        "properties": {
+          "source_kind": {
+            "type": "string",
+            "enum": [
+              "mysql",
+              "synthetic"
+            ],
+            "title": "Source Kind"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "runs": {
+            "type": "integer",
+            "minimum": 1,
+            "title": "Runs"
+          },
+          "mean_mae": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean Mae"
+          },
+          "mean_baseline_mae": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean Baseline Mae"
+          },
+          "latest_run_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Latest Run Id"
+          },
+          "latest_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Latest At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_kind",
+          "version",
+          "runs",
+          "mean_mae",
+          "mean_baseline_mae",
+          "latest_run_id",
+          "latest_at"
+        ],
+        "title": "ModelSummary"
+      },
       "Period": {
         "properties": {
           "start": {
@@ -1194,6 +3122,27 @@
           "end"
         ],
         "title": "Period"
+      },
+      "ReadyHealth": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          },
+          "mongodb": {
+            "type": "string",
+            "const": "ok",
+            "title": "Mongodb"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "mongodb"
+        ],
+        "title": "ReadyHealth"
       },
       "Report": {
         "properties": {
@@ -1232,14 +3181,14 @@
           },
           "latitud": {
             "type": "number",
-            "maximum": 90.0,
-            "minimum": -90.0,
+            "maximum": 90,
+            "minimum": -90,
             "title": "Latitud"
           },
           "longitud": {
             "type": "number",
-            "maximum": 180.0,
-            "minimum": -180.0,
+            "maximum": 180,
+            "minimum": -180,
             "title": "Longitud"
           },
           "municipio": {
@@ -1310,8 +3259,8 @@
           },
           "min_score": {
             "type": "number",
-            "maximum": 100.0,
-            "minimum": 0.0,
+            "maximum": 100,
+            "minimum": 0,
             "title": "Min Score",
             "default": 30
           },
@@ -1725,6 +3674,124 @@
         ],
         "title": "RunRecord"
       },
+      "SnapshotEnvelope": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "success",
+            "title": "Status"
+          },
+          "data": {
+            "$ref": "#/components/schemas/TrainingRequest"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "data"
+        ],
+        "title": "SnapshotEnvelope"
+      },
+      "SummaryEnvelope": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "success",
+            "title": "Status"
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/ModelSummary"
+            },
+            "type": "array",
+            "title": "Data"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "data"
+        ],
+        "title": "SummaryEnvelope"
+      },
+      "TrainingJob": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Run Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "completed",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "stage": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Stage"
+          },
+          "source_kind": {
+            "type": "string",
+            "enum": [
+              "mysql",
+              "synthetic"
+            ],
+            "title": "Source Kind"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "model_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Id"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "run_id",
+          "status",
+          "stage",
+          "source_kind",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "TrainingJob"
+      },
       "TrainingRequest": {
         "properties": {
           "run_id": {
@@ -1832,6 +3899,18 @@
           "warning": {
             "type": "string",
             "title": "Warning"
+          },
+          "selection": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selection"
           }
         },
         "additionalProperties": false,
@@ -1862,8 +3941,8 @@
           },
           "count": {
             "type": "integer",
-            "maximum": 1000000.0,
-            "minimum": 0.0,
+            "maximum": 1000000,
+            "minimum": 0,
             "title": "Count"
           }
         },

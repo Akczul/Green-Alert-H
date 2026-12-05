@@ -59,7 +59,7 @@ const folder = 'D:/SUSTENTACION-GREENALERT/preparacion-sustentacion';
 await fs.mkdir(folder, { recursive: true });
 await fs.writeFile(path.join(folder, 'inventario-concurrencia.json'), JSON.stringify({ generatedAt: new Date().toISOString(),
   codeCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),
-  workingTreeModified: Boolean(execFileSync('git', ['status', '--porcelain'], { cwd: root, encoding: 'utf8' }).trim()),
+  workingTreeModified: Boolean(execFileSync('git', ['status', '--porcelain', '--', 'apps/backend/src', 'apps/analytics/greenalert_analytics', 'apps/events/src/main', 'apps/frontend/src'], { cwd: root, encoding: 'utf8' }).trim()),
   scope: 'Funciones nombradas de producción; operaciones propias excluyen funciones anidadas y lambdas. Categorías se superponen: no sumarlas. async_await es sintaxis, no prueba individual de E/S o CPU paralela.', counts, methods: output }, null, 2));
 await fs.writeFile(path.join(folder, 'indice-funciones.json'), JSON.stringify(allFunctions, null, 2));
 console.log(JSON.stringify(counts));

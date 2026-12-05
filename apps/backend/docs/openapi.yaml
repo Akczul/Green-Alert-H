@@ -5833,15 +5833,28 @@ paths:
                           properties:
                             id:
                               type: integer
-                            accion:
+                            action:
                               type: string
                             actor_id:
                               type: integer
+                              nullable: true
                             target_id:
                               type: integer
-                            created_at:
+                              nullable: true
+                            occurred_at:
                               type: string
                               format: date-time
+                            before_state:
+                              type: object
+                              nullable: true
+                              additionalProperties: true
+                            after_state:
+                              type: object
+                              nullable: true
+                              additionalProperties: true
+                            correlation_id:
+                              type: string
+                              nullable: true
                       total:
                         type: integer
                       limit:

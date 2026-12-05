@@ -87,7 +87,7 @@ set('/admin/usuarios','get',page('usuarios','Usuario'));
 set('/admin/usuarios/stats','get',object({usuarios:object(Object.fromEntries(['total','ciudadanos','moderadores','admins','entidades','activos','inactivos','nuevos_este_mes'].map(k=>[k,num]))),reportes:ref('StatsReportes')},['usuarios','reportes']));
 for(const[p,m]of [['/admin/usuarios/{id}','get'],['/admin/usuarios/{id}/rol','patch'],['/admin/usuarios/{id}/estado','patch']])set(p,m,object({usuario:ref('Usuario')},['usuario']));
 set('/admin/usuarios/{id}','delete',nil);
-set('/admin/auditoria','get',object({items:array(object({id:int,accion:str,actor_id:int,target_id:int,created_at:{type:'string',format:'date-time'}})),total:int,limit:int,offset:int},['items','total']));
+set('/admin/auditoria','get',object({items:array(object({id:int,action:str,actor_id:{type:'integer',nullable:true},target_id:{type:'integer',nullable:true},occurred_at:{type:'string',format:'date-time'},before_state:{type:'object',nullable:true,additionalProperties:true},after_state:{type:'object',nullable:true,additionalProperties:true},correlation_id:{type:'string',nullable:true}})),total:int,limit:int,offset:int},['items','total']));
 set('/chatbot/mensaje','post',ref('ChatRespuesta'));
 set('/chatbot/faqs','get',object({grupos:array(object({titulo:str,items:array(object({pregunta:str,prompt:str},['pregunta','prompt']))},['titulo','items']))},['grupos']));
 set('/integracion/analisis/riesgo','post',ref('AnalyticsRunRecord'));
