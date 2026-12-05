@@ -1,3 +1,5 @@
+import { accesoLocal } from '../bootstrap/acceso-local.js';
+import { FalloCaso } from '../modules/comun/domain/fallo.js';
 import { toPublicUser } from '../modules/identidad/domain/usuario-publico.js';
 import { seguridad, sessionLimits, passwordPolicyQueries } from '../bootstrap/seguridad.js';
 import { adminMfa } from '../bootstrap/admin-mfa.js';
@@ -62,6 +64,7 @@ import {
 } from '../utils/constantes-validacion.js';
 
 const forwardAuthError = (error, res, next) => {
+  if (error instanceof FalloCaso) return errorResponse(res,error.message,({validation:400,unauthenticated:401,forbidden:403,conflict:409,internal:500})[error.kind] || 500);
   if (error.code === 'ER_DUP_ENTRY') return errorResponse(res, 'El correo ya está registrado.', 409);
   if (error instanceof PasswordPolicyError) return errorResponse(res, error.message, 400);
   if (error instanceof CredencialRechazada) return errorResponse(res, error.message, 403);
@@ -332,53 +335,13 @@ const sendVerificationOtpEmail = async (user) => {
 
 export const register = async (req, res, next) => {
   try {
-    const { nombre, apellido, email, password, telefono } = req.body ?? {};
-
-    const normalizedNombre  = typeof nombre   === 'string' ? nombre.trim()   : '';
-    const normalizedApellido = typeof apellido === 'string' ? apellido.trim() : '';
-    const normalizedEmail   = typeof email    === 'string' ? email.trim().toLowerCase() : '';
-    const normalizedTelefono = typeof telefono === 'string' ? telefono.trim() : null;
-
-    if (!normalizedNombre || normalizedNombre.length < 2) {
-      return errorResponse(res, 'El nombre debe tener al menos 2 caracteres.', 400);
-    }
-
-    if (!normalizedApellido || normalizedApellido.length < 2) {
-      return errorResponse(res, 'El apellido debe tener al menos 2 caracteres.', 400);
-    }
-
-    if (!normalizedEmail || !EMAIL_REGEX.test(normalizedEmail)) {
-      return errorResponse(res, 'Correo electronico invalido.', 400);
-    }
-
-    await seguridad.validarNuevaPassword(password);
-
-    const existingUser = await UsuarioModel.findByEmail(normalizedEmail);
-    if (existingUser) {
-      return errorResponse(res, 'Ya existe una cuenta registrada con ese correo.', 409);
-    }
-
-    const password_hash = await hashPassword(password);
-
-    const idUsuario = await UsuarioModel.create({
-      nombre: normalizedNombre,
-      apellido: normalizedApellido,
-      email: normalizedEmail,
-      password_hash,
-      rol: 'ciudadano',
-      telefono: normalizedTelefono || null,
-    });
-
-    const createdUser = await UsuarioModel.findById(idUsuario);
-    if (!createdUser) {
-      return errorResponse(res, 'No fue posible recuperar el usuario recien creado.', 500);
-    }
+    const createdUser = await accesoLocal.registrar(req.body);
 
     // Generar y enviar OTP automáticamente después del registro
     try {
       await sendVerificationOtpEmail(createdUser);
     } catch (emailError) {
-      console.error('Error enviando verificacion en registro:', emailError);
+      console.error('No fue posible enviar la verificación de registro.');
       // No fallar el registro si falla el email, pero loguear el error
     }
 
@@ -390,7 +353,7 @@ export const register = async (req, res, next) => {
       createdUser.nombre,
       createdUser.apellido
     ).catch((error) => {
-      console.error('Error al enviar correo de bienvenida:', error);
+      console.error('No fue posible enviar el correo de bienvenida.');
     });
 
     return successResponse(
@@ -409,44 +372,7 @@ export const register = async (req, res, next) => {
 
 export const login = async (req, res, next) => {
   try {
-    const { email, password } = req.body ?? {};
-
-    const normalizedEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
-
-    if (!normalizedEmail || !EMAIL_REGEX.test(normalizedEmail)) {
-      return errorResponse(res, 'Correo electronico invalido.', 400);
-    }
-
-    if (typeof password !== 'string' || password.length < 1) {
-      return errorResponse(res, 'Contrasena requerida.', 400);
-    }
-
-    const user = await UsuarioModel.findByEmail(normalizedEmail);
-    if (!user) {
-      return errorResponse(res, 'Credenciales incorrectas.', 401);
-    }
-
-    if (!user.activo) {
-      return errorResponse(res, 'Cuenta desactivada. Contacta al administrador.', 403);
-    }
-
-    if (!user.password_hash) {
-      if (user.google_id || user.facebook_id) {
-        return errorResponse(
-          res,
-          'Cuenta registrada con Google o Facebook. Inicia sesion con ese proveedor o crea una contrasena.',
-          400
-        );
-      }
-
-      return errorResponse(res, 'No se puede iniciar sesion con contrasena en este momento.', 400);
-    }
-
-    if (!await verifyPassword(password, user.password_hash)) {
-      return errorResponse(res, 'Credenciales incorrectas.', 401);
-    }
-
-    await UsuarioModel.updateUltimoAcceso(user.id_usuario);
+    const user = await accesoLocal.autenticar(req.body);
 
     const authPayload = await buildAuthPayload(user, req);
 

@@ -1,0 +1,17 @@
+import fs from 'node:fs/promises';
+import { ReporteModel } from '../models/reporte.model.js';
+import { clasificarImagen,sugerirContenidoDesdeImagen } from '../services/clasificacion.service.js';
+import { createAnaliticaReportes } from '../modules/reportes-analitica/application/consultas.js';
+import { createAnaliticaReader } from '../modules/reportes-analitica/adapters/outbound/lector.js';
+import { casoHttp } from '../modules/comun/adapters/inbound/http-caso.js';
+export const analiticaReportes=createAnaliticaReportes({reader:createAnaliticaReader(ReporteModel),images:{classify:clasificarImagen,suggest:sugerirContenidoDesdeImagen},temporary:{remove:fs.unlink}});
+const input=req=>({filters:req.query??{},fields:req.body,file:req.file,files:[...(req.file?[req.file]:[]),...(Array.isArray(req.files)?req.files:[]),...(Array.isArray(req.files?.file)?req.files.file:[]),...(Array.isArray(req.files?.files)?req.files.files:[])]});
+export const getStats=casoHttp(analiticaReportes.getStats,input);
+export const getStatsByCategoria=casoHttp(analiticaReportes.getStatsByCategoria,input);
+export const getStatsTimeline=casoHttp(analiticaReportes.getStatsTimeline,input);
+export const getHeatmapPoints=casoHttp(analiticaReportes.getHeatmapPoints,input);
+export const getStatsIA=casoHttp(analiticaReportes.getStatsIA,input);
+export const getZonasRiesgo=casoHttp(analiticaReportes.getZonasRiesgo,input);
+export const getAlertasPredictivas=casoHttp(analiticaReportes.getAlertasPredictivas,input);
+export const sugerirContenidoReporte=casoHttp(analiticaReportes.sugerirContenidoReporte,input);
+export const analizarImagen=casoHttp(analiticaReportes.analizarImagen,input);

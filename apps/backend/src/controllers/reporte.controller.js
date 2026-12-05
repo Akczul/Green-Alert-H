@@ -1,113 +1,16 @@
+import {analiticaReportes} from '../bootstrap/analitica-reportes.js';
 export { createReporte } from '../bootstrap/reportes-creacion.js';
 
 export { getReportes, getMisReportes, getReporteById, getTrendingReportes } from '../bootstrap/reportes-lectura.js';
-import { ReporteModel } from "../models/reporte.model.js";
+
 import ExcelJS from 'exceljs';
-import fs from 'node:fs/promises';
-
-
-import { EntidadModel } from '../models/entidad.model.js';
-
-
-import { clasificarImagen, sugerirContenidoDesdeImagen } from '../services/clasificacion.service.js';
 
 import { errorResponse, successResponse } from '../utils/response.js';
 
-import { validateUploadedFilesContent } from '../../middlewares/upload.middleware.js';
-
-const getEntidadIdFromUser = (user) => Number(user?.id_entidad ?? user?.entidad_id);
-
-const getEntidadActivaIdFromUser = async (user) => {
-  const idEntidad = getEntidadIdFromUser(user);
-  if (!idEntidad) return null;
-
-  const entidad = await EntidadModel.findActiveAllowedByIdOrCodigo({ id_entidad: idEntidad });
-  return entidad?.id_entidad ?? null;
-};
-
-const toCsvValue = (value) => {
-  if (value === null || value === undefined) return '';
-  const raw = String(value);
-  const escaped = raw.replace(/"/g, '""');
-  return /[",\n\r]/.test(raw) ? `"${escaped}"` : escaped;
-};
-
-const normalizeHasta = (value) => {
-  if (!value) return value;
-  return /^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value} 23:59:59` : value;
-};
-
-const parseAnalyticsLimit = (value, defaultValue = 12, maxValue = 60) => {
-  const parsed = parseInt(value, 10);
-  if (Number.isNaN(parsed)) return defaultValue;
-  return Math.max(1, Math.min(maxValue, parsed));
-};
-
-const getUploadedFiles = (req) => ([
-  ...(req.file ? [req.file] : []),
-  ...(Array.isArray(req.files) ? req.files : []),
-  ...(Array.isArray(req.files?.file) ? req.files.file : []),
-  ...(Array.isArray(req.files?.files) ? req.files.files : []),
-]);
-
-const validateReporteEvidenceFiles = (files) => {
-  if (files.length > 10) {
-    return 'Solo puedes adjuntar hasta 10 evidencias por reporte.';
-  }
-
-  const videoCount = files.filter((file) => file.mimetype?.startsWith('video/')).length;
-  if (videoCount > 1) {
-    return 'Solo puedes adjuntar un video por reporte.';
-  }
-
-  return validateUploadedFilesContent(files);
-};
-
-export const sugerirContenidoReporte = async (req, res, next) => {
-  try {
-    const files = getUploadedFiles(req);
-
-    if (files.length === 0) {
-      return errorResponse(res, 'Debes adjuntar al menos una imagen para generar la sugerencia.', 400);
-    }
-
-    const firstImage = files.find((file) => file.mimetype?.startsWith('image/'));
-    if (!firstImage) {
-      return errorResponse(res, 'La sugerencia solo acepta imagenes.', 400);
-    }
-
-    const contenido = await sugerirContenidoDesdeImagen(firstImage, req.body?.categoria || null);
-
-    return successResponse(
-      res,
-      contenido,
-      'Contenido sugerido correctamente.'
-    );
-  } catch (error) {
-    return next(error);
-  }
-};
-
 export const exportReportes = async (req, res, next) => {
   try {
-    const {
-      format,
-      tipo_contaminacion,
-      estado,
-      nivel_severidad,
-      municipio,
-      desde,
-      hasta,
-    } = req.query ?? {};
-
-    const reportes = await ReporteModel.findForExport({
-      tipo_contaminacion,
-      estado,
-      nivel_severidad,
-      municipio,
-      desde,
-      hasta: normalizeHasta(hasta),
-    });
+    const {format}=req.query ?? {};
+    const reportes=await analiticaReportes.paraExportacion(req.query);
 
     if (String(format).toLowerCase() === 'json') {
       return successResponse(
@@ -223,135 +126,8 @@ export const exportReportes = async (req, res, next) => {
   }
 };
 
-export const getStats = async (req, res, next) => {
-  try {
-    const stats = await ReporteModel.getStats();
-    return successResponse(res, { stats });
-  } catch (error) {
-    return next(error);
-  }
-};
-
-export const getStatsByCategoria = async (req, res, next) => {
-  try {
-    const data = await ReporteModel.getStatsByCategoria();
-    return successResponse(
-      res,
-      { data, total: data.length },
-      'Estadisticas por categoria obtenidas correctamente.'
-    );
-  } catch (error) {
-    return next(error);
-  }
-};
-
-export const getStatsTimeline = async (req, res, next) => {
-  try {
-    const bucket = String(req.query.bucket ?? 'week').toLowerCase();
-
-    if (!['week', 'month'].includes(bucket)) {
-      return errorResponse(res, 'El parametro bucket debe ser week o month.', 400);
-    }
-
-    const limit = parseAnalyticsLimit(req.query.limit);
-    const data = await ReporteModel.getStatsTimeline({ bucket, limit });
-
-    return successResponse(
-      res,
-      { data, bucket, limit, total: data.length },
-      'Timeline de reportes obtenido correctamente.'
-    );
-  } catch (error) {
-    return next(error);
-  }
-};
-
-export const getHeatmapPoints = async (req, res, next) => {
-  try {
-    const data = await ReporteModel.getHeatmapPoints();
-    return successResponse(
-      res,
-      { data, total: data.length },
-      'Puntos de heatmap obtenidos correctamente.'
-    );
-  } catch (error) {
-    return next(error);
-  }
-};
-
-export const getStatsIA = async (req, res, next) => {
-  try {
-    const data = await ReporteModel.getStatsIA({ dias: req.query?.dias });
-    return successResponse(
-      res,
-      { data },
-      'Estadisticas IA obtenidas correctamente.'
-    );
-  } catch (error) {
-    return next(error);
-  }
-};
-
-export const getZonasRiesgo = async (req, res, next) => {
-  try {
-    const zonas = await ReporteModel.getZonasRiesgo({
-      dias: req.query?.dias,
-      min_score: req.query?.min_score,
-    });
-
-    return successResponse(
-      res,
-      { zonas, total: zonas.length },
-      'Zonas de riesgo obtenidas correctamente.'
-    );
-  } catch (error) {
-    return next(error);
-  }
-};
-
-export const getAlertasPredictivas = async (req, res, next) => {
-  try {
-    const alertas = await ReporteModel.getAlertasPredictivas({
-      nivel_min: req.query?.nivel_min,
-      tipo: req.query?.tipo,
-      limite: req.query?.limite,
-      dias: req.query?.dias,
-      lat: req.query?.lat,
-      lng: req.query?.lng,
-      radio_km: req.query?.radio_km,
-    });
-
-    return successResponse(
-      res,
-      { alertas, total: alertas.length },
-      'Alertas predictivas obtenidas correctamente.'
-    );
-  } catch (error) {
-    return next(error);
-  }
-};
-
-export const analizarImagen = async (req, res, next) => {
-  try {
-    if (!req.file) {
-      return errorResponse(res, 'Imagen requerida.', 400);
-    }
-
-    const analysis = await clasificarImagen(req.file);
-    return successResponse(
-      res,
-      analysis,
-      'Imagen analizada correctamente.'
-    );
-  } catch (error) {
-    return next(error);
-  } finally {
-    if (req.file?.path) {
-      await fs.unlink(req.file.path).catch(() => {});
-    }
-  }
-};
-
 export { updateReporte } from '../bootstrap/moderacion.js';
 
 export { toggleLikeReporte, asignarEntidadReporte, deleteReporte, listEvidenciasReporte, addEvidenciaReporte, deleteEvidenciaReporte } from '../bootstrap/reportes-gestion.js';
+
+export {getStats,getStatsByCategoria,getStatsTimeline,getHeatmapPoints,getStatsIA,getZonasRiesgo,getAlertasPredictivas,sugerirContenidoReporte,analizarImagen} from '../bootstrap/analitica-reportes.js';
