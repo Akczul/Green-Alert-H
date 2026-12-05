@@ -345,7 +345,7 @@ export default function AdminUsuarios() {
     const nombre = `${modal.usuario.nombre} ${modal.usuario.apellido ?? ''}`.trim();
     if (modal.type === 'rol')     return `¿Cambiar el rol de ${nombre} a ${rolLabel[modal.nuevoRol]}?`;
     if (modal.type === 'estado')  return `¿${modal.usuario.activo ? 'Desactivar' : 'Activar'} la cuenta de ${nombre}?`;
-    if (modal.type === 'eliminar') return `¿Eliminar permanentemente la cuenta de ${nombre}? Esta acción no se puede deshacer.`;
+    if (modal.type === 'eliminar') return `¿Retirar la cuenta de ${nombre}? Se bloqueará su acceso y se conservará el historial para trazabilidad.`;
     return '';
   };
 

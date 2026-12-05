@@ -662,7 +662,7 @@ export default function Dashboard() {
                 <button
                   onClick={() => setActivityTab('reciente')}
                   className={`px-2.5 py-1 rounded-md transition-colors ${
-                    activityTab === 'reciente' ? 'bg-green-600 text-white' : 'text-gray-400 hover:text-gray-200'
+                    activityTab === 'reciente' ? 'bg-green-700 text-white' : 'text-gray-400 hover:text-gray-200'
                   }`}
                 >
                   Reciente
@@ -670,7 +670,7 @@ export default function Dashboard() {
                 <button
                   onClick={() => setActivityTab('tendencia')}
                   className={`flex items-center gap-1 px-2.5 py-1 rounded-md transition-colors ${
-                    activityTab === 'tendencia' ? 'bg-amber-500 text-white' : 'text-gray-400 hover:text-gray-200'
+                    activityTab === 'tendencia' ? 'bg-amber-500 text-gray-950' : 'text-gray-400 hover:text-gray-200'
                   }`}
                 >
                   <TrendingUp size={10} /> Tendencia
@@ -870,7 +870,7 @@ export default function Dashboard() {
                   onClick={() => setBucket('week')}
                   className={`px-3 py-1 rounded-md transition-colors ${
                     bucket === 'week'
-                      ? 'bg-green-600 text-white'
+                      ? 'bg-green-700 text-white'
                       : 'text-gray-400 hover:text-gray-200'
                   }`}
                 >
@@ -880,7 +880,7 @@ export default function Dashboard() {
                   onClick={() => setBucket('month')}
                   className={`px-3 py-1 rounded-md transition-colors ${
                     bucket === 'month'
-                      ? 'bg-green-600 text-white'
+                      ? 'bg-green-700 text-white'
                       : 'text-gray-400 hover:text-gray-200'
                   }`}
                 >
@@ -1081,7 +1081,7 @@ export default function Dashboard() {
                   onClick={() => setMapMode('cluster')}
                   className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-colors ${
                     mapMode === 'cluster'
-                      ? 'bg-green-600 text-white'
+                      ? 'bg-green-700 text-white'
                       : 'text-gray-400 hover:text-gray-200'
                   }`}
                   title="Ver markers agrupados"

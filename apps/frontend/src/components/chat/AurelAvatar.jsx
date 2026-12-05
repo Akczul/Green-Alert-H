@@ -44,6 +44,7 @@ export default function AurelAvatar({ size = 'sm', estado = 'optimo', showDot = 
       />
       {showDot && (
         <span
+          role="img"
           className={`absolute -right-1 top-1/2 -translate-y-1/2 ${dotSize} ${dotColor} rounded-full ring-2 ring-gray-900`}
           aria-label={`Estado ambiental: ${estado}`}
         />

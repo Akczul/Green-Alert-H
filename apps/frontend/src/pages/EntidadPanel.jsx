@@ -1,3 +1,4 @@
+import { useDialogFocus } from '../hooks/useDialogFocus';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -134,7 +135,7 @@ function Pagination({ page, pageSize, total, onPageChange, onPageSizeChange }) {
       </p>
       <div className="flex flex-wrap items-center gap-2">
         <select
-          value={pageSize}
+          aria-label="Reportes por página" value={pageSize}
           onChange={(event) => onPageSizeChange(Number(event.target.value))}
           className="h-9 rounded-lg border border-gray-700 bg-gray-950 px-2 text-xs text-gray-300 focus:border-green-500 focus:outline-none"
         >
@@ -228,7 +229,7 @@ function ReporteEntidadCard({ reporte, onOpen, onUpdateAtencion, updating }) {
               <Eye size={15} /> Ver detalle
             </button>
             <select
-              value={estadoAtencion}
+              aria-label="Estado de atención" value={estadoAtencion}
               disabled={updating === reporte.id_reporte}
               onChange={(event) => onUpdateAtencion(reporte, event.target.value)}
               className="h-10 rounded-lg border border-gray-700 bg-gray-950 px-3 text-sm text-gray-200 focus:border-green-500 focus:outline-none disabled:opacity-50"
@@ -250,6 +251,7 @@ function ReporteEntidadCard({ reporte, onOpen, onUpdateAtencion, updating }) {
 }
 
 function DetalleReporteModal({ detalle, loading, onClose }) {
+  const dialogRef = useDialogFocus({ open: Boolean(detalle || loading), onClose });
   if (!detalle && !loading) return null;
 
   const reporte = detalle?.reporte;
@@ -259,7 +261,7 @@ function DetalleReporteModal({ detalle, loading, onClose }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4" onClick={onClose}>
       <div
-        className="max-h-[88vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-gray-800 bg-gray-950 shadow-2xl"
+        ref={dialogRef} role="dialog" aria-modal="true" aria-label="Detalle del reporte asignado" tabIndex={-1} className="max-h-[88vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-gray-800 bg-gray-950 shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-gray-800 bg-gray-950/95 px-5 py-4 backdrop-blur">
@@ -267,13 +269,13 @@ function DetalleReporteModal({ detalle, loading, onClose }) {
             <p className="text-xs font-medium uppercase tracking-wide text-gray-500">Reporte asignado</p>
             <h2 className="text-sm font-semibold text-white">Detalle operativo</h2>
           </div>
-          <button type="button" onClick={onClose} className="rounded-lg p-2 text-gray-500 hover:bg-gray-900 hover:text-white">
+          <button type="button" aria-label="Cerrar detalle del reporte" onClick={onClose} className="rounded-lg p-2 text-gray-500 hover:bg-gray-900 hover:text-white">
             <X size={18} />
           </button>
         </div>
 
         {loading ? (
-          <div className="flex justify-center py-20">
+          <div role="status" aria-label="Cargando detalle del reporte" className="flex justify-center py-20">
             <Loader2 className="h-8 w-8 animate-spin text-green-500" />
           </div>
         ) : (
@@ -568,7 +570,7 @@ export default function EntidadPanel() {
             </div>
             <div className="grid gap-3 md:grid-cols-3">
               <select
-                value={filtros.prioridad}
+                aria-label="Prioridad institucional" value={filtros.prioridad}
                 onChange={(event) => resetPageAndSetFilters({ prioridad: event.target.value })}
                 className="h-10 rounded-lg border border-gray-700 bg-gray-900 px-3 text-sm text-gray-200 focus:border-green-500 focus:outline-none"
               >
@@ -578,7 +580,7 @@ export default function EntidadPanel() {
                 ))}
               </select>
               <select
-                value={filtros.estado_atencion}
+                aria-label="Estado de atención institucional" value={filtros.estado_atencion}
                 onChange={(event) => resetPageAndSetFilters({ estado_atencion: event.target.value })}
                 className="h-10 rounded-lg border border-gray-700 bg-gray-900 px-3 text-sm text-gray-200 focus:border-green-500 focus:outline-none"
               >
@@ -588,7 +590,7 @@ export default function EntidadPanel() {
                 ))}
               </select>
               <select
-                value={filtros.tipo_asignacion}
+                aria-label="Tipo de asignación" value={filtros.tipo_asignacion}
                 onChange={(event) => resetPageAndSetFilters({ tipo_asignacion: event.target.value })}
                 className="h-10 rounded-lg border border-gray-700 bg-gray-900 px-3 text-sm text-gray-200 focus:border-green-500 focus:outline-none"
               >
@@ -611,13 +613,13 @@ export default function EntidadPanel() {
           )}
 
           {loading ? (
-            <div className="flex min-h-80 items-center justify-center rounded-2xl border border-gray-800 bg-gray-950">
+            <div role="status" aria-label="Cargando reportes asignados" className="flex min-h-80 items-center justify-center rounded-2xl border border-gray-800 bg-gray-950">
               <Loader2 className="h-8 w-8 animate-spin text-green-500" />
             </div>
           ) : error ? (
-            <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-5 text-sm text-red-300">{error}</div>
+            <div role="alert" className="rounded-2xl border border-red-500/30 bg-red-500/10 p-5 text-sm text-red-300">{error}</div>
           ) : reportes.length === 0 ? (
-            <div className="rounded-2xl border border-gray-800 bg-gray-950 p-12 text-center">
+            <div role="status" className="rounded-2xl border border-gray-800 bg-gray-950 p-12 text-center">
               <CheckCircle2 className="mx-auto mb-4 h-11 w-11 text-gray-700" />
               <p className="font-semibold text-gray-300">Sin reportes en esta vista</p>
               <p className="mt-1 text-sm text-gray-500">Ajusta los filtros o actualiza el panel para revisar nuevas asignaciones.</p>

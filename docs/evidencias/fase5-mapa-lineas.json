@@ -1,0 +1,123 @@
+[
+  {
+    "title": "Foco y teclado de diálogos",
+    "file": "D:/Green Alerts/apps/frontend/src/hooks/useDialogFocus.js",
+    "function": "useDialogFocus",
+    "start": 4,
+    "end": 40,
+    "codeCommit": "2415a2ba2223b6eb51e413a7b7e06ea201b68ff7",
+    "fragment": "export function useDialogFocus({ open = true, onClose, blocked = false }) {\n  const ref = useRef(null);\n  const callbacks = useRef({ onClose, blocked });\n  useEffect(() => { callbacks.current = { onClose, blocked }; }, [onClose, blocked]);\n  useEffect(() => {\n    if (!open || !ref.current) return;\n    const dialog = ref.current, previous = document.activeElement;\n    const overflow = document.body.style.overflow;\n    document.body.style.overflow = 'hidden';",
+    "test": "apps/frontend/src/hooks/useDialogFocus.test.jsx",
+    "demo": "Abrir asignación, recorrer Tab/Shift+Tab, Escape y retorno al botón."
+  },
+  {
+    "title": "Moderación y diálogos",
+    "file": "D:/Green Alerts/apps/frontend/src/pages/Moderacion.jsx",
+    "function": "Moderacion",
+    "start": 283,
+    "end": 653,
+    "codeCommit": "2415a2ba2223b6eb51e413a7b7e06ea201b68ff7",
+    "fragment": "export default function Moderacion() {\n  const { showToast } = useToast();\n\n  const [reportes,       setReportes]       = useState([]);\n  const [loading,        setLoading]        = useState(true);\n  const [updating,       setUpdating]       = useState(null);\n  const [filtroEstado,   setFiltroEstado]   = useState('pendiente');\n  const [filtroTipo,     setFiltroTipo]     = useState('');\n  const [filtroSeveridad,setFiltroSeveridad]= useState('');",
+    "test": "scripts/verify-ux-roles.cjs",
+    "demo": "Filtrar, abrir asignación y cierre de estado; Escape conserva la vista."
+  },
+  {
+    "title": "Detalle institucional",
+    "file": "D:/Green Alerts/apps/frontend/src/pages/EntidadPanel.jsx",
+    "function": "DetalleReporteModal",
+    "start": 253,
+    "end": 336,
+    "codeCommit": "2415a2ba2223b6eb51e413a7b7e06ea201b68ff7",
+    "fragment": "function DetalleReporteModal({ detalle, loading, onClose }) {\n  const dialogRef = useDialogFocus({ open: Boolean(detalle || loading), onClose });\n  if (!detalle && !loading) return null;\n\n  const reporte = detalle?.reporte;\n  const evidencias = detalle?.evidencias ?? [];\n  const categoria = helpers.obtenerConfig(reporte?.tipo_contaminacion);\n\n  return (",
+    "test": "scripts/verify-ux-roles.cjs",
+    "demo": "Entidad: Ver detalle, recorrer controles y cerrar."
+  },
+  {
+    "title": "Contraseña visible con teclado",
+    "file": "D:/Green Alerts/apps/frontend/src/pages/Auth.jsx",
+    "function": "Auth",
+    "start": 125,
+    "end": 550,
+    "codeCommit": "2415a2ba2223b6eb51e413a7b7e06ea201b68ff7",
+    "fragment": "export default function Auth() {\n  const location = useLocation();\n  const navigate = useNavigate();\n  const { login, register } = useAuth();\n  const { showToast } = useToast();\n\n  // Estado de modo + dirección de la transición\n  const [mode, setMode] = useState(location.pathname === '/register' ? 'register' : 'login');\n  const [dir,  setDir]  = useState(1);",
+    "test": "apps/frontend/src/pages/Auth.test.jsx",
+    "demo": "Tab desde contraseña, Espacio para alternar visibilidad."
+  },
+  {
+    "title": "Código de correo adaptable y etiquetado",
+    "file": "D:/Green Alerts/apps/frontend/src/pages/VerificarEmail.jsx",
+    "function": "VerificarEmail",
+    "start": 12,
+    "end": 173,
+    "codeCommit": "2415a2ba2223b6eb51e413a7b7e06ea201b68ff7",
+    "fragment": "export default function VerificarEmail() {\n  const { user, refreshUser } = useAuth();\n  const { showToast } = useToast();\n  const navigate = useNavigate();\n\n  const [digits, setDigits] = useState(['', '', '', '', '', '']);\n  const [loading, setLoading] = useState(false);\n  // Empieza con cooldown activo porque el OTP ya fue enviado al registrarse\n  const [cooldown, setCooldown] = useState(COOLDOWN);",
+    "test": "apps/frontend/src/pages/VerificarEmail.test.jsx",
+    "demo": "320 px, seis etiquetas, avance, retroceso, pegado y error."
+  },
+  {
+    "title": "Chat con foco y anuncios",
+    "file": "D:/Green Alerts/apps/frontend/src/components/chat/ChatWidget.jsx",
+    "function": "ChatWidget",
+    "start": 36,
+    "end": 497,
+    "codeCommit": "2415a2ba2223b6eb51e413a7b7e06ea201b68ff7",
+    "fragment": "export default function ChatWidget() {\n  const [abierto, setAbierto]   = useState(false);\n  const dialogRef = useDialogFocus({ open: abierto, onClose: () => setAbierto(false) });\n  const [showTooltip, setShowTooltip] = useState(false);\n  const [view, setView]         = useState('chat'); // 'chat' | 'faq'\n  const [borrador, setBorrador] = useState('');\n  const [faqSearch, setFaqSearch] = useState('');\n  const [faqAbiertos, setFaqAbiertos] = useState({});\n  const { user } = useAuth();",
+    "test": "scripts/verify-ux-roles.cjs",
+    "demo": "Abrir chat, recorrer teclado, Escape y retorno al disparador."
+  },
+  {
+    "title": "Menús expandibles",
+    "file": "D:/Green Alerts/apps/frontend/src/components/Navbar.jsx",
+    "function": "Navbar",
+    "start": 35,
+    "end": 341,
+    "codeCommit": "2415a2ba2223b6eb51e413a7b7e06ea201b68ff7",
+    "fragment": "export default function Navbar() {\n  const [open, setOpen] = useState(false);\n  const [userMenuOpen, setUserMenuOpen] = useState(false);\n  const userToggleRef = useRef(null), mobileToggleRef = useRef(null);\n  useEffect(() => {\n    const close = event => { if (event.key !== 'Escape') return; if (userMenuOpen) { setUserMenuOpen(false); userToggleRef.current?.focus(); } else if (open) { setOpen(false); mobileToggleRef.current?.focus(); } };\n    document.addEventListener('keydown', close);\n    return () => document.removeEventListener('keydown', close);\n  }, [open, userMenuOpen]);",
+    "test": "scripts/verify-ux-roles.cjs",
+    "demo": "Abrir menú a 320 px, Escape y comprobar foco."
+  },
+  {
+    "title": "Objetivos táctiles nativos",
+    "file": "D:/Green Alerts/apps/mobile/src/ui.jsx",
+    "function": "Button",
+    "start": 57,
+    "end": 88,
+    "codeCommit": "2415a2ba2223b6eb51e413a7b7e06ea201b68ff7",
+    "fragment": "export function Button({ title, onPress, disabled, secondary = false }) {\n  return (\n    <Pressable\n      accessibilityRole=\"button\"\n      accessibilityLabel={title}\n      accessibilityState={{ disabled: !!disabled }}\n      disabled={disabled}\n      onPress={onPress}\n      style={({ pressed }) => ({",
+    "test": "tests/mobile-ux/roles.test.js",
+    "demo": "Mostrar mínimo 48 px y estado deshabilitado con nombre accesible."
+  },
+  {
+    "title": "Consulta y regreso nativos",
+    "file": "D:/Green Alerts/apps/mobile/src/ReportsScreen.jsx",
+    "function": "DetailScreen",
+    "start": 153,
+    "end": 240,
+    "codeCommit": "2415a2ba2223b6eb51e413a7b7e06ea201b68ff7",
+    "fragment": "export function DetailScreen({ client, id, onBack }) {\n  const [data, setData] = useState(null);\n  const [error, setError] = useState(\"\");\n  const [attempt, setAttempt] = useState(0);\n  useEffect(() => {\n    let alive = true;\n    client\n      .request(`/reportes/${id}`)\n      .then((d) => {",
+    "test": "tests/mobile-ux/roles.test.js",
+    "demo": "Lista → detalle → volver por cinco perfiles sintéticos."
+  },
+  {
+    "title": "Tarjetas accesibles por teclado",
+    "file": "D:/Green Alerts/apps/frontend/src/pages/Reports.jsx",
+    "function": "Reports",
+    "start": 184,
+    "end": 1021,
+    "codeCommit": "2415a2ba2223b6eb51e413a7b7e06ea201b68ff7",
+    "highlights": [
+      {
+        "start": 791,
+        "end": 793,
+        "fragment": "                        <Link to={`/reports/${r.id_reporte}`} onClick={event => event.stopPropagation()}>\n                          {r.titulo}\n                        </Link>"
+      },
+      {
+        "start": 897,
+        "end": 899,
+        "fragment": "                        <Link to={`/reports/${r.id_reporte}`} onClick={event => event.stopPropagation()}>\n                          {r.titulo}\n                        </Link>"
+      }
+    ],
+    "test": "GREENALERT_REPORT_KEYBOARD_ONLY=true node scripts/verify-a11y.cjs",
+    "demo": "Enter sobre el título en cuadrícula y lista; Enter en Volver a Reportes."
+  }
+]

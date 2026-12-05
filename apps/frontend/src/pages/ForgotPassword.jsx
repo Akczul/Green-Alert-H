@@ -102,7 +102,7 @@ export default function ForgotPassword() {
                   <div className="relative">
                     <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
                     <input
-                      id="forgot-email" type="email"
+                      id="forgot-email" type="email" aria-invalid={Boolean(error)} aria-describedby={error ? "forgot-error" : undefined}
                       value={email}
                       onChange={(e) => { setEmail(e.target.value); setError(''); }}
                       placeholder="tu@email.com"
@@ -112,7 +112,7 @@ export default function ForgotPassword() {
                         ${error ? 'border-red-500' : 'border-gray-700 focus:border-green-500'}`}
                     />
                   </div>
-                  {error && <p className="text-xs text-red-400 mt-1.5">{error}</p>}
+                  {error && <p id="forgot-error" role="alert" className="text-xs text-red-400 mt-1.5">{error}</p>}
                 </div>
 
                 <button
@@ -138,7 +138,7 @@ export default function ForgotPassword() {
               <div className="w-14 h-14 rounded-full bg-green-500/10 border border-green-500/30 flex items-center justify-center mx-auto mb-4">
                 <Mail className="w-7 h-7 text-green-400" />
               </div>
-              <h2 className="text-xl font-bold text-white mb-2">Revisa tu correo</h2>
+              <h2 role="status" className="text-xl font-bold text-white mb-2">Revisa tu correo</h2>
               <p className="text-sm text-gray-400 leading-relaxed mb-6">
                 Si existe una cuenta con ese correo, recibirás un enlace para restablecer tu contraseña en los próximos minutos.
               </p>

@@ -7,6 +7,7 @@ import { useLocation } from 'react-router-dom';
 import { useChatbot } from '../../hooks/useChatbot';
 import { useUbicacionUsuario } from '../../hooks/useUbicacionUsuario';
 import { useAuth } from '../../context/AuthContext';
+import { useDialogFocus } from '../../hooks/useDialogFocus';
 import ChatBubble from './ChatBubble';
 import AurelAvatar from './AurelAvatar';
 
@@ -34,6 +35,7 @@ const FAB_GLOW = {
 
 export default function ChatWidget() {
   const [abierto, setAbierto]   = useState(false);
+  const dialogRef = useDialogFocus({ open: abierto, onClose: () => setAbierto(false) });
   const [showTooltip, setShowTooltip] = useState(false);
   const [view, setView]         = useState('chat'); // 'chat' | 'faq'
   const [borrador, setBorrador] = useState('');
@@ -155,14 +157,14 @@ export default function ChatWidget() {
             animate={{ opacity: 1, y: 0,  scale: 1 }}
             exit={{    opacity: 0, y: 8,  scale: 0.95 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="fixed bottom-36 sm:bottom-40 right-4 sm:right-5 z-50 max-w-[200px] bg-gray-900 border border-gray-700 rounded-2xl rounded-br-sm p-4 shadow-xl"
+            className="pointer-events-none fixed bottom-36 sm:bottom-40 right-4 sm:right-5 z-50 max-w-[200px] bg-gray-900 border border-gray-700 rounded-2xl rounded-br-sm p-4 shadow-xl"
           >
             {/* Botón cerrar */}
             <button
               type="button"
-              aria-label="Cerrar"
+              aria-label="Cerrar bienvenida del asistente"
               onClick={dismissTooltip}
-              className="absolute top-2 right-2 text-gray-600 hover:text-gray-400 transition-colors"
+              className="pointer-events-auto absolute top-2 right-2 text-gray-600 hover:text-gray-400 transition-colors"
             >
               <X size={12} />
             </button>
@@ -197,7 +199,7 @@ export default function ChatWidget() {
                 <button
                   type="button"
                   onClick={() => { setAbierto(true); dismissTooltip(); }}
-                  className="mt-3 text-[12px] text-green-400 hover:text-green-300 font-semibold transition-colors flex items-center gap-1"
+                  className="pointer-events-auto mt-3 text-[12px] text-green-400 hover:text-green-300 font-semibold transition-colors flex items-center gap-1"
                 >
                   Pregúntame →
                 </button>
@@ -268,6 +270,9 @@ export default function ChatWidget() {
             transition={{ duration: 0.18, ease: 'easeOut' }}
             className="fixed z-40 flex flex-col overflow-hidden bg-gray-950 border border-gray-700/80 shadow-2xl inset-x-3 bottom-3 top-16 rounded-2xl sm:inset-x-auto sm:top-auto sm:bottom-20 sm:right-4 sm:w-[320px] sm:h-[min(460px,calc(100vh-7rem))] lg:right-5 lg:w-[340px] lg:h-[min(500px,calc(100vh-8rem))] sm:rounded-2xl"
             role="dialog"
+            ref={dialogRef}
+            tabIndex={-1}
+            aria-modal="true"
             aria-label="Chat con AUREL"
           >
             {/* ── Header ── */}
@@ -330,7 +335,7 @@ export default function ChatWidget() {
             {/* ── Vista Chat ── */}
             {view === 'chat' && (
               <>
-                <div ref={listaRef} className="flex-1 overflow-y-auto px-3 py-3 space-y-3 scrollbar-dark">
+                <div ref={listaRef} role="log" aria-label="Conversación con AUREL" aria-live="polite" className="flex-1 overflow-y-auto px-3 py-3 space-y-3 scrollbar-dark">
                   {mensajes.length === 0 && (
                     <div className="text-center py-2">
                       <div className="flex justify-center mb-2">
@@ -374,7 +379,7 @@ export default function ChatWidget() {
                   ))}
 
                   {loading && (
-                    <div className="flex items-center gap-2">
+                    <div role="status" className="flex items-center gap-2">
                       <AurelAvatar size="xs" estado={estadoAmbiental} />
                       <div className="px-3 py-2 rounded-2xl rounded-bl-sm bg-gray-800/90 border border-gray-700 text-gray-400 flex items-center gap-2">
                         <Loader2 size={13} className="animate-spin" />
@@ -385,7 +390,7 @@ export default function ChatWidget() {
                 </div>
 
                 {error && (
-                  <div className="px-3 py-1.5 text-[11px] text-red-300 bg-red-900/20 border-t border-red-900/40">
+                  <div role="alert" className="px-3 py-1.5 text-[11px] text-red-300 bg-red-900/20 border-t border-red-900/40">
                     {error}
                   </div>
                 )}
@@ -405,9 +410,10 @@ export default function ChatWidget() {
                     />
                     <button
                       type="button"
+                      aria-label="Enviar mensaje a AUREL"
                       onClick={() => submit()}
                       disabled={!borrador.trim() || loading}
-                      className="p-1.5 rounded-lg bg-green-600 hover:bg-green-500 disabled:opacity-40 disabled:cursor-not-allowed text-white transition-colors flex-shrink-0"
+                      className="p-1.5 rounded-lg bg-green-700 hover:bg-green-800 disabled:opacity-40 disabled:cursor-not-allowed text-white transition-colors flex-shrink-0"
                     >
                       <Send size={14} />
                     </button>

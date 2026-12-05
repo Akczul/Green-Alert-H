@@ -99,6 +99,15 @@ describe('Auth', () => {
     expect(screen.getByLabelText('Correo electrónico')).toHaveAttribute('type', 'email');
     expect(screen.getByLabelText('Contraseña')).toHaveAttribute('type', 'password');
   });
+  it.each(['/login', '/register'])('mantiene el control de visibilidad de contraseña en el teclado: %s', (path) => {
+    renderAuth(path);
+    const toggle = screen.getByRole('button', { name: 'Ver contraseña', exact: true });
+    expect(toggle.tabIndex).toBe(0);
+    expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(toggle);
+    expect(screen.getByRole('button', { name: 'Ocultar contraseña', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByLabelText(path === '/login' ? 'Contraseña' : 'Contraseña *')).toHaveAttribute('type', 'text');
+  });
   it('asocia todos los campos del registro a etiquetas accesibles', () => {
     renderAuth('/register');
     for (const label of ['Nombre *','Apellido *','Correo electrónico *','Contraseña *','Confirmar contraseña *']) expect(screen.getByLabelText(label)).toBeInTheDocument();

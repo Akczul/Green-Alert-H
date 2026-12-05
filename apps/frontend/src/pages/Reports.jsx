@@ -655,14 +655,14 @@ export default function Reports() {
 
       {/* ── SKELETON ── */}
       {loading && (
-        <div className={viewMode === 'grid' ? 'grid sm:grid-cols-2 lg:grid-cols-3 gap-4' : 'flex flex-col gap-3'}>
+        <div role="status" aria-label="Cargando reportes" className={viewMode === 'grid' ? 'grid sm:grid-cols-2 lg:grid-cols-3 gap-4' : 'flex flex-col gap-3'}>
           {Array.from({ length: 6 }).map((_, i) => <SkeletonCard key={i} list={viewMode === 'list'} />)}
         </div>
       )}
 
       {/* ── ERROR ── */}
       {error && !loading && (
-        <div className="card text-center py-12 text-red-400">
+        <div role="alert" className="card text-center py-12 text-red-400">
           <p>{error}</p>
         </div>
       )}
@@ -670,7 +670,7 @@ export default function Reports() {
       {/* ── EMPTY: sin datos ── */}
       {noData && (
         <motion.div
-          className="card text-center py-20"
+          role="status" className="card text-center py-20"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
@@ -689,7 +689,7 @@ export default function Reports() {
       {/* ── EMPTY: sin resultados con filtros ── */}
       {noResults && (
         <motion.div
-          className="card text-center py-16"
+          role="status" className="card text-center py-16"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
@@ -788,7 +788,9 @@ export default function Reports() {
 
                       {/* Título */}
                       <h3 className="font-semibold text-white group-hover:text-green-400 transition-colors leading-snug line-clamp-2">
-                        {r.titulo}
+                        <Link to={`/reports/${r.id_reporte}`} onClick={event => event.stopPropagation()}>
+                          {r.titulo}
+                        </Link>
                       </h3>
 
                       {/* Descripción */}
@@ -892,7 +894,9 @@ export default function Reports() {
                     {/* Columna 2 — Título + ubicación (crece) */}
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-semibold text-white group-hover:text-green-400 transition-colors truncate">
-                        {r.titulo}
+                        <Link to={`/reports/${r.id_reporte}`} onClick={event => event.stopPropagation()}>
+                          {r.titulo}
+                        </Link>
                       </p>
                       <div className="text-[11px] text-gray-500 flex items-center gap-1 mt-0.5">
                         <MapPin size={9} className="shrink-0" />

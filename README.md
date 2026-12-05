@@ -18,6 +18,7 @@ Plataforma ciudadana para registrar y consultar problemáticas ambientales. Inte
 - [Identificación de la versión H publicada](docs/VERSION-H.md).
 
 - [Respaldo y recuperación comprobada de los cinco motores](docs/respaldo-restauracion-cinco-motores.md).
+- [Fase 5: recorridos, accesibilidad web/móvil y aceptación física pendiente](docs/fase5-experiencia-accesibilidad.md).
 
 ## Organización
 
@@ -41,7 +42,7 @@ Continuación del 4 de diciembre: arquitectura principal separada en 17 módulos
 
 Contraseñas nuevas: mínimo 15, u 8 únicamente con MFA administrativo obligatorio verificado por el servidor. Las contraseñas existentes conservan validez.
 
-La matriz registra 196/226 aplicables completos (86,73 %) y 193/223 obligatorios (86,55 %). En esta fase se cerraron únicamente G03 y A01–A04; los demás estados se conservaron. Parciales/no verificados no reciben crédito. No equivale a una calificación docente.
+La matriz vigente registra 216/226 aplicables completos (95,58 %) y 213/223 obligatorios (95,52 %). La fase 5 acredita U16, U17, U18, U20, U24, U25, DOC40 y DOC41 con 71 pruebas React, 72 móviles y 110 estados de navegador (86 completos y 24 de regresión incremental). A18 conserva cumplimiento parcial por aceptación física/TalkBack pendiente. Parciales/no verificados no reciben crédito. No equivale a una calificación docente.
 
 ## Verificación local
 

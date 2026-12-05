@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+﻿import { useState, useRef, useEffect } from 'react';
 import { NavLink, Link, useNavigate, useLocation } from 'react-router-dom';
 import { UserCircle, Settings as SettingsIcon, ShieldCheck, Shield } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -35,6 +35,12 @@ function filterNavItems(items, user) {
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const userToggleRef = useRef(null), mobileToggleRef = useRef(null);
+  useEffect(() => {
+    const close = event => { if (event.key !== 'Escape') return; if (userMenuOpen) { setUserMenuOpen(false); userToggleRef.current?.focus(); } else if (open) { setOpen(false); mobileToggleRef.current?.focus(); } };
+    document.addEventListener('keydown', close);
+    return () => document.removeEventListener('keydown', close);
+  }, [open, userMenuOpen]);
   const { user, logout } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
@@ -147,7 +153,7 @@ export default function Navbar() {
               <div className="relative">
                 <button
                   onClick={() => setUserMenuOpen((v) => !v)}
-                  aria-label="Menú de usuario"
+                  ref={userToggleRef} aria-label="Menú de usuario"
                   aria-expanded={userMenuOpen}
                   aria-controls="ga-user-menu"
                   className="flex items-center gap-2 pl-3 pr-2 py-1.5 rounded-lg border border-gray-700 bg-gray-900 hover:border-gray-600 transition"
@@ -248,7 +254,7 @@ export default function Navbar() {
         <button
           className="md:hidden text-gray-400 hover:text-white"
           onClick={() => setOpen(!open)}
-          aria-label="Menú"
+          ref={mobileToggleRef} aria-label="Menú" aria-expanded={open} aria-controls="ga-mobile-navigation"
         >
           {open ? (
             <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -264,7 +270,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden border-t border-gray-800 bg-gray-950 px-4 py-4 flex flex-col gap-4">
+        <div id="ga-mobile-navigation" className="md:hidden border-t border-gray-800 bg-gray-950 px-4 py-4 flex flex-col gap-4">
           {visibleItems.map((item) =>
             item.hash ? (
               <a

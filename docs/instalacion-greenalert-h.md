@@ -34,7 +34,22 @@ Configurar Google/Microsoft/Firebase/Cloudinary/SMTP según [credenciales](crede
 
 `npm.cmd run test:cierre -- --plan` enumera el procedimiento local por backend, web, móvil y salud. Los pasos de integración requieren servicios y herramientas preparados; consultar [resultados comprobados](cierre-smtp-ml/04-verificacion.md). Benchmarks y aceptación SMTP se documentan por separado. No se ejecutan ni publican workflows automáticos.
 
-La recuperación SMTP fue aceptada personalmente en el equipo original. El modelo integrado usa Ridge con CV temporal paralela; la demostración es sintética. La APK nueva quedó pendiente tras interrumpirse Docker/WSL durante CMake; conservar la APK anterior como artefacto histórico. No declarar una nueva instalación física hasta completarla. No se debe repetir la compilación costosa antes de estabilizar Docker.
+La recuperación SMTP fue aceptada personalmente en el equipo original. El modelo integrado usa Ridge con CV temporal paralela; la demostración es sintética.
+
+## APK Android de evaluación vigente
+
+Descargar [GreenAlert H arm64](https://github.com/Akczul/Green-Alert-H/releases/download/h-evaluacion-20261203-f613ba91/GreenAlert-H-evaluacion-arm64.apk) desde la [versión de evaluación](https://github.com/Akczul/Green-Alert-H/releases/tag/h-evaluacion-20261203-f613ba91). La compilación posterior al incidente de CMake terminó correctamente. SHA-256:
+
+```text
+f613ba910d48f8043319b5842b7b7941568390acfeeb98e945f03eefa54b6574
+```
+
+Paquete `co.greenalert.mobile`, arquitectura `arm64-v8a`, firma debug: es una versión de evaluación, no una publicación de producción. En la fase 5 no cambiaron las fuentes móviles de producción; la procedencia y el hash se verificaron otra vez sin recompilar. Véase [la evidencia de fase 5](evidencias/fase5-ux.json).
+
+1. Comprobar el archivo descargado con `Get-FileHash .\GreenAlert-H-evaluacion-arm64.apk -Algorithm SHA256`.
+2. Instalarlo en un Android arm64 compatible, autorizando esta instalación local cuando Android lo solicite. No desactivar Play Protect ni otras protecciones.
+3. En la pantalla de configuración del servidor, indicar una API accesible desde el teléfono: `localhost` identifica el propio teléfono. La URL inicial `https://servidor.greenalert.example/api` es un ejemplo y debe sustituirse. Utilizar el servidor LAN preparado para la sustentación. El perfil de evaluación permite HTTP únicamente para laboratorio; HTTPS requiere un certificado confiable en el dispositivo.
+4. Realizar los [recorridos y la aceptación con TalkBack](fase5-experiencia-accesibilidad.md). La integridad de la APK y las pruebas de React Native no sustituyen esta aceptación física.
 
 ## Actualización de seguridad y permisos (fase 2)
 

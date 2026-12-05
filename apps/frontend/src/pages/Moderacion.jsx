@@ -1,3 +1,4 @@
+import { useDialogFocus } from '../hooks/useDialogFocus';
 import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -76,6 +77,7 @@ function ReporteCard({ reporte, onEstadoChange, onOpenAsignacion, updating }) {
   const [evidencias, setEv]   = useState(null);
   const [evLoading, setEvLoad]= useState(false);
   const [lightbox, setLightbox] = useState(null);
+  const lightboxRef = useDialogFocus({ open: Boolean(lightbox), onClose: () => setLightbox(null) });
 
   const accentColor = categoriaConfig?.color ?? '#6B7280';
 
@@ -112,7 +114,7 @@ function ReporteCard({ reporte, onEstadoChange, onOpenAsignacion, updating }) {
               <div className="flex items-center gap-2 mb-1.5 flex-wrap">
                 <span
                   className="badge border"
-                  style={{ background: `${accentColor}18`, color: accentColor, borderColor: `${accentColor}40` }}
+                  style={{ background: `${accentColor}18`, color: '#f3f4f6', borderColor: `${accentColor}40` }}
                 >
                   {categoriaConfig?.nombre ?? reporte.tipo_contaminacion}
                 </span>
@@ -251,11 +253,11 @@ function ReporteCard({ reporte, onEstadoChange, onOpenAsignacion, updating }) {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
-              className="relative max-w-2xl w-full"
+              ref={lightboxRef} role="dialog" aria-modal="true" aria-label="Evidencia ampliada" tabIndex={-1} className="relative max-w-2xl w-full"
               onClick={(e) => e.stopPropagation()}
             >
               <button
-                onClick={() => setLightbox(null)}
+                aria-label="Cerrar evidencia ampliada" onClick={() => setLightbox(null)}
                 className="absolute -top-3 -right-3 w-7 h-7 rounded-full bg-gray-800 border border-gray-600 flex items-center justify-center text-gray-300 hover:text-white hover:border-gray-400 transition-all z-10"
               >
                 <X size={14} />
@@ -390,6 +392,9 @@ export default function Moderacion() {
     }
   };
 
+  const assignmentRef = useDialogFocus({ open: Boolean(asignacionModal), onClose: () => setAsignacionModal(null), blocked: asignando });
+  const rejectionRef = useDialogFocus({ open: Boolean(rechazoModal), onClose: () => setRechazoModal(null), blocked: Boolean(updating) });
+
   return (
     <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-10 space-y-6">
 
@@ -426,6 +431,7 @@ export default function Moderacion() {
           {ESTADOS_VISIBLES.map((e) => (
             <button
               key={e.value}
+              aria-pressed={filtroEstado === e.value}
               onClick={() => setFiltroEstado(e.value)}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all border ${
                 filtroEstado === e.value
@@ -447,7 +453,7 @@ export default function Moderacion() {
             <Filter size={13} /> Filtrar:
           </div>
           <select
-            value={filtroTipo}
+            aria-label="Categoría de moderación" value={filtroTipo}
             onChange={(e) => setFiltroTipo(e.target.value)}
             className="bg-gray-800 border border-gray-700 text-gray-300 text-xs rounded-lg px-3 py-1.5 focus:outline-none focus:border-blue-500 transition-colors cursor-pointer"
           >
@@ -457,7 +463,7 @@ export default function Moderacion() {
             ))}
           </select>
           <select
-            value={filtroSeveridad}
+            aria-label="Severidad de moderación" value={filtroSeveridad}
             onChange={(e) => setFiltroSeveridad(e.target.value)}
             className="bg-gray-800 border border-gray-700 text-gray-300 text-xs rounded-lg px-3 py-1.5 focus:outline-none focus:border-blue-500 transition-colors cursor-pointer"
           >
@@ -479,11 +485,11 @@ export default function Moderacion() {
 
       {/* Lista de reportes */}
       {loading ? (
-        <div className="flex justify-center py-20">
+        <div role="status" aria-label="Cargando moderación" className="flex justify-center py-20">
           <Loader2 className="w-8 h-8 text-green-500 animate-spin" />
         </div>
       ) : reportes.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-24 gap-4">
+        <div role="status" className="flex flex-col items-center justify-center py-24 gap-4">
           <div className="relative">
             <div className="w-16 h-16 rounded-full bg-gray-800 border border-gray-700 flex items-center justify-center">
               <CheckCircle2 className="w-8 h-8 text-gray-600" />
@@ -520,7 +526,7 @@ export default function Moderacion() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-gray-900 border border-gray-700 rounded-xl p-6 max-w-md w-full shadow-2xl"
+              ref={assignmentRef} role="dialog" aria-modal="true" aria-label="Asignar entidad responsable" tabIndex={-1} className="bg-gray-900 border border-gray-700 rounded-xl p-6 max-w-md w-full shadow-2xl"
             >
               <div className="flex items-start gap-3 mb-4">
                 <Building2 className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
@@ -602,7 +608,7 @@ export default function Moderacion() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-gray-900 border border-gray-700 rounded-xl p-6 max-w-md w-full shadow-2xl"
+              ref={rejectionRef} role="dialog" aria-modal="true" aria-label="Cerrar cambio de estado" tabIndex={-1} className="bg-gray-900 border border-gray-700 rounded-xl p-6 max-w-md w-full shadow-2xl"
             >
               <div className="flex items-start gap-3 mb-4">
                 <MessageSquare className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
@@ -614,7 +620,7 @@ export default function Moderacion() {
                 </div>
               </div>
               <textarea
-                value={rechazoComent}
+                aria-label="Comentario obligatorio de cierre" value={rechazoComent}
                 onChange={(e) => setRechazoComent(e.target.value)}
                 placeholder={rechazoModal.nuevoEstado === 'resuelto'
                   ? 'Ej: La situacion fue atendida y se verifico el cierre del caso.'

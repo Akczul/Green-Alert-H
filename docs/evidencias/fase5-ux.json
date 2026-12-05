@@ -1,0 +1,1366 @@
+{
+  "verifiedAt": "2026-12-05T18:09:38.831Z",
+  "codeCommit": "2415a2ba2223b6eb51e413a7b7e06ea201b68ff7",
+  "web": {
+    "fullSuiteCodeCommit": "1568ef4317cc1f10a11c9f5ed0d9821e8a9018bd",
+    "base": "https://localhost:8443",
+    "fullStates": 86,
+    "incrementalReportKeyboardStates": 24,
+    "syntheticHttpOnly": true,
+    "externalTrafficBlocked": true,
+    "javascriptErrors": 0,
+    "axeViolations": 0,
+    "horizontalOverflow": 0,
+    "axeVersion": "4.14.1",
+    "ruleTags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21aa",
+      "wcag22aa"
+    ],
+    "full": [
+      {
+        "role": "publico",
+        "route": "/",
+        "name": "-",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "publico",
+        "route": "/login",
+        "name": "-login",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "publico",
+        "route": "/register",
+        "name": "-register",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "publico",
+        "route": "/forgot-password",
+        "name": "-forgot-password",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "publico",
+        "route": "/reports",
+        "name": "-reports",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "publico",
+        "route": "/reports",
+        "name": "vacio",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "publico",
+        "route": "/reports",
+        "name": "error",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "publico",
+        "route": "/reports",
+        "name": "adaptable-390",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "publico",
+        "route": "/reports",
+        "name": "adaptable-320",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "publico",
+        "route": "/verificar-email",
+        "name": "registro-verificacion",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "publico",
+        "route": "/verificar-email",
+        "name": "verificacion-390",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "publico",
+        "route": "/verificar-email",
+        "name": "verificacion-320",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "publico",
+        "route": "/register",
+        "name": "registro-320",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "publico",
+        "route": "/login",
+        "name": "acceso-320",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "ciudadano",
+        "route": "/dashboard",
+        "name": "-dashboard",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "ciudadano",
+        "route": "/reports",
+        "name": "-reports",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "ciudadano",
+        "route": "/reports/19",
+        "name": "-reports-19",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "ciudadano",
+        "route": "/profile",
+        "name": "-profile",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "ciudadano",
+        "route": "/settings",
+        "name": "-settings",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "ciudadano",
+        "route": "/reports/new",
+        "name": "crear-detalle",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "ciudadano",
+        "route": "/reports/new",
+        "name": "crear-ubicacion",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "ciudadano",
+        "route": "/reports/new",
+        "name": "crear-confirmacion",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "ciudadano",
+        "route": "/reports",
+        "name": "vacio",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "ciudadano",
+        "route": "/reports",
+        "name": "error",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "ciudadano",
+        "route": "/reports",
+        "name": "adaptable-390",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "ciudadano",
+        "route": "/reports",
+        "name": "adaptable-320",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "ciudadano",
+        "route": "/reports",
+        "name": "chat-320",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "ciudadano",
+        "route": "/reports#contenido-principal",
+        "name": "dialogo-chat",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "moderador",
+        "route": "/dashboard",
+        "name": "-dashboard",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "moderador",
+        "route": "/reports",
+        "name": "-reports",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "moderador",
+        "route": "/reports/19",
+        "name": "-reports-19",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "moderador",
+        "route": "/profile",
+        "name": "-profile",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "moderador",
+        "route": "/settings",
+        "name": "-settings",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "moderador",
+        "route": "/moderacion",
+        "name": "-moderacion",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "moderador",
+        "route": "/moderacion",
+        "name": "dialogo-asignacion",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "moderador",
+        "route": "/moderacion",
+        "name": "dialogo-cierre",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "moderador",
+        "route": "/reports",
+        "name": "vacio",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "moderador",
+        "route": "/reports",
+        "name": "error",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "moderador",
+        "route": "/reports",
+        "name": "adaptable-390",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "moderador",
+        "route": "/reports",
+        "name": "adaptable-320",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "moderador",
+        "route": "/reports#contenido-principal",
+        "name": "dialogo-chat",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "entidad",
+        "route": "/entidad",
+        "name": "-dashboard",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "entidad",
+        "route": "/reports",
+        "name": "-reports",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "entidad",
+        "route": "/reports/19",
+        "name": "-reports-19",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "entidad",
+        "route": "/profile",
+        "name": "-profile",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "entidad",
+        "route": "/settings",
+        "name": "-settings",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "entidad",
+        "route": "/entidad",
+        "name": "-entidad",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "entidad",
+        "route": "/entidad",
+        "name": "dialogo-entidad",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "entidad",
+        "route": "/reports",
+        "name": "vacio",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "entidad",
+        "route": "/reports",
+        "name": "error",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "entidad",
+        "route": "/entidad",
+        "name": "adaptable-390",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "entidad",
+        "route": "/entidad",
+        "name": "adaptable-320",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "entidad",
+        "route": "/reports#contenido-principal",
+        "name": "dialogo-chat",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "admin",
+        "route": "/dashboard",
+        "name": "-dashboard",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "admin",
+        "route": "/reports",
+        "name": "-reports",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "admin",
+        "route": "/reports/19",
+        "name": "-reports-19",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "admin",
+        "route": "/profile",
+        "name": "-profile",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "admin",
+        "route": "/settings",
+        "name": "-settings",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "admin",
+        "route": "/moderacion",
+        "name": "-moderacion",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "admin",
+        "route": "/admin",
+        "name": "-admin",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "admin",
+        "route": "/admin/usuarios",
+        "name": "-admin-usuarios",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "admin",
+        "route": "/moderacion",
+        "name": "dialogo-asignacion",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "admin",
+        "route": "/moderacion",
+        "name": "dialogo-cierre",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "admin",
+        "route": "/reports",
+        "name": "vacio",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "admin",
+        "route": "/reports",
+        "name": "error",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "admin",
+        "route": "/reports",
+        "name": "adaptable-390",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "admin",
+        "route": "/reports",
+        "name": "adaptable-320",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "admin",
+        "route": "/reports#contenido-principal",
+        "name": "dialogo-chat",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "admin",
+        "route": "/login",
+        "name": "acceso-mfa-progresivo",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "superadmin",
+        "route": "/dashboard",
+        "name": "-dashboard",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "superadmin",
+        "route": "/reports",
+        "name": "-reports",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "superadmin",
+        "route": "/reports/19",
+        "name": "-reports-19",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "superadmin",
+        "route": "/profile",
+        "name": "-profile",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "superadmin",
+        "route": "/settings",
+        "name": "-settings",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "superadmin",
+        "route": "/moderacion",
+        "name": "-moderacion",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "superadmin",
+        "route": "/admin",
+        "name": "-admin",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "superadmin",
+        "route": "/admin/usuarios",
+        "name": "-admin-usuarios",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "superadmin",
+        "route": "/moderacion",
+        "name": "dialogo-asignacion",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "superadmin",
+        "route": "/moderacion",
+        "name": "dialogo-cierre",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "superadmin",
+        "route": "/admin/usuarios",
+        "name": "dialogo-usuario",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "superadmin",
+        "route": "/reports",
+        "name": "vacio",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "superadmin",
+        "route": "/reports",
+        "name": "error",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "superadmin",
+        "route": "/reports",
+        "name": "adaptable-390",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "superadmin",
+        "route": "/reports",
+        "name": "adaptable-320",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "superadmin",
+        "route": "/reports#contenido-principal",
+        "name": "dialogo-chat",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "superadmin",
+        "route": "/login",
+        "name": "acceso-mfa-progresivo",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      }
+    ],
+    "keyboard": [
+      {
+        "role": "publico",
+        "route": "/reports",
+        "name": "teclado-grid",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "publico",
+        "route": "/reports",
+        "name": "teclado-lista",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "publico",
+        "route": "/reports",
+        "name": "teclado-lista-390",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "publico",
+        "route": "/reports",
+        "name": "teclado-lista-320",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "ciudadano",
+        "route": "/reports",
+        "name": "teclado-grid",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "ciudadano",
+        "route": "/reports",
+        "name": "teclado-lista",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "ciudadano",
+        "route": "/reports",
+        "name": "teclado-lista-390",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "ciudadano",
+        "route": "/reports",
+        "name": "teclado-lista-320",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "moderador",
+        "route": "/reports",
+        "name": "teclado-grid",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "moderador",
+        "route": "/reports",
+        "name": "teclado-lista",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "moderador",
+        "route": "/reports",
+        "name": "teclado-lista-390",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "moderador",
+        "route": "/reports",
+        "name": "teclado-lista-320",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "entidad",
+        "route": "/reports",
+        "name": "teclado-grid",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "entidad",
+        "route": "/reports",
+        "name": "teclado-lista",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "entidad",
+        "route": "/reports",
+        "name": "teclado-lista-390",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "entidad",
+        "route": "/reports",
+        "name": "teclado-lista-320",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "admin",
+        "route": "/reports",
+        "name": "teclado-grid",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "admin",
+        "route": "/reports",
+        "name": "teclado-lista",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "admin",
+        "route": "/reports",
+        "name": "teclado-lista-390",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "admin",
+        "route": "/reports",
+        "name": "teclado-lista-320",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "superadmin",
+        "route": "/reports",
+        "name": "teclado-grid",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "superadmin",
+        "route": "/reports",
+        "name": "teclado-lista",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "superadmin",
+        "route": "/reports",
+        "name": "teclado-lista-390",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      },
+      {
+        "role": "superadmin",
+        "route": "/reports",
+        "name": "teclado-lista-320",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ],
+        "overflow": false
+      }
+    ]
+  },
+  "tests": {
+    "react": 71,
+    "reactSuites": 16,
+    "mobileExisting": 64,
+    "mobileAdditional": 8,
+    "mobileTypecheck": true,
+    "frontendLintWarnings": 0
+  },
+  "runs": [
+    {
+      "name": "fase5-react-definitivo",
+      "command": "cmd",
+      "args": [
+        "/d",
+        "/c",
+        "npm",
+        "--prefix",
+        "apps/frontend",
+        "test",
+        "--",
+        "--run"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 27080,
+      "finishedAt": "2026-12-05T17:50:37.932Z"
+    },
+    {
+      "name": "fase5-lint-teclado",
+      "command": "cmd",
+      "args": [
+        "/d",
+        "/c",
+        "npm",
+        "--prefix",
+        "apps/frontend",
+        "run",
+        "lint"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 18732,
+      "finishedAt": "2026-12-05T18:00:54.363Z"
+    },
+    {
+      "name": "fase5-mobile",
+      "command": "cmd",
+      "args": [
+        "/d",
+        "/c",
+        "npm",
+        "--prefix",
+        "apps/mobile",
+        "test"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 34111,
+      "finishedAt": "2026-12-05T13:32:17.483Z"
+    },
+    {
+      "name": "fase5-mobile-recorridos",
+      "command": "node",
+      "args": [
+        "apps/mobile/node_modules/jest/bin/jest.js",
+        "--config",
+        "scripts/mobile-ux.jest.cjs",
+        "--runInBand"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 6173,
+      "finishedAt": "2026-12-05T17:52:27.688Z"
+    },
+    {
+      "name": "fase5-mobile-types",
+      "command": "cmd",
+      "args": [
+        "/d",
+        "/c",
+        "npm",
+        "--prefix",
+        "apps/mobile",
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 6383,
+      "finishedAt": "2026-12-05T13:40:15.970Z"
+    },
+    {
+      "name": "fase5-browser-desplegado",
+      "command": "node",
+      "args": [
+        "scripts/verify-a11y.cjs"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 266672,
+      "finishedAt": "2026-12-05T17:59:12.051Z"
+    },
+    {
+      "name": "fase5-browser-teclado",
+      "command": "node",
+      "args": [
+        "scripts/verify-a11y.cjs"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 72143,
+      "finishedAt": "2026-12-05T18:09:05.408Z"
+    },
+    {
+      "name": "fase5-despliegue-teclado",
+      "command": "docker",
+      "args": [
+        "compose",
+        "-p",
+        "ga-android-20261125223033",
+        "--env-file",
+        ".env.integracion",
+        "-f",
+        "compose.datos.yml",
+        "-f",
+        "compose.apps.yml",
+        "-f",
+        "D:\\SUSTENTACION-GREENALERT\\build\\mobile.override.yml",
+        "up",
+        "-d",
+        "--no-deps",
+        "--no-build",
+        "--pull",
+        "never",
+        "--wait",
+        "--wait-timeout",
+        "120",
+        "frontend"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 8803,
+      "finishedAt": "2026-12-05T18:00:51.832Z"
+    },
+    {
+      "name": "fase5-salud-final",
+      "command": "node",
+      "args": [
+        "scripts/verificar-salud.mjs"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 560,
+      "finishedAt": "2026-12-05T18:08:03.653Z"
+    }
+  ],
+  "apk": {
+    "sha256": "f613ba910d48f8043319b5842b7b7941568390acfeeb98e945f03eefa54b6574",
+    "bytes": 31509135,
+    "mobileSourceTree": "fccdac982deb5c5591e4959ef6d85471822390a7",
+    "buildSourceCommit": "48c7219164414e3c827412466e0083c7b20d8899",
+    "signing": "debug (solo evaluación; no es distribución de producción)",
+    "certificateSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+    "release": "https://github.com/Akczul/Green-Alert-H/releases/tag/h-evaluacion-20261203-f613ba91",
+    "recompiled": false,
+    "productionSourcesUnchanged": true,
+    "physicalAcceptance": false
+  },
+  "health": {
+    "persistentServices": 14,
+    "services": [
+      {
+        "service": "analytics",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "backend-prod",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "broker",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "cassandra",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "coordinator",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "events",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "frontend",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "historical",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "metadata",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "middlemanager",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "mongo",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "mysql",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "redis",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "zookeeper",
+        "state": "running",
+        "health": "healthy"
+      }
+    ]
+  },
+  "limits": [
+    "Pruebas de interfaz con API simulada; no nueva aceptación de proveedores ni prueba de autorización del backend.",
+    "Comprobación completa en el primer commit de código y regresión incremental de tarjetas sobre el último; no se repitieron suites ajenas.",
+    "React Native y contraste automatizados; falta instalación física, TalkBack, cámara/GPS y aceptación táctil.",
+    "Cero infracciones axe en estos estados no certifica conformidad integral WCAG 2.2 AA."
+  ]
+}

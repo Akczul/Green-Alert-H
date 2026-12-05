@@ -1,3 +1,4 @@
+if(process.env.GREENALERT_ALLOW_SYNTHETIC_PERSISTENCE !== 'true'){require('./verify-ux-roles.cjs');}else{
 // Recorridos reales con navegador aislado y axe. Solo admite el servidor local.
 const { chromium } = require(process.env.ARTIFACT_NODE_MODULES + '/playwright');
 const fs = require('node:fs/promises');
@@ -58,7 +59,7 @@ if (!output || !process.env.GREENALERT_AXE_PATH) throw new Error('Configurar rut
     await inspect(null, 'crear-ubicacion');
     for (const [name, value] of [['Dirección o lugar de referencia', 'Laboratorio sintético'], ['Municipio', 'Mocoa'], ['Departamento', 'Putumayo']]) await page.getByRole('textbox', { name, exact: true }).fill(value);
     await page.getByRole('spinbutton', { name: 'Latitud', exact: true }).fill('1.15');
-+    await page.getByRole('spinbutton', { name: 'Longitud', exact: true }).fill('-76.65');
+    await page.getByRole('spinbutton', { name: 'Longitud', exact: true }).fill('-76.65');
     await page.getByRole('button', { name: /Siguiente/ }).click();
     await page.locator('input[type=file]').last().setInputFiles(path.join(__dirname, '../apps/mobile/assets/logo.png'));
     await inspect(null, 'crear-confirmacion');
@@ -91,3 +92,5 @@ if (!output || !process.env.GREENALERT_AXE_PATH) throw new Error('Configurar rut
     await browser.close();
   }
 })().catch(e => { console.error(e.message); process.exitCode = 1; });
+
+}

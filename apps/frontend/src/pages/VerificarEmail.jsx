@@ -104,7 +104,7 @@ export default function VerificarEmail() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: 'easeOut' }}
       >
-        <div className="bg-gray-900 border border-gray-800 rounded-2xl p-8 sm:p-10 flex flex-col items-center gap-6 text-center">
+        <div className="bg-gray-900 border border-gray-800 rounded-2xl p-5 sm:p-10 flex flex-col items-center gap-6 text-center">
 
           <div className="w-14 h-14 rounded-2xl bg-green-500/10 border border-green-500/25 flex items-center justify-center">
             <Mail className="w-7 h-7 text-green-400" />
@@ -119,25 +119,28 @@ export default function VerificarEmail() {
           </div>
 
           {/* 6 inputs individuales */}
-          <div className="flex gap-3">
+          <div role="group" aria-label="Código de verificación" className="grid grid-cols-6 gap-2 sm:gap-3 w-full">
             {digits.map((d, i) => (
               <input
                 key={i}
                 ref={el => { inputs.current[i] = el; }}
                 type="text"
+                aria-label={`Dígito ${i + 1} de 6 del código de verificación`}
+                aria-invalid={Boolean(error)}
+                aria-describedby={error ? 'verification-error' : undefined}
                 inputMode="numeric"
                 maxLength={1}
                 value={d}
                 onChange={e => handleChange(i, e.target.value)}
                 onKeyDown={e => handleKeyDown(i, e)}
                 onPaste={handlePaste}
-                className="w-12 h-14 text-center text-2xl font-bold bg-gray-800 border border-gray-700 rounded-xl text-white focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500 transition-colors"
+                className="w-full min-w-0 h-14 text-center text-2xl font-bold bg-gray-800 border border-gray-700 rounded-xl text-white focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500 transition-colors"
               />
             ))}
           </div>
 
           {error && (
-            <p className="text-red-400 text-sm -mt-2">{error}</p>
+            <p id="verification-error" role="alert" className="text-red-400 text-sm -mt-2">{error}</p>
           )}
 
           <button

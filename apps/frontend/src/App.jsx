@@ -47,7 +47,7 @@ function FCMController() {
 
 function RouteLoading() {
   return (
-    <div className="min-h-screen bg-gray-950 flex items-center justify-center text-gray-300">
+    <div role="status" aria-live="polite" className="min-h-screen bg-gray-950 flex items-center justify-center text-gray-300">
       <div className="flex items-center gap-3">
         <span className="h-3 w-3 rounded-full bg-green-400 animate-pulse" />
         <span>Cargando...</span>
