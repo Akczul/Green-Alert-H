@@ -1,6 +1,6 @@
 # Fase 2: seguridad, permisos y concurrencia
 
-Verificación del 5 de diciembre de 2026. Alcance: S07, S24, S30, S35 y D38. Fuentes de implementación: commit local `47b33411a391e5a665da11736d6f9ee1d757e6be`, publicado como `b3e8be519e8e6d94b9ce9dd1870079bf1ce6dfed`. El mapa de funciones, líneas y resultados está en [la evidencia verificable](evidencias/fase2-seguridad-concurrencia.json). Las líneas corresponden a ese commit, no a futuras modificaciones.
+Verificación del 5 de diciembre de 2026. Alcance: S07, S24, S30, S35 y D38. Fuentes de implementación: commit local `e06a8ccbc45a863e9f5a3b81410afd764b4bdecc`, publicado como `8ccb98c8128c6e3ce40f44167443d504a50666aa`. El mapa de funciones, líneas y resultados está en [la evidencia verificable](evidencias/fase2-seguridad-concurrencia.json). Las líneas corresponden a ese commit, no a futuras modificaciones.
 
 ## Cambios y garantías
 
@@ -52,7 +52,7 @@ Una espera máxima de recepción HTTP no equivale a un timeout del cálculo. Las
 
 ## Resultados y repetición
 
-- Backend: **864/864**; incluye guardas arquitectónicas, 98 pruebas por ruta/método y escenarios de propiedad/ámbito.
+- Backend: **864/864** en la revisión inicial y **66/66** focalizadas tras el rechazo adicional de claves heredadas del prototipo; incluye guardas arquitectónicas, 98 pruebas por ruta/método y escenarios de propiedad/ámbito.
 - Seguridad Express/MySQL aislados: **32/32** comprobaciones, con **64** rechazos anónimos y **98** rechazos por rol dentro de la matriz HTTP real.
 - FastAPI: **10/10** específicas; Spring Boot: **15/15**, incluido timeout real del lote, autenticación interna y separación del token de reconciliación.
 - React: **6/6** específicas y lint sin warnings. OpenAPI: **98/98** operaciones; **71/71** contratos históricos de respuestas.

@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-05T05:35:27.307Z",
-  "codeCommit": "47b33411a391e5a665da11736d6f9ee1d757e6be",
-  "publishedCodeCommit": "b3e8be519e8e6d94b9ce9dd1870079bf1ce6dfed",
+  "verifiedAt": "2026-12-05T05:41:05.862Z",
+  "codeCommit": "e06a8ccbc45a863e9f5a3b81410afd764b4bdecc",
+  "publishedCodeCommit": "8ccb98c8128c6e3ce40f44167443d504a50666aa",
   "criteriaClosed": [
     "S07",
     "S24",
@@ -81,6 +81,30 @@
       "exitCode": 0,
       "finishedAt": "2026-12-05T05:32:46.110Z",
       "durationMs": 773
+    },
+    {
+      "name": "fase2-parametros-whitelist",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T05:39:01.974Z",
+      "durationMs": 2218
+    },
+    {
+      "name": "fase2-whitelist-image",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T05:39:07.471Z",
+      "durationMs": 4360
+    },
+    {
+      "name": "fase2-whitelist-deploy",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T05:40:15.545Z",
+      "durationMs": 21456
+    },
+    {
+      "name": "fase2-salud-definitiva",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T05:41:05.323Z",
+      "durationMs": 693
     }
   ],
   "health": {
@@ -177,9 +201,9 @@
   "backendFilesCompared": 17,
   "allDeployedSourcesMatch": true,
   "publicHistoryScan": {
-    "checkedAt": "2026-12-05T05:30:33.547Z",
-    "commits": 10,
-    "uniqueBlobs": 942,
+    "checkedAt": "2026-12-05T05:39:49.372Z",
+    "commits": 12,
+    "uniqueBlobs": 955,
     "findings": 0,
     "scope": "Valores privados configurados, PEM y correos privados conocidos; no certifica toda clase posible de dato personal"
   },
@@ -290,5 +314,12 @@
     "localBlocked": false,
     "composedPolicyRejected": true,
     "noAccountCreated": true
-  }
+  },
+  "fullBackendSuiteSourceCommit": "47b33411a391e5a665da11736d6f9ee1d757e6be",
+  "focusedRegressionAfterFinalHardening": {
+    "sourceCommit": "e06a8ccbc45a863e9f5a3b81410afd764b4bdecc",
+    "passed": 66,
+    "scope": "Misma suite focalizada con rechazo explícito de claves constructor y __proto__"
+  },
+  "finalHardeningDeployedFilesCompared": 7
 }
