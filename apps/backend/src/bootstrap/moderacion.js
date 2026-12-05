@@ -2,7 +2,7 @@ import { ReporteModel } from '../models/reporte.model.js';
 import { EntidadModel } from '../models/entidad.model.js';
 import { ReporteEntidadModel } from '../models/reporte-entidad.model.js';
 import { invalidatePrediccionCache } from '../services/prediccion.service.js';
-import { crearNotificacion } from '../controllers/notificacion.controller.js';
+import { crearNotificacion } from './notificaciones.js';
 import { successResponse, errorResponse } from '../utils/response.js';
 import { createPuertosModeracion } from '../modules/moderacion/adapters/outbound/puentes.js';
 import { createActualizarReporte } from '../modules/moderacion/application/actualizar-reporte.js';

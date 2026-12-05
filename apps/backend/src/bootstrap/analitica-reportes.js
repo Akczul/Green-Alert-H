@@ -4,7 +4,10 @@ import { clasificarImagen,sugerirContenidoDesdeImagen } from '../services/clasif
 import { createAnaliticaReportes } from '../modules/reportes-analitica/application/consultas.js';
 import { createAnaliticaReader } from '../modules/reportes-analitica/adapters/outbound/lector.js';
 import { casoHttp } from '../modules/comun/adapters/inbound/http-caso.js';
+import {createXlsxReportes} from '../modules/reportes-analitica/adapters/outbound/xlsx-reportes.js';
+import {createExportReportesHttp} from '../modules/reportes-analitica/adapters/inbound/http-export.js';
 export const analiticaReportes=createAnaliticaReportes({reader:createAnaliticaReader(ReporteModel),images:{classify:clasificarImagen,suggest:sugerirContenidoDesdeImagen},temporary:{remove:fs.unlink}});
+export const exportReportes=createExportReportesHttp({consultas:analiticaReportes,formatter:createXlsxReportes()});
 const input=req=>({filters:req.query??{},fields:req.body,file:req.file,files:[...(req.file?[req.file]:[]),...(Array.isArray(req.files)?req.files:[]),...(Array.isArray(req.files?.file)?req.files.file:[]),...(Array.isArray(req.files?.files)?req.files.files:[])]});
 export const getStats=casoHttp(analiticaReportes.getStats,input);
 export const getStatsByCategoria=casoHttp(analiticaReportes.getStatsByCategoria,input);

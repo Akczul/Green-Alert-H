@@ -5,6 +5,10 @@ import { createSnapshots } from '../modules/integracion/adapters/outbound/mysql-
 import { createInternalClient } from '../modules/integracion/adapters/outbound/http-clients.js';
 import { createOutbox } from '../modules/integracion/adapters/outbound/outbox.js';
 import { createMachineLearning } from '../modules/integracion/application/machine-learning.js';
+import {createConsultasIntegracion} from '../modules/integracion/application/consultas-http.js';
+import {createIntegracionHttp} from '../modules/integracion/adapters/inbound/http-integracion.js';
+import {actoresAdministrativos} from './administracion.js';
+import {prediccionCache} from './zonas-riesgo.js';
 
 const disabled = async () => { throw Object.assign(new Error('Integración no configurada.'), { statusCode: 503 }); };
 const analyticsHttp = process.env.ANALYTICS_URL ? createInternalClient({
@@ -27,6 +31,7 @@ export async function reconcile(day) {
   return eventsHttp.request(`/api/v1/reconciliation/${day}`, { body: {},
     credential: process.env.EVENTS_RECONCILE_TOKEN, timeout: 240000 });
 }
+export const integracionHttp=createIntegracionHttp({operaciones,machineLearning,consultas:createConsultasIntegracion({operaciones,actores:actoresAdministrativos,maintenance:{reenviar:()=>outbox.drain(),reconciliar:reconcile,metricas:()=>prediccionCache.metrics?.()??{mode:'memory'}},clock:{now:()=>Date.now()}})});
 export function startOutbox() {
   if (!eventsHttp) return;
   let running = false;

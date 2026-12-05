@@ -1,0 +1,16 @@
+{
+ "controllers": {
+  "admin.controller.js": ["administracion"],
+  "auth.controller.js": ["identidad", "identidad-federada"],
+  "categoria-riesgo.controller.js": ["catalogo"],
+  "chatbot.controller.js": ["chatbot"],
+  "entidad.controller.js": ["atencion"],
+  "health.controller.js": ["operacion"],
+  "notificacion.controller.js": ["notificaciones"],
+  "prediccion.controller.js": ["zonas-riesgo", "alertas"],
+  "reporte.controller.js": ["reportes-creacion", "reportes-lectura", "reportes-gestion", "reportes-analitica", "moderacion", "asignaciones"]
+ },
+ "routeModules": {"integracion.routes.js": ["integracion"]},
+ "sharedModules": ["comun"],
+ "infrastructureServices": ["google-oauth.service.js", "facebook-oauth.service.js", "oauth-state.service.js", "oauth-callback-code.service.js", "fcm.service.js", "email.service.js", "cloudinary.service.js", "bounded-mail-queue.js"]
+}

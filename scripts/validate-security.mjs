@@ -23,7 +23,7 @@ try {
     await executeSqlFile(admin, sql); await executeSqlFile(admin, sql);
   });
   await check('Migraciones 022-024 aditivas: auditoría y jerarquía administrativa', async () => {
-    for (const file of ['022_session_activity_audit.sql','024_admin_hierarchy.sql']) {
+    for (const file of ['022_session_activity_audit.sql','023_admin_mfa.sql','024_admin_hierarchy.sql']) {
       await executeSqlFile(admin, await readFile(path.join(root,'apps/backend/migrations',file),'utf8'));
     }
     const [[row]]=await admin.query("SELECT COUNT(*) AS n FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='usuarios' AND COLUMN_NAME IN ('nivel_admin','ambito_entidad')");

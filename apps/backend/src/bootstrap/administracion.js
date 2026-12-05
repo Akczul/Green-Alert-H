@@ -24,3 +24,4 @@ const actorDe = async (req) => {
 };
 
 export const adminHttp = createAdminHttp({ administracion, actorDe, successResponse, errorResponse });
+export const statsUsuarios=adminHttp.estadisticas;
