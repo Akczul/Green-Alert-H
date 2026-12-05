@@ -1,0 +1,209 @@
+{
+  "dateLocal": "2026-12-04",
+  "codeCommit": "3f08d028f79a31f60c70b7c94ec38f545ed7f7f2",
+  "publishedCodeCommit": "7345bd77a47d8d0365d173e80072bad902ce03f4",
+  "criteria": [
+    "G03",
+    "A01",
+    "A02",
+    "A03",
+    "A04"
+  ],
+  "businessModules": 17,
+  "sharedModules": 1,
+  "controllers": 9,
+  "routers": 9,
+  "coreFiles": 67,
+  "exportsCompared": {
+    "auth.controller.js": {
+      "names": 29,
+      "sourceLines": 9,
+      "exportsPreserved": true
+    },
+    "reporte.controller.js": {
+      "names": 22,
+      "sourceLines": 9,
+      "exportsPreserved": true
+    }
+  },
+  "tests": {
+    "fullBackend": 706,
+    "architectureSubset": 222,
+    "mysqlRead": 33,
+    "mysqlCreate": {
+      "total": 38,
+      "equivalent": 37,
+      "documentedSecurityRejection": 1
+    },
+    "mysqlSecurity": 27,
+    "historicalSchemas": 71
+  },
+  "checks": [
+    {
+      "name": "hexagonal-regresion-definitiva",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T04:17:32.212Z"
+    },
+    {
+      "name": "hexagonal-arquitectura-guardas",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T04:15:19.910Z"
+    },
+    {
+      "name": "hexagonal-sql-lectura-v2",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T04:14:54.898Z"
+    },
+    {
+      "name": "hexagonal-sql-creacion-v2",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T04:15:17.141Z"
+    },
+    {
+      "name": "hexagonal-sql-seguridad-v3",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T04:17:16.627Z"
+    },
+    {
+      "name": "hexagonal-seguridad-https",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T04:26:22.531Z"
+    },
+    {
+      "name": "hexagonal-salud",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T04:26:23.012Z"
+    },
+    {
+      "name": "hexagonal-despliegue-verificado",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T04:27:09.016Z"
+    }
+  ],
+  "deployedSources": {
+    "checkedAt": "2026-12-05T04:27:09.006Z",
+    "comparedFiles": 11,
+    "allMatch": true,
+    "files": [
+      "src/controllers/auth.controller.js",
+      "src/controllers/reporte.controller.js",
+      "src/bootstrap/auth.js",
+      "src/modules/identidad/application/autenticar-sesion.js",
+      "src/modules/identidad/application/mensajes-cuenta.js",
+      "src/modules/identidad/adapters/inbound/http-auth.js",
+      "src/modules/reportes-analitica/application/consultas.js",
+      "src/modules/reportes-analitica/application/clasificar-imagen.js",
+      "src/modules/reportes-analitica/adapters/outbound/xlsx-reportes.js",
+      "src/modules/reportes-gestion/domain/puntaje-evidencias.js",
+      "src/modules/integracion/application/consultas-http.js"
+    ]
+  },
+  "technicalMap": [
+    {
+      "purpose": "Acceso local",
+      "file": "apps/backend/src/modules/identidad/application/acceso-local.js",
+      "function": "createAccesoLocal",
+      "start": 3,
+      "end": 35
+    },
+    {
+      "purpose": "Sesión y MFA",
+      "file": "apps/backend/src/modules/identidad/application/autenticar-sesion.js",
+      "function": "createAutenticacionSesion",
+      "start": 7,
+      "end": 67
+    },
+    {
+      "purpose": "Mensajes de cuenta",
+      "file": "apps/backend/src/modules/identidad/application/mensajes-cuenta.js",
+      "function": "createMensajesCuenta",
+      "start": 4,
+      "end": 41
+    },
+    {
+      "purpose": "Cambio de avatar",
+      "file": "apps/backend/src/modules/identidad/application/gestionar-avatar.js",
+      "function": "createGestionAvatar",
+      "start": 3,
+      "end": 15
+    },
+    {
+      "purpose": "Perfil y contraseña",
+      "file": "apps/backend/src/modules/identidad/application/cuenta-personal.js",
+      "function": "createCuentaPersonal",
+      "start": 6,
+      "end": 301
+    },
+    {
+      "purpose": "Acceso a proveedores existente",
+      "file": "apps/backend/src/modules/identidad-federada/application/acceso-proveedor.js",
+      "function": "createAccesoProveedor",
+      "start": 4,
+      "end": 57
+    },
+    {
+      "purpose": "Puertos de persistencia",
+      "file": "apps/backend/src/modules/identidad/adapters/outbound/auth-persistencia.js",
+      "function": "createAuthPersistencia",
+      "start": 2,
+      "end": 16
+    },
+    {
+      "purpose": "Adaptador HTTP de identidad",
+      "file": "apps/backend/src/modules/identidad/adapters/inbound/http-auth.js",
+      "function": "createAuthHttp",
+      "start": 6,
+      "end": 99
+    },
+    {
+      "purpose": "Estadísticas y exportación",
+      "file": "apps/backend/src/modules/reportes-analitica/application/consultas.js",
+      "function": "createAnaliticaReportes",
+      "start": 3,
+      "end": 89
+    },
+    {
+      "purpose": "Clasificación de imagen existente",
+      "file": "apps/backend/src/modules/reportes-analitica/application/clasificar-imagen.js",
+      "function": "createClasificarImagen",
+      "start": 2,
+      "end": 114
+    },
+    {
+      "purpose": "Formato XLSX",
+      "file": "apps/backend/src/modules/reportes-analitica/adapters/outbound/xlsx-reportes.js",
+      "function": "createXlsxReportes",
+      "start": 3,
+      "end": 102
+    },
+    {
+      "purpose": "HTTP de exportación",
+      "file": "apps/backend/src/modules/reportes-analitica/adapters/inbound/http-export.js",
+      "function": "createExportReportesHttp",
+      "start": 2,
+      "end": 14
+    },
+    {
+      "purpose": "Puntuación de evidencias",
+      "file": "apps/backend/src/modules/reportes-gestion/application/evaluar-evidencias.js",
+      "function": "createEvaluarEvidencias",
+      "start": 2,
+      "end": 41
+    },
+    {
+      "purpose": "Consultas y mantenimiento",
+      "file": "apps/backend/src/modules/integracion/application/consultas-http.js",
+      "function": "createConsultasIntegracion",
+      "start": 6,
+      "end": 21
+    },
+    {
+      "purpose": "Salud de servicio",
+      "file": "apps/backend/src/modules/operacion/application/consultar-salud.js",
+      "function": "createConsultarSalud",
+      "start": 2,
+      "end": 7
+    }
+  ],
+  "limits": "Guardas estructurales y regresiones acotadas; no demuestran formalmente toda ejecución posible. SQL/SDK heredados permanecen como infraestructura detrás de puertos. No se repite aceptación humana de proveedores ni Android."
+}

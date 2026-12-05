@@ -1,8 +1,8 @@
 # Arquitectura objetivo: evolución incremental
 
-Ya están implementados [el piloto de zonas de riesgo](piloto-hexagonal-zonas-riesgo.md), [las cuatro lecturas de reportes](hexagonal-reportes-lectura.md) y [la creación de reportes](hexagonal-reportes-creacion.md). Este documento conserva la propuesta general para los demás módulos y escrituras; no significa que hayan sido migrados.
+La implementación vigente y sus pruebas están en [cierre hexagonal de identidad y reportes](hexagonal-identidad-reportes.md). Incluye los módulos que quedaban pendientes, los puentes HTTP y las reglas arquitectónicas globales. Los pilotos y este diseño conservan su contexto histórico.
 
-**Propuesta, todavía no implementada.** La primera extracción debe funcionar con Express y MySQL existentes. Adoptar NestJS no es requisito de arquitectura hexagonal y añadirlo ahora mezclaría migración de framework con cambio de dependencias.
+**Diseño histórico de la migración incremental.** Las extracciones funcionan con Express y MySQL existentes. No se migró a NestJS ni se añadió un contenedor de inyección.
 
 La dirección de dependencias propuesta es `adaptadores → aplicación → dominio`. Los puertos de salida pertenecen a la aplicación que los necesita. Los adaptadores implementan contratos; los casos de uso reciben implementaciones desde un composition root. Un archivo llamado `repository` que siga importando el modelo SQL global dentro del caso de uso no aplica inversión de dependencias.
 

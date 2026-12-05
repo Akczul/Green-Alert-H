@@ -2,6 +2,8 @@
 
 Commit local de código: `2ac6ed81a19ed40ad2aae287966d4fa03caae419`. Rutas exactas bajo `D:\Green Alerts`. Fragmentos extraídos de ese commit; se limita su longitud, no el rango completo de la función.
 
+Este mapa conserva ese corte histórico. Las referencias actuales de identidad, reportes y sus adaptadores están en [cierre hexagonal](../hexagonal-identidad-reportes.md); el generador ya apunta al caso de uso de recuperación extraído.
+
 ## Inventario de métodos
 
 Las categorías se solapan; no se suman. Cuenta AST de funciones nombradas, con operaciones del cuerpo propio; excluye atribuir callbacks/lambdas al padre. async/await acredita sintaxis, no una medición individual de paralelismo.

@@ -9,6 +9,7 @@ Plataforma ciudadana para registrar y consultar problemáticas ambientales. Inte
 - [Integración y orden de arranque](docs/integracion-final.md).
 - [Cierre SMTP, ML y pipelines](docs/cierre-smtp-ml/README.md).
 - [Pruebas y límites comprobados](docs/cierre-smtp-ml/04-verificacion.md).
+- [Cierre hexagonal de identidad y reportes: código, puertos y pruebas](docs/hexagonal-identidad-reportes.md).
 - [Mapa de 26 funciones, archivos, líneas y demostraciones](docs/cierre-smtp-ml/05-mapa-tecnico.md).
 - [Matriz original de 227 criterios](docs/auditoria-final-local/05-matriz-cumplimiento-final.md).
 
@@ -28,13 +29,13 @@ Plataforma ciudadana para registrar y consultar problemáticas ambientales. Inte
 
 SMTP: recepción, recuperación y nuevo login aceptados personalmente. ML: StandardScaler + Ridge con 12 ajustes temporales distribuidos entre dos procesos, inferencia e historial visibles en React. La demostración usa datos sintéticos: el historial real es insuficiente para validación ambiental. El benchmark conserva un caso paralelo más lento.
 
-Continuación del 3 de diciembre: 519 pruebas Express, 65 React y 64 móvil aprobadas; typecheck y lint correctos. OpenAPI: 96 operaciones Express y 71 contratos históricos independientes validados. Las regresiones Python afectadas pasan (26); las suites HTTP/Java anteriores y sus condiciones están en el cierre. Son ejecuciones separadas.
+Continuación del 4 de diciembre: arquitectura principal separada en 17 módulos de negocio y dominio común; nueve controladores de compatibilidad. **706 pruebas Express** aprobadas (222 arquitectónicas incluidas), 33 contratos MySQL de lectura, 38 de creación y 27 comprobaciones SQL de seguridad. OpenAPI: 96 operaciones y 71 fixtures históricos validados. Las regresiones anteriores React/móvil/Python/Java y sus condiciones están en el cierre; no se repitieron suites ajenas a esta extracción.
 
 [APK arm64 de evaluación](https://github.com/Akczul/Green-Alert-H/releases/tag/h-evaluacion-20261203-f613ba91): compilación correcta con dos CPU, un trabajo nativo y 2 GiB; firma, hash y bundle verificados. Está firmada con certificado debug y habilita HTTP para laboratorio. La URL inicial es un ejemplo: seleccionar un servidor accesible antes de entrar. Instalación física, TalkBack y aceptación por rol pendientes. [Procedencia exacta](docs/cierre-smtp-ml/evidencias/apk-procedencia.json).
 
 Contraseñas nuevas: mínimo 15, u 8 únicamente con MFA administrativo obligatorio verificado por el servidor. Las contraseñas existentes conservan validez.
 
-La matriz registra 191/226 aplicables completos (84,51 %) y 188/223 obligatorios (84,30 %), con parciales/no verificados sin crédito. No equivale a una calificación docente.
+La matriz registra 196/226 aplicables completos (86,73 %) y 193/223 obligatorios (86,55 %). En esta fase se cerraron únicamente G03 y A01–A04; los demás estados se conservaron. Parciales/no verificados no reciben crédito. No equivale a una calificación docente.
 
 ## Verificación local
 

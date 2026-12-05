@@ -15,7 +15,7 @@
 - Este repositorio consolida Green-Alert/Backend y Green-Alert/Frontend. Los SHA de origen están en `docs/procedencia.md`; ambos historiales son ancestros de `main`.
 - Backend: JavaScript ESM, Express 4, `mysql2/promise`, SQL explícito. Rutas en `apps/backend/routes`, middleware en `middlewares`, controladores/modelos/servicios en `src`.
 - Frontend: React 18 JSX, Vite 5, React Router 6, Tailwind 3, Axios, Leaflet, Firebase. Mantener las pantallas y los componentes originales.
-- No hay NestJS, gateway distribuido ni microservicios. Consulta de zonas, las cuatro lecturas y creación de reportes tienen módulos hexagonales; el resto sigue por capas. Ver `docs/piloto-hexagonal-zonas-riesgo.md`, `docs/hexagonal-reportes-lectura.md`, `docs/hexagonal-reportes-creacion.md` y la propuesta restante en `docs/arquitectura-objetivo.md`.
+- No hay NestJS, gateway distribuido ni microservicios. El cierre autorizado del 4 de diciembre separa los 17 módulos de negocio y el dominio común mediante casos de uso, puertos, adaptadores y `src/bootstrap`. Los nueve controladores conservan sus exportaciones como puentes. SQL y SDK heredados siguen como implementaciones de infraestructura detrás de puertos. Ver `docs/hexagonal-identidad-reportes.md`; los documentos de pilotos conservan su contexto histórico.
 - Instalaciones independientes por aplicación. No introducir workspaces, hoisting ni otro gestor sin justificar cómo se preservan los lockfiles y contratos.
 
 ## Contratos y convenciones
@@ -75,4 +75,4 @@ Node de referencia: 24. Ver `docs/verificacion.md` antes de afirmar qué entorno
 - Los 33 fixtures de reportes provienen de `6e6f5d1` antes del refactor. No regenerarlos desde el código nuevo para ocultar regresiones.
 - La creación se ensambla en `src/bootstrap/reportes-creacion.js`. El writer recibe pool/UUID; la aplicación solo recibe puertos. El storage compartido conserva un solo payload para el alta y la gestión heredada de evidencias.
 - Los 38 fixtures de creación provienen de `2a4946b`. No regenerarlos desde el refactor. El flujo conserva autocommit y compensación lógica/remota best effort; no afirmar rollback atómico global ni limpieza garantizada.
-- Esta fase termina en creación de reportes. No extraer actualización, eliminación, moderación, asignaciones, gestión de evidencias, alertas u otros módulos sin nueva tarea.
+- La restricción histórica del piloto terminaba en creación de reportes. La tarea explícita del 4 de diciembre autoriza y cierra las extracciones restantes para G03 y A01–A04; cualquier evolución funcional posterior requiere su propio alcance. No cambiar contratos ni proveedores como efecto secundario de una reorganización.
