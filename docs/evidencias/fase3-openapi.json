@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05T12:15:20.752Z",
+  "checkedAt": "2026-12-05T12:17:25.183Z",
   "expressOperations": 98,
   "services": [
     {
@@ -12,7 +12,7 @@
     {
       "app": "events",
       "operations": 5,
-      "examplesValidated": 27,
+      "examplesValidated": 29,
       "parity": true,
       "schemasValidated": true
     }

@@ -1341,6 +1341,12 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "500":
           $ref: "#/components/responses/ServerError"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /auth/reset-password/policy:
     post:
       tags:
@@ -1451,7 +1457,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/ApiError"
         "503":
-          description: Integración sin configurar o dependencia no disponible
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
           content:
             application/json:
               schema:
@@ -1540,7 +1546,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/ApiError"
         "503":
-          description: Integración sin configurar o dependencia no disponible
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
           content:
             application/json:
               schema:
@@ -1638,7 +1644,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/ApiError"
         "503":
-          description: Integración sin configurar o dependencia no disponible
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
           content:
             application/json:
               schema:
@@ -1729,7 +1735,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/ApiError"
         "503":
-          description: Integración sin configurar o dependencia no disponible
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
           content:
             application/json:
               schema:
@@ -1808,7 +1814,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/ApiError"
         "503":
-          description: Integración sin configurar o dependencia no disponible
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
           content:
             application/json:
               schema:
@@ -1895,7 +1901,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/ApiError"
         "503":
-          description: Integración sin configurar o dependencia no disponible
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
           content:
             application/json:
               schema:
@@ -2013,6 +2019,12 @@ paths:
           $ref: "#/components/responses/Conflict"
         "500":
           $ref: "#/components/responses/ServerError"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
       security: []
   /auth/login:
     post:
@@ -2207,6 +2219,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
       requestBody:
         required: false
         content:
@@ -2254,6 +2272,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
     patch:
       tags:
         - Usuarios
@@ -2303,6 +2327,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /auth/avatar:
     patch:
       tags:
@@ -2350,6 +2380,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /auth/cambiar-contrasena:
     patch:
       tags:
@@ -2414,6 +2450,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /auth/notificaciones:
     patch:
       tags:
@@ -2468,6 +2510,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /auth/verify-email:
     get:
       tags:
@@ -2542,6 +2590,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /auth/verificar-email:
     post:
       tags:
@@ -2600,6 +2654,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /auth/forgot-password:
     post:
       tags:
@@ -2702,6 +2762,12 @@ paths:
                   - data
         "400":
           $ref: "#/components/responses/BadRequest"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
       security: []
   /auth/google/url:
     get:
@@ -3096,6 +3162,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
     post:
       tags:
         - Reportes
@@ -3193,6 +3265,12 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "500":
           $ref: "#/components/responses/ServerError"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /reportes/{id}:
     get:
       tags:
@@ -3252,6 +3330,12 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
     patch:
       tags:
         - Reportes
@@ -3317,6 +3401,12 @@ paths:
           $ref: "#/components/responses/NotFound"
         "409":
           $ref: "#/components/responses/Conflict"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
     delete:
       tags:
         - Reportes
@@ -3356,6 +3446,12 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /reportes/mis-reportes:
     get:
       tags:
@@ -3387,6 +3483,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /reportes/{id}/like:
     post:
       tags:
@@ -3431,6 +3533,12 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /reportes/{id}/asignaciones:
     post:
       tags:
@@ -3503,6 +3611,12 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /reportes/{id}/evidencias:
     get:
       tags:
@@ -3550,6 +3664,12 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
     post:
       tags:
         - Evidencias
@@ -3600,6 +3720,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /reportes/{id}/evidencias/{evidenciaId}:
     delete:
       tags:
@@ -3647,6 +3773,12 @@ paths:
           $ref: "#/components/responses/NotFound"
         "500":
           $ref: "#/components/responses/ServerError"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /reportes/analizar-imagen:
     post:
       tags:
@@ -3689,6 +3821,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /reportes/sugerir-contenido:
     post:
       tags:
@@ -3722,6 +3860,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
       requestBody:
         required: true
         content:
@@ -4038,6 +4182,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /reportes/trending:
     get:
       tags:
@@ -4070,6 +4220,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /reportes/export:
     get:
       tags:
@@ -4112,6 +4268,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
       description: Solo administración global o moderación con alcance global. format=json devuelve JSON; los demás valores
         producen XLSX.
   /reportes/zonas-riesgo:
@@ -4176,6 +4338,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /reportes/alertas-predictivas:
     get:
       tags:
@@ -4294,6 +4462,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /categorias:
     get:
       tags:
@@ -4368,6 +4542,12 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "409":
           $ref: "#/components/responses/Conflict"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
       requestBody:
         required: true
         content:
@@ -4495,6 +4675,12 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
       requestBody:
         required: true
         content:
@@ -4557,6 +4743,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
       requestBody:
         required: true
         content:
@@ -4757,6 +4949,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /entidades/{id}/reportes:
     get:
       tags:
@@ -4792,6 +4990,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /entidades/mis-reportes:
     get:
       tags:
@@ -4823,6 +5027,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /entidades/mis-reportes/{id}:
     get:
       tags:
@@ -4870,6 +5080,12 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /entidades/mis-reportes/{id}/atencion:
     patch:
       tags:
@@ -4926,6 +5142,12 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /entidades/mis-alertas:
     get:
       tags:
@@ -4957,6 +5179,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /entidades/mis-alertas/no-leidas:
     get:
       tags:
@@ -4988,6 +5216,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /entidades/mis-alertas/no-leidas/count:
     get:
       tags:
@@ -5024,6 +5258,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /entidades/mis-alertas/leer-todas:
     patch:
       tags:
@@ -5060,6 +5300,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /entidades/mis-alertas/{id}/leer:
     patch:
       tags:
@@ -5102,6 +5348,12 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /entidades/mis-alertas/{id}:
     patch:
       tags:
@@ -5144,6 +5396,12 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /notificaciones:
     get:
       tags:
@@ -5175,6 +5433,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /notificaciones/contador:
     get:
       tags:
@@ -5211,6 +5475,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /notificaciones/fcm-token:
     delete:
       tags:
@@ -5260,6 +5530,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
     post:
       tags:
         - Notificaciones
@@ -5318,6 +5594,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /notificaciones/marcar-todas:
     patch:
       tags:
@@ -5354,6 +5636,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /notificaciones/{uuid}/leida:
     patch:
       tags:
@@ -5399,6 +5687,12 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /notificaciones/{uuid}:
     delete:
       tags:
@@ -5444,6 +5738,12 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /admin/usuarios/stats:
     get:
       tags:
@@ -5500,6 +5800,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /admin/usuarios:
     get:
       tags:
@@ -5545,6 +5851,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /admin/usuarios/{id}:
     get:
       tags:
@@ -5587,6 +5899,12 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
     delete:
       tags:
         - Administracion
@@ -5626,6 +5944,12 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /admin/usuarios/{id}/rol:
     patch:
       tags:
@@ -5716,6 +6040,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /admin/usuarios/{id}/estado:
     patch:
       tags:
@@ -5756,6 +6086,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
       requestBody:
         required: true
         content:
@@ -5876,6 +6212,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /chatbot/mensaje:
     post:
       tags:
@@ -5930,6 +6272,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /chatbot/faqs:
     get:
       tags:
@@ -6019,7 +6367,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/ApiError"
         "503":
-          description: Dependencia no disponible.
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
           content:
             application/json:
               schema:
@@ -6078,7 +6426,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/ApiError"
         "503":
-          description: Dependencia no disponible.
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
           content:
             application/json:
               schema:
@@ -6121,7 +6469,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/ApiError"
         "503":
-          description: Dependencia no disponible.
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
           content:
             application/json:
               schema:
@@ -6172,7 +6520,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/ApiError"
         "503":
-          description: Dependencia no disponible.
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
           content:
             application/json:
               schema:
@@ -6223,7 +6571,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/ApiError"
         "503":
-          description: Dependencia no disponible.
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
           content:
             application/json:
               schema:
@@ -6289,7 +6637,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/ApiError"
         "503":
-          description: Dependencia no disponible.
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
           content:
             application/json:
               schema:
@@ -6361,6 +6709,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /admin/parametros/{clave}:
     patch:
       tags:
@@ -6417,6 +6771,12 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "409":
           description: Revisión obsoleta
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.
           content:
             application/json:
               schema:

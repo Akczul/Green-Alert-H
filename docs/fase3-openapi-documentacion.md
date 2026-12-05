@@ -12,7 +12,7 @@ Alcance: A12, A13, A22, DOC24, DOC26, DOC48 y ENT06. Base local `a4e1713019a9bef
 
 `node scripts/check-openapi-services.mjs` ejecuta el comprobador Express y valida ambas especificaciones de servicios: formato OpenAPI, rutas/métodos frente a Python/Java, seguridad, cuerpos, respuestas y ejemplos sintéticos con AJV 2020. `node scripts/validate-openapi-fixtures.mjs` conserva los 71 contratos históricos de Express. Los ejemplos son estructurales: una fecha sintética válida para el schema puede quedar fuera del rango temporal de negocio al reproducirse en otra fecha.
 
-Resultado: **98 + 13 + 5 operaciones**, **152 ejemplos sintéticos** y **71 contratos históricos** aprobados; evidencia en [fase3-openapi.json](evidencias/fase3-openapi.json). No se afirma aceptación funcional de cada combinación a partir de una validación OpenAPI. Las pruebas funcionales previas conservan su alcance.
+Resultado: **98 + 13 + 5 operaciones**, **154 ejemplos sintéticos** y **71 contratos históricos** aprobados; evidencia en [fase3-openapi.json](evidencias/fase3-openapi.json). No se afirma aceptación funcional de cada combinación a partir de una validación OpenAPI. Las pruebas funcionales previas conservan su alcance.
 
 ## Diccionarios y referencias
 

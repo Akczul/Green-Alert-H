@@ -130,5 +130,6 @@ spec.paths['/auth/login'].post.requestBody.content['application/json'].schema.pr
 for(const p of ['/categorias/{codigo}/estado','/categorias/{codigo}/reportes'])for(const op of Object.values(spec.paths[p]))if(op.responses&&!op.parameters?.some(p=>p.in==='path'&&p.name==='codigo'))(op.parameters??=[]).push({in:'path',name:'codigo',required:true,schema:{type:'string',minLength:1}});
 spec.paths['/reportes/export'].get.responses['200'].content['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet']={schema:{type:'string',format:'binary'}};
 spec.paths['/reportes/export'].get.description='Solo administración global o moderación con alcance global. format=json devuelve JSON; los demás valores producen XLSX.';
+for(const [path,item]of Object.entries(spec.paths))for(const op of Object.values(item))if(op.responses&&(op.security?.some(x=>x.bearerAuth)||['/auth/register','/auth/reset-password'].includes(path)))op.responses['503']={description:'Dependencia o comprobación de seguridad temporalmente no disponible; reintentar.',content:{'application/json':{schema:ref('ApiError')}}};
 writeFileSync(file,YAML.stringify(JSON.parse(JSON.stringify(spec)),{lineWidth:120}));
 console.log(JSON.stringify({operations:Object.values(spec.paths).flatMap(x=>Object.values(x).filter(x=>x.responses)).length,schemas:Object.keys(schemas).length}));

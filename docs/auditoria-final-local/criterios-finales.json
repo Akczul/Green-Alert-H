@@ -395,7 +395,7 @@
     "problema": "La validación documental/estructural no sustituye aceptación funcional ni prueba formal de toda ejecución.",
     "accion": "Regenerar contratos y referencias de líneas al cambiar las fuentes afectadas.",
     "prioridad": "—",
-    "verificacion": "98 operaciones Express, 13 FastAPI y cinco Spring contrastadas con rutas reales; 152 ejemplos de servicios, 71 contratos históricos Express y tres DTO Pydantic. Autenticación, errores, tipos, rangos y límites documentados.",
+    "verificacion": "98 operaciones Express, 13 FastAPI y cinco Spring contrastadas con rutas reales; 154 ejemplos de servicios, 71 contratos históricos Express y tres DTO Pydantic. Autenticación, errores, tipos, rangos y límites documentados.",
     "bloqueo": "ninguno",
     "casoUso": "CU02–CU07, transversal de arquitectura"
   },
@@ -411,7 +411,7 @@
     "problema": "La validación documental/estructural no sustituye aceptación funcional ni prueba formal de toda ejecución.",
     "accion": "Regenerar contratos y referencias de líneas al cambiar las fuentes afectadas.",
     "prioridad": "—",
-    "verificacion": "98 operaciones Express, 13 FastAPI y cinco Spring contrastadas con rutas reales; 152 ejemplos de servicios, 71 contratos históricos Express y tres DTO Pydantic. Autenticación, errores, tipos, rangos y límites documentados.",
+    "verificacion": "98 operaciones Express, 13 FastAPI y cinco Spring contrastadas con rutas reales; 154 ejemplos de servicios, 71 contratos históricos Express y tres DTO Pydantic. Autenticación, errores, tipos, rangos y límites documentados.",
     "bloqueo": "ninguno",
     "casoUso": "CU02–CU07, transversal de arquitectura"
   },
@@ -555,7 +555,7 @@
     "problema": "La validación documental/estructural no sustituye aceptación funcional ni prueba formal de toda ejecución.",
     "accion": "Regenerar contratos y referencias de líneas al cambiar las fuentes afectadas.",
     "prioridad": "—",
-    "verificacion": "98 operaciones Express, 13 FastAPI y cinco Spring contrastadas con rutas reales; 152 ejemplos de servicios, 71 contratos históricos Express y tres DTO Pydantic. Autenticación, errores, tipos, rangos y límites documentados.",
+    "verificacion": "98 operaciones Express, 13 FastAPI y cinco Spring contrastadas con rutas reales; 154 ejemplos de servicios, 71 contratos históricos Express y tres DTO Pydantic. Autenticación, errores, tipos, rangos y límites documentados.",
     "bloqueo": "ninguno",
     "casoUso": "CU02–CU07, transversal de arquitectura"
   },
@@ -2971,7 +2971,7 @@
     "problema": "La validación documental/estructural no sustituye aceptación funcional ni prueba formal de toda ejecución.",
     "accion": "Regenerar contratos y referencias de líneas al cambiar las fuentes afectadas.",
     "prioridad": "—",
-    "verificacion": "98 operaciones Express, 13 FastAPI y cinco Spring contrastadas con rutas reales; 152 ejemplos de servicios, 71 contratos históricos Express y tres DTO Pydantic. Autenticación, errores, tipos, rangos y límites documentados.",
+    "verificacion": "98 operaciones Express, 13 FastAPI y cinco Spring contrastadas con rutas reales; 154 ejemplos de servicios, 71 contratos históricos Express y tres DTO Pydantic. Autenticación, errores, tipos, rangos y límites documentados.",
     "bloqueo": "ninguno",
     "casoUso": "Documento técnico transversal"
   },

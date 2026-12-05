@@ -17,4 +17,5 @@ for(const app of ['analytics','events']){
  }
  rows.push({app,operations:operations.length,examplesValidated:examples,parity:true,schemasValidated:true});
 }
-const result={checkedAt:new Date().toISOString(),expressOperations:98,services:rows,limit:'Contraste estructural, ejemplos sintéticos y rutas reales; no ejecuta entrenamiento ni prueba recepción SMTP.'};fs.mkdirSync('docs/evidencias',{recursive:true});fs.writeFileSync('docs/evidencias/fase3-openapi.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
+const prior=fs.existsSync('docs/evidencias/fase3-openapi.json')?JSON.parse(fs.readFileSync('docs/evidencias/fase3-openapi.json')):{};
+const result={...prior,checkedAt:new Date().toISOString(),expressOperations:98,services:rows,limit:'Contraste estructural, ejemplos sintéticos y rutas reales; no ejecuta entrenamiento ni prueba recepción SMTP.'};fs.mkdirSync('docs/evidencias',{recursive:true});fs.writeFileSync('docs/evidencias/fase3-openapi.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));

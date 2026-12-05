@@ -202,11 +202,15 @@
             }
           },
           "409": {
-            "description": "ID con contenido diferente",
+            "description": "Mismo ID con contenido diferente",
             "content": {
-              "*/*": {
+              "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/EnvelopeReceipt"
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético de error"
                 }
               }
             }
@@ -335,6 +339,20 @@
           },
           "401": {
             "description": "Credencial interna inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "status": "error",
+                  "message": "Ejemplo sintético de error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Mismo ID con contenido diferente",
             "content": {
               "application/json": {
                 "schema": {
