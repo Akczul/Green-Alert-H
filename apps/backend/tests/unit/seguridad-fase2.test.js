@@ -72,7 +72,7 @@ test('S24 parámetros: lista cerrada, privilegio global y revisión requerida an
   const root = { sub: 1, rol: 'admin', nivel_admin: 'global' }, scoped = { sub: 2, rol: 'admin', nivel_admin: 'ambito' };
   assert.equal(await service.pagina(scoped, 'usuarios'), 20);
   await assert.rejects(service.listar(scoped), { statusCode: 403 });
-  for (const [key, value, rev] of [['MFA_ENABLED', 10, 0], ['usuarios.pagina_por_defecto', 101, 0], ['usuarios.pagina_por_defecto', 20, -1]]) {
+  for (const [key, value, rev] of [['MFA_ENABLED', 10, 0], ['constructor', 20, 0], ['__proto__', 20, 0], ['usuarios.pagina_por_defecto', 101, 0], ['usuarios.pagina_por_defecto', 20, -1]]) {
     await assert.rejects(service.cambiar(root, key, value, rev), { statusCode: 400 });
   }
   await assert.rejects(service.cambiar(scoped, 'usuarios.pagina_por_defecto', 20, 0), { statusCode: 403 });
