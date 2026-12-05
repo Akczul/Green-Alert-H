@@ -17,19 +17,19 @@
   "final": {
     "total": 227,
     "counts": {
-      "CUMPLE": 207,
-      "CUMPLE PARCIALMENTE": 11,
+      "CUMPLE": 208,
+      "CUMPLE PARCIALMENTE": 10,
       "NO APLICA": 1,
       "NO VERIFICADO": 8
     },
     "aplicables": 226,
-    "cumplen": 207,
-    "estricto": 91.59,
+    "cumplen": 208,
+    "estricto": 92.04,
     "obligatoriosAplicables": 223,
-    "obligatoriosCumplen": 204,
-    "porcentajeObligatorio": 91.48
+    "obligatoriosCumplen": 205,
+    "porcentajeObligatorio": 91.93
   },
-  "pendientes": 19,
+  "pendientes": 18,
   "bloqueadosProveedores": 0,
   "pendientesFisicos": 2
 }

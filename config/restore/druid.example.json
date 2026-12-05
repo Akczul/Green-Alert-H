@@ -1,0 +1,409 @@
+{
+  "services": {
+    "metadata": {
+      "image": "mysql:8.4.11",
+      "command": [
+        "--innodb-buffer-pool-size=64M",
+        "--max-connections=60",
+        "--mysql-native-password=OFF"
+      ],
+      "environment": {
+        "MYSQL_DATABASE": "druid_events",
+        "MYSQL_USER": "druid_events",
+        "MYSQL_PASSWORD": "${RESTORE_METADATA_PASSWORD:?Generar credencial temporal}",
+        "MYSQL_ROOT_PASSWORD": "${RESTORE_METADATA_ROOT_PASSWORD:?Generar credencial temporal}"
+      },
+      "volumes": [
+        "metadata-data:/var/lib/mysql"
+      ],
+      "mem_limit": "512m",
+      "networks": [
+        "shared"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql -u druid_events -D druid_events -e \"SELECT 1\" >/dev/null 2>&1"
+        ],
+        "interval": "5s",
+        "timeout": "5s",
+        "retries": 50
+      },
+      "labels": {
+        "greenalert.restore-test": "ga-druid-restore-example"
+      },
+      "cpus": 1,
+      "restart": "no",
+      "memswap_limit": "512m"
+    },
+    "zookeeper": {
+      "image": "zookeeper:3.9.3",
+      "environment": {
+        "ZOO_4LW_COMMANDS_WHITELIST": "ruok",
+        "JVMFLAGS": "-Xms64m -Xmx128m -XX:ActiveProcessorCount=2"
+      },
+      "volumes": [
+        "zk-data:/data",
+        "zk-log:/datalog",
+        "zookeeper-default-logs:/logs"
+      ],
+      "mem_limit": "256m",
+      "networks": [
+        "shared"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "echo ruok | nc -w 2 localhost 2181 | grep imok"
+        ],
+        "interval": "10s",
+        "timeout": "5s",
+        "retries": 30
+      },
+      "labels": {
+        "greenalert.restore-test": "ga-druid-restore-example"
+      },
+      "cpus": 1,
+      "restart": "no",
+      "memswap_limit": "256m"
+    },
+    "coordinator": {
+      "image": "greenalert-events-druid:38.0.0-mysql8.2.0",
+      "environment": {
+        "DRUID_SINGLE_NODE_CONF": "micro-quickstart",
+        "DRUID_XMS": "256m",
+        "DRUID_XMX": "256m",
+        "DRUID_MAXNEWSIZE": "128m",
+        "DRUID_NEWSIZE": "128m",
+        "DRUID_MAXDIRECTMEMORYSIZE": "64m",
+        "JAVA_OPTS": "-XX:ActiveProcessorCount=2",
+        "druid_extensions_loadList": "[\"mysql-metadata-storage\"]",
+        "druid_startup_logging_logProperties": "false",
+        "druid_zk_service_host": "zookeeper:2181",
+        "druid_metadata_storage_type": "mysql",
+        "druid_metadata_storage_connector_connectURI": "jdbc:mysql://metadata:3306/druid_events?useSSL=false&allowPublicKeyRetrieval=true",
+        "druid_metadata_storage_connector_user": "druid_events",
+        "DRUID_METADATA_PASSWORD": "${RESTORE_METADATA_PASSWORD:?Generar credencial temporal}",
+        "druid_metadata_storage_connector_password": "$${env:DRUID_METADATA_PASSWORD}",
+        "druid_storage_type": "local",
+        "druid_storage_storageDirectory": "/opt/shared/segments",
+        "druid_indexer_logs_type": "file",
+        "druid_indexer_logs_directory": "/opt/shared/indexing-logs",
+        "druid_processing_numThreads": "1",
+        "druid_processing_numMergeBuffers": "2",
+        "druid_processing_buffer_sizeBytes": "8MiB",
+        "druid_server_http_numThreads": "12",
+        "druid_indexer_runner_javaOptsArray": "[\"-server\",\"-Xms128m\",\"-Xmx256m\",\"-XX:MaxDirectMemorySize=64m\",\"-XX:ActiveProcessorCount=2\",\"-Duser.timezone=UTC\"]",
+        "druid_indexer_fork_property_druid_processing_buffer_sizeBytes": "8MiB",
+        "druid_indexer_fork_property_druid_processing_numThreads": "1",
+        "druid_indexer_fork_property_druid_processing_numMergeBuffers": "2",
+        "druid_worker_capacity": "1",
+        "druid_segmentCache_locations": "[{\"path\":\"/opt/druid/var/segment-cache\",\"maxSize\":1073741824}]",
+        "druid_server_maxSize": "1073741824",
+        "druid_host": "coordinator"
+      },
+      "volumes": [
+        "druid-shared:/opt/shared",
+        "coordinator-data:/opt/druid/var"
+      ],
+      "depends_on": {
+        "metadata": {
+          "condition": "service_healthy"
+        },
+        "zookeeper": {
+          "condition": "service_healthy"
+        }
+      },
+      "networks": [
+        "shared"
+      ],
+      "restart": "no",
+      "stop_grace_period": "30s",
+      "command": [
+        "coordinator"
+      ],
+      "mem_limit": "512m",
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "wget -q -O /dev/null http://localhost:8081/status/health"
+        ],
+        "interval": "10s",
+        "timeout": "5s",
+        "retries": 40
+      },
+      "labels": {
+        "greenalert.restore-test": "ga-druid-restore-example"
+      },
+      "cpus": 1,
+      "memswap_limit": "512m"
+    },
+    "broker": {
+      "image": "greenalert-events-druid:38.0.0-mysql8.2.0",
+      "environment": {
+        "DRUID_SINGLE_NODE_CONF": "micro-quickstart",
+        "DRUID_XMS": "256m",
+        "DRUID_XMX": "256m",
+        "DRUID_MAXNEWSIZE": "128m",
+        "DRUID_NEWSIZE": "128m",
+        "DRUID_MAXDIRECTMEMORYSIZE": "64m",
+        "JAVA_OPTS": "-XX:ActiveProcessorCount=2",
+        "druid_extensions_loadList": "[\"mysql-metadata-storage\"]",
+        "druid_startup_logging_logProperties": "false",
+        "druid_zk_service_host": "zookeeper:2181",
+        "druid_metadata_storage_type": "mysql",
+        "druid_metadata_storage_connector_connectURI": "jdbc:mysql://metadata:3306/druid_events?useSSL=false&allowPublicKeyRetrieval=true",
+        "druid_metadata_storage_connector_user": "druid_events",
+        "DRUID_METADATA_PASSWORD": "${RESTORE_METADATA_PASSWORD:?Generar credencial temporal}",
+        "druid_metadata_storage_connector_password": "$${env:DRUID_METADATA_PASSWORD}",
+        "druid_storage_type": "local",
+        "druid_storage_storageDirectory": "/opt/shared/segments",
+        "druid_indexer_logs_type": "file",
+        "druid_indexer_logs_directory": "/opt/shared/indexing-logs",
+        "druid_processing_numThreads": "1",
+        "druid_processing_numMergeBuffers": "2",
+        "druid_processing_buffer_sizeBytes": "8MiB",
+        "druid_server_http_numThreads": "12",
+        "druid_indexer_runner_javaOptsArray": "[\"-server\",\"-Xms128m\",\"-Xmx256m\",\"-XX:MaxDirectMemorySize=64m\",\"-XX:ActiveProcessorCount=2\",\"-Duser.timezone=UTC\"]",
+        "druid_indexer_fork_property_druid_processing_buffer_sizeBytes": "8MiB",
+        "druid_indexer_fork_property_druid_processing_numThreads": "1",
+        "druid_indexer_fork_property_druid_processing_numMergeBuffers": "2",
+        "druid_worker_capacity": "1",
+        "druid_segmentCache_locations": "[{\"path\":\"/opt/druid/var/segment-cache\",\"maxSize\":1073741824}]",
+        "druid_server_maxSize": "1073741824",
+        "druid_host": "broker"
+      },
+      "volumes": [
+        "druid-shared:/opt/shared",
+        "broker-default-opt-druid-var:/opt/druid/var"
+      ],
+      "depends_on": {
+        "metadata": {
+          "condition": "service_healthy"
+        },
+        "zookeeper": {
+          "condition": "service_healthy"
+        }
+      },
+      "networks": [
+        "shared"
+      ],
+      "restart": "no",
+      "stop_grace_period": "30s",
+      "command": [
+        "broker"
+      ],
+      "mem_limit": "512m",
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "wget -q -O /dev/null http://localhost:8082/status/health"
+        ],
+        "interval": "10s",
+        "timeout": "5s",
+        "retries": 40
+      },
+      "labels": {
+        "greenalert.restore-test": "ga-druid-restore-example"
+      },
+      "cpus": 1,
+      "memswap_limit": "512m"
+    },
+    "historical": {
+      "image": "greenalert-events-druid:38.0.0-mysql8.2.0",
+      "environment": {
+        "DRUID_SINGLE_NODE_CONF": "micro-quickstart",
+        "DRUID_XMS": "256m",
+        "DRUID_XMX": "256m",
+        "DRUID_MAXNEWSIZE": "128m",
+        "DRUID_NEWSIZE": "128m",
+        "DRUID_MAXDIRECTMEMORYSIZE": "64m",
+        "JAVA_OPTS": "-XX:ActiveProcessorCount=2",
+        "druid_extensions_loadList": "[\"mysql-metadata-storage\"]",
+        "druid_startup_logging_logProperties": "false",
+        "druid_zk_service_host": "zookeeper:2181",
+        "druid_metadata_storage_type": "mysql",
+        "druid_metadata_storage_connector_connectURI": "jdbc:mysql://metadata:3306/druid_events?useSSL=false&allowPublicKeyRetrieval=true",
+        "druid_metadata_storage_connector_user": "druid_events",
+        "DRUID_METADATA_PASSWORD": "${RESTORE_METADATA_PASSWORD:?Generar credencial temporal}",
+        "druid_metadata_storage_connector_password": "$${env:DRUID_METADATA_PASSWORD}",
+        "druid_storage_type": "local",
+        "druid_storage_storageDirectory": "/opt/shared/segments",
+        "druid_indexer_logs_type": "file",
+        "druid_indexer_logs_directory": "/opt/shared/indexing-logs",
+        "druid_processing_numThreads": "1",
+        "druid_processing_numMergeBuffers": "2",
+        "druid_processing_buffer_sizeBytes": "8MiB",
+        "druid_server_http_numThreads": "12",
+        "druid_indexer_runner_javaOptsArray": "[\"-server\",\"-Xms128m\",\"-Xmx256m\",\"-XX:MaxDirectMemorySize=64m\",\"-XX:ActiveProcessorCount=2\",\"-Duser.timezone=UTC\"]",
+        "druid_indexer_fork_property_druid_processing_buffer_sizeBytes": "8MiB",
+        "druid_indexer_fork_property_druid_processing_numThreads": "1",
+        "druid_indexer_fork_property_druid_processing_numMergeBuffers": "2",
+        "druid_worker_capacity": "1",
+        "druid_segmentCache_locations": "[{\"path\":\"/opt/druid/var/segment-cache\",\"maxSize\":1073741824}]",
+        "druid_server_maxSize": "1073741824",
+        "druid_host": "historical"
+      },
+      "volumes": [
+        "druid-shared:/opt/shared",
+        "historical-data:/opt/druid/var"
+      ],
+      "depends_on": {
+        "metadata": {
+          "condition": "service_healthy"
+        },
+        "zookeeper": {
+          "condition": "service_healthy"
+        }
+      },
+      "networks": [
+        "shared"
+      ],
+      "restart": "no",
+      "stop_grace_period": "30s",
+      "command": [
+        "historical"
+      ],
+      "mem_limit": "512m",
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "wget -q -O /dev/null http://localhost:8083/status/health"
+        ],
+        "interval": "10s",
+        "timeout": "5s",
+        "retries": 40
+      },
+      "labels": {
+        "greenalert.restore-test": "ga-druid-restore-example"
+      },
+      "cpus": 1,
+      "memswap_limit": "512m"
+    },
+    "middlemanager": {
+      "image": "greenalert-events-druid:38.0.0-mysql8.2.0",
+      "environment": {
+        "DRUID_SINGLE_NODE_CONF": "micro-quickstart",
+        "DRUID_XMS": "256m",
+        "DRUID_XMX": "256m",
+        "DRUID_MAXNEWSIZE": "128m",
+        "DRUID_NEWSIZE": "128m",
+        "DRUID_MAXDIRECTMEMORYSIZE": "64m",
+        "JAVA_OPTS": "-XX:ActiveProcessorCount=2",
+        "druid_extensions_loadList": "[\"mysql-metadata-storage\"]",
+        "druid_startup_logging_logProperties": "false",
+        "druid_zk_service_host": "zookeeper:2181",
+        "druid_metadata_storage_type": "mysql",
+        "druid_metadata_storage_connector_connectURI": "jdbc:mysql://metadata:3306/druid_events?useSSL=false&allowPublicKeyRetrieval=true",
+        "druid_metadata_storage_connector_user": "druid_events",
+        "DRUID_METADATA_PASSWORD": "${RESTORE_METADATA_PASSWORD:?Generar credencial temporal}",
+        "druid_metadata_storage_connector_password": "$${env:DRUID_METADATA_PASSWORD}",
+        "druid_storage_type": "local",
+        "druid_storage_storageDirectory": "/opt/shared/segments",
+        "druid_indexer_logs_type": "file",
+        "druid_indexer_logs_directory": "/opt/shared/indexing-logs",
+        "druid_processing_numThreads": "1",
+        "druid_processing_numMergeBuffers": "2",
+        "druid_processing_buffer_sizeBytes": "8MiB",
+        "druid_server_http_numThreads": "12",
+        "druid_indexer_runner_javaOptsArray": "[\"-server\",\"-Xms128m\",\"-Xmx256m\",\"-XX:MaxDirectMemorySize=64m\",\"-XX:ActiveProcessorCount=2\",\"-Duser.timezone=UTC\"]",
+        "druid_indexer_fork_property_druid_processing_buffer_sizeBytes": "8MiB",
+        "druid_indexer_fork_property_druid_processing_numThreads": "1",
+        "druid_indexer_fork_property_druid_processing_numMergeBuffers": "2",
+        "druid_worker_capacity": "1",
+        "druid_segmentCache_locations": "[{\"path\":\"/opt/druid/var/segment-cache\",\"maxSize\":1073741824}]",
+        "druid_server_maxSize": "1073741824",
+        "druid_host": "middlemanager"
+      },
+      "volumes": [
+        "druid-shared:/opt/shared",
+        "middle-data:/opt/druid/var"
+      ],
+      "depends_on": {
+        "metadata": {
+          "condition": "service_healthy"
+        },
+        "zookeeper": {
+          "condition": "service_healthy"
+        }
+      },
+      "networks": [
+        "shared"
+      ],
+      "restart": "no",
+      "stop_grace_period": "30s",
+      "command": [
+        "middleManager"
+      ],
+      "mem_limit": "896m",
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "wget -q -O /dev/null http://localhost:8091/status/health"
+        ],
+        "interval": "10s",
+        "timeout": "5s",
+        "retries": 40
+      },
+      "labels": {
+        "greenalert.restore-test": "ga-druid-restore-example"
+      },
+      "cpus": 1,
+      "memswap_limit": "896m"
+    }
+  },
+  "volumes": {
+    "metadata-data": {
+      "labels": {
+        "greenalert.restore-test": "ga-druid-restore-example"
+      }
+    },
+    "zk-data": {
+      "labels": {
+        "greenalert.restore-test": "ga-druid-restore-example"
+      }
+    },
+    "zk-log": {
+      "labels": {
+        "greenalert.restore-test": "ga-druid-restore-example"
+      }
+    },
+    "druid-shared": {
+      "labels": {
+        "greenalert.restore-test": "ga-druid-restore-example"
+      }
+    },
+    "coordinator-data": {
+      "labels": {
+        "greenalert.restore-test": "ga-druid-restore-example"
+      }
+    },
+    "historical-data": {
+      "labels": {
+        "greenalert.restore-test": "ga-druid-restore-example"
+      }
+    },
+    "middle-data": {
+      "labels": {
+        "greenalert.restore-test": "ga-druid-restore-example"
+      }
+    },
+    "zookeeper-default-logs": {
+      "labels": {
+        "greenalert.restore-test": "ga-druid-restore-example"
+      }
+    },
+    "broker-default-opt-druid-var": {
+      "labels": {
+        "greenalert.restore-test": "ga-druid-restore-example"
+      }
+    }
+  },
+  "networks": {
+    "shared": {
+      "name": "ga-druid-restore-example-source-net",
+      "internal": true
+    }
+  },
+  "name": "ga-druid-restore-example-source"
+}

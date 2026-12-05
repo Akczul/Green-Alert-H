@@ -1,0 +1,252 @@
+{
+  "verifiedAt": "2026-12-05T13:17:18.856Z",
+  "syntheticOnly": true,
+  "productionRestored": false,
+  "engines": [
+    {
+      "engine": "MySQL",
+      "method": "mysqldump --single-transaction → instancia vacía → mysql",
+      "rows": 1,
+      "backupSha256": "61e6b02d32eec95a19b74800127be8354e0fa5e299e5c9e03d833f26d19c573d",
+      "sharedIdVerified": true,
+      "relationIndexAndTriggerRestored": true,
+      "status": "passed",
+      "elapsedMs": 38545
+    },
+    {
+      "engine": "MongoDB",
+      "method": "mongodump --archive → instancia vacía → mongorestore",
+      "rows": 1,
+      "backupSha256": "ac28a3afd69a02e3b4746f9441723429a258e9e25bca40fb37788ce5d15f48ff",
+      "sharedIdVerified": true,
+      "indexAndValidatorRestored": true,
+      "status": "passed",
+      "elapsedMs": 26769
+    },
+    {
+      "engine": "Redis",
+      "method": "RDB y directorio AOF coherente en frío → volumen nuevo",
+      "backupSha256": "e1489d17c1ef365b30e6478e69d8361859f8b2fc61acaf7463ecb7b365009903",
+      "rdbSha256": "e713d01d7bb23f17b1bf9c344d34bfeb4f32211cd2fa9734db0ad7f4ab43573f",
+      "sharedIdVerified": true,
+      "aofWriteAfterRdbRecovered": true,
+      "ttlRestored": true,
+      "status": "passed",
+      "elapsedMs": 8297
+    },
+    {
+      "engine": "Cassandra",
+      "method": "DDL y COPY de tres proyecciones → nodo vacío → consultas",
+      "rows": 3,
+      "backups": [
+        {
+          "table": "events_by_id",
+          "sha256": "d665d0d01bcc3b42e6ad9750e3d7d63f7fc152f992d4b90cba733ed3c02d9ce9"
+        },
+        {
+          "table": "events_by_report",
+          "sha256": "a61e48d04f68a3970fdc42c30d03e067db154387708b234ebcb37511106aaaa3"
+        },
+        {
+          "table": "events_by_day",
+          "sha256": "1dc0c65f748271d467b6b0242226e2e8318f189ad6d1b79f457d48ab457b9750"
+        }
+      ],
+      "sharedIdVerified": true,
+      "limit": "Backup lógico de muestra; no acredita recuperación de un clúster multinodo ni sustituye snapshots/SSTables de producción.",
+      "status": "passed",
+      "elapsedMs": 196085
+    }
+  ],
+  "druid": {
+    "runId": "ga-druid-restore-3b8ea34266",
+    "syntheticOnly": true,
+    "productionVolumesCopied": false,
+    "physicalColdRestore": true,
+    "sourceRows": [
+      {
+        "report_uuid": "00000000-0000-4000-8000-000000000019",
+        "events": 2,
+        "reportsCreated": 1
+      }
+    ],
+    "restoredRows": [
+      {
+        "report_uuid": "00000000-0000-4000-8000-000000000019",
+        "events": 2,
+        "reportsCreated": 1
+      }
+    ],
+    "volumes": [
+      {
+        "logical": "druid-shared",
+        "entries": 14,
+        "archiveSha256": "6e8f30cc5b0e083cde1a346dd0cc226c07cd216a17e773c7ecac64c04312cbe7",
+        "manifestSha256": "8b83b71010a1c1e49a2d37f4146b7d7493888c41b2ee3d2f73617909a91339b5",
+        "filesAndOwnersEqual": true
+      },
+      {
+        "logical": "broker-default-opt-druid-var",
+        "entries": 8,
+        "archiveSha256": "28a12a1f1ffc5eafd42a3f518d7c88135530d1120dfabc1e662c7db004609cbe",
+        "manifestSha256": "2171e0be9b4ad6bd4847488b59e10a5fe62d2a55d6be91c0023f1330cd795415",
+        "filesAndOwnersEqual": true
+      },
+      {
+        "logical": "historical-data",
+        "entries": 14,
+        "archiveSha256": "fb3f474c8994ff176c54cb201630f2f2e6fcc2a5c65acb5792bcc5cc37b65c02",
+        "manifestSha256": "55ba7eea047f61a150c61c164a51ddaa61f69d02d159c9f6d98ed6e380f5ffcf",
+        "filesAndOwnersEqual": true
+      },
+      {
+        "logical": "coordinator-data",
+        "entries": 6,
+        "archiveSha256": "459b4d6a4932aabe6e44283784ce6a34b995d2d5c8d6a01705ca6bf89ba092d5",
+        "manifestSha256": "b05855c86356e39577ae5dc2e4262e4bbb72c993be48bd252ab12d8c6cebe6b5",
+        "filesAndOwnersEqual": true
+      },
+      {
+        "logical": "middle-data",
+        "entries": 16,
+        "archiveSha256": "2102e3d27b071b0c629258d2188d69ee90aa0a7678aed071716561d82f9fbaf9",
+        "manifestSha256": "55c921b9264279111bf04198a1a72a0e54ae9fa71d3ed87ba141047cf9ac5290",
+        "filesAndOwnersEqual": true
+      },
+      {
+        "logical": "zk-data",
+        "entries": 3,
+        "archiveSha256": "780fa1e49bae95ed5cd162ea80d21835001dc1989b61678d6681737a4d976709",
+        "manifestSha256": "b65809791e9b9ab337ed592d4d8d0dbd1978b07cdc09f9dbeecd1f1db94c39bc",
+        "filesAndOwnersEqual": true
+      },
+      {
+        "logical": "zk-log",
+        "entries": 2,
+        "archiveSha256": "9b2b178735a25ebfde31dc388c9a2fa7ed3020f9b7e9e9fba320704f75ce0efb",
+        "manifestSha256": "771d66445fd9c05311c034161025270b725e762881f31aba660f6fc645cf3a7b",
+        "filesAndOwnersEqual": true
+      },
+      {
+        "logical": "zookeeper-default-logs",
+        "entries": 0,
+        "archiveSha256": "5ca1518789a39e373927aa35806efca7b5383c70038b65211fb3f03e5c6a94be",
+        "manifestSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "filesAndOwnersEqual": true
+      },
+      {
+        "logical": "metadata-data",
+        "entries": 190,
+        "archiveSha256": "69629d08b907fe51db36ee727b4d68b042488c5524b0e2602c3c3dc825620258",
+        "manifestSha256": "0ea63ac6af3ffed4faca493277464abb979029eb27dee9c785796777a48d5795",
+        "filesAndOwnersEqual": true
+      }
+    ],
+    "status": "passed",
+    "limit": "Muestra sintética y mismas versiones, nodo local. No acredita RPO/RTO de producción ni recuperación de un clúster distribuido completo.",
+    "minimumAvailableKiB": 1509404,
+    "productionVolumesPreserved": true,
+    "productionServicesStopped": false,
+    "elapsedMs": 256030,
+    "finishedAt": "2026-12-05T12:55:10.058Z"
+  },
+  "guards": {
+    "negativeDestinationAndMutexTestsPassed": 4,
+    "realConcurrentRunnerBlocked": true
+  },
+  "consistency": {
+    "sharedId": "00000000-0000-4000-8000-000000000019",
+    "baseValue": 19,
+    "druidEvents": 2,
+    "druidReportsCreated": 1,
+    "verifiedByStages": true
+  },
+  "limits": [
+    "Ensayo sintético con mismas versiones; no RPO/RTO productivo.",
+    "Cassandra: recuperación lógica, no SSTables multinodo.",
+    "No se restauró un clon simultáneo de las 14 aplicaciones: se consultó cada motor restaurado por etapas."
+  ],
+  "resolvedDefects": [
+    "Anuncio de host vacío en Druid aislado",
+    "Broker necesita Coordinator durante inicialización",
+    "Volúmenes anónimos declarados explícitamente",
+    "Propietario de enlaces tras extracción TAR",
+    "Sonda de arranque temporal MySQL/Mongo y presentación JSON de cqlsh"
+  ],
+  "health": {
+    "persistentServices": 14,
+    "services": [
+      {
+        "service": "analytics",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "backend-prod",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "broker",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "cassandra",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "coordinator",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "events",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "frontend",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "historical",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "metadata",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "middlemanager",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "mongo",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "mysql",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "redis",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "zookeeper",
+        "state": "running",
+        "health": "healthy"
+      }
+    ]
+  },
+  "archiveBytes": 273823744
+}

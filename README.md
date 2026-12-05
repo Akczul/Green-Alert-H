@@ -17,6 +17,8 @@ Plataforma ciudadana para registrar y consultar problemáticas ambientales. Inte
 - [Fase 3: OpenAPI, diccionarios y referencias](docs/fase3-openapi-documentacion.md).
 - [Identificación de la versión H publicada](docs/VERSION-H.md).
 
+- [Respaldo y recuperación comprobada de los cinco motores](docs/respaldo-restauracion-cinco-motores.md).
+
 ## Organización
 
 | Ruta | Responsabilidad |
