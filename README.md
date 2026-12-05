@@ -11,6 +11,7 @@ Plataforma ciudadana para registrar y consultar problemáticas ambientales. Inte
 - [Pruebas y límites comprobados](docs/cierre-smtp-ml/04-verificacion.md).
 - [Cierre hexagonal de identidad y reportes: código, puertos y pruebas](docs/hexagonal-identidad-reportes.md).
 - [Mapa de 26 funciones, archivos, líneas y demostraciones](docs/cierre-smtp-ml/05-mapa-tecnico.md).
+- [Fase 2: seguridad, permisos, parámetros y concurrencia](docs/seguridad-permisos-concurrencia.md).
 - [Matriz original de 227 criterios](docs/auditoria-final-local/05-matriz-cumplimiento-final.md).
 
 ## Organización

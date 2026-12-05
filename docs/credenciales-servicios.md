@@ -60,3 +60,7 @@ Firebase se utiliza actualmente para push web/API. La APK Android se autentica c
 Al cerrar sesión web se retira primero el token FCM propio mediante una petición autenticada con CSRF; si la API falla, la sesión se conserva para reintentar. La referencia del dispositivo se conserva para poder retirarla también después de recargar; no es un JWT ni un refresh token. La baja no puede desactivar tokens pertenecientes a otra cuenta. Verificación local: `evidencias/fcm-http-mysql.json` en la carpeta de sustentación; falta comprobar la recepción real con Firebase.
 
 GitHub y `D:\ENTREGA-GREENALERT` permanecen intactos. No compartir `.env.integracion`, `config` privado de sustentación, certificados ni JSON de cuentas de servicio en el ZIP del código.
+
+## Protección de contraseñas (fase 2)
+
+`PASSWORD_BREACH_CHECK_ENABLED=true` habilita Pwned Passwords sin clave de API. Solo se consulta un prefijo SHA-1 de cinco caracteres, con relleno; ver [privacidad, fallos y pruebas](seguridad-permisos-concurrencia.md). El corpus offline opcional usa `PASSWORD_COMPROMISED_SHA256_FILE` y `PASSWORD_COMPROMISED_SHA256_DIGEST`; guardarlo exclusivamente en `.local/password-security/`, montado de solo lectura. Ninguno de estos cambios modifica OAuth, SMTP, Firebase o Cloudinary.

@@ -1,0 +1,294 @@
+{
+  "verifiedAt": "2026-12-05T05:35:27.307Z",
+  "codeCommit": "47b33411a391e5a665da11736d6f9ee1d757e6be",
+  "publishedCodeCommit": "b3e8be519e8e6d94b9ce9dd1870079bf1ce6dfed",
+  "criteriaClosed": [
+    "S07",
+    "S24",
+    "S30",
+    "D38"
+  ],
+  "criteriaPartial": [
+    "S35"
+  ],
+  "tests": {
+    "backend": 864,
+    "securityMysql": 32,
+    "fastApi": 10,
+    "springBoot": 15,
+    "react": 6,
+    "openApi": 98,
+    "historicalResponseContracts": 71,
+    "domainObjectScenarios": 44
+  },
+  "authorizationMatrix": {
+    "routes": 98,
+    "authenticatedRoutes": 64,
+    "deniedRoleRequests": 98,
+    "source": "Express real, sesiones y MySQL aislados; casos positivos/propiedad en pruebas separadas"
+  },
+  "checks": [
+    {
+      "name": "fase2-backend-final",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T05:21:19.119Z",
+      "durationMs": 19517
+    },
+    {
+      "name": "fase2-security-matriz",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T05:29:03.848Z",
+      "durationMs": 33598
+    },
+    {
+      "name": "fase2-analytics-final",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T05:22:57.051Z",
+      "durationMs": 11096
+    },
+    {
+      "name": "fase2-events-deadline",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T05:29:29.763Z",
+      "durationMs": 49294
+    },
+    {
+      "name": "fase2-web",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T05:18:57.254Z",
+      "durationMs": 26369
+    },
+    {
+      "name": "fase2-web-lint",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T05:20:18.919Z",
+      "durationMs": 29034
+    },
+    {
+      "name": "fase2-images",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T05:20:41.455Z",
+      "durationMs": 41630
+    },
+    {
+      "name": "fase2-deploy-final",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T05:31:43.077Z",
+      "durationMs": 21498
+    },
+    {
+      "name": "fase2-salud-final",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T05:32:46.110Z",
+      "durationMs": 773
+    }
+  ],
+  "health": {
+    "persistentServices": 14,
+    "services": [
+      {
+        "service": "analytics",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "backend-prod",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "broker",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "cassandra",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "coordinator",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "events",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "frontend",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "historical",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "metadata",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "middlemanager",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "mongo",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "mysql",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "redis",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "service": "zookeeper",
+        "state": "running",
+        "health": "healthy"
+      }
+    ]
+  },
+  "breachedPasswordRealCheck": {
+    "checkedAt": "2026-12-05T05:18:42.074Z",
+    "publicKnownSample": true,
+    "blocked": true,
+    "durationMs": 929,
+    "privacy": "Solo prefijo SHA-1 de cinco caracteres; sin correos ni contraseñas de usuarios"
+  },
+  "deployedPasswordAndPoolConfig": {
+    "breachCheckEnabled": true,
+    "publicKnownSampleBlocked": true,
+    "connectionLimit": 10,
+    "queueLimit": 50,
+    "connectTimeout": 5000,
+    "read_ms": 10000,
+    "lock_seconds": 10
+  },
+  "backendFilesCompared": 17,
+  "allDeployedSourcesMatch": true,
+  "publicHistoryScan": {
+    "checkedAt": "2026-12-05T05:30:33.547Z",
+    "commits": 10,
+    "uniqueBlobs": 942,
+    "findings": 0,
+    "scope": "Valores privados configurados, PEM y correos privados conocidos; no certifica toda clase posible de dato personal"
+  },
+  "sourceMap": [
+    {
+      "criterion": "S07",
+      "file": "apps/backend/src/modules/identidad/adapters/outbound/breached-passwords.js",
+      "function": "createBreachedPasswords",
+      "startLine": 6,
+      "endLine": 63,
+      "fragment": "export function createBreachedPasswords({ fetchImpl = fetch, timeoutMs = 4000, limit = 4, maxRanges = 32, ttlMs = 600000, clock = Date.now } = {}) {\n  if (!Number.isInteger(limit) || limit < 1 || limit > 4) throw Error('Concurrencia inválida');\n  const cache = new Map(), pending = new Map();\n  const unavailable = () => new FalloCaso('unavailable', 'No se pudo comprobar la seguridad de la contraseña. Reintenta más tarde.');\n  async function range(prefix) {\n    const cached = cache.get(prefix);"
+    },
+    {
+      "criterion": "S07",
+      "file": "apps/backend/src/modules/identidad/adapters/outbound/passwords.js",
+      "function": "loadCompromisedHashes",
+      "startLine": 7,
+      "endLine": 16,
+      "fragment": "export function loadCompromisedHashes(filename, expectedDigest) {\n  if (!filename) return [];\n  if (statSync(filename).size > 32 * 1024 * 1024) throw Error('Corpus local de contraseñas excede el límite permitido');\n  const bytes = readFileSync(filename);\n  if (expectedDigest && (!/^[a-f0-9]{64}$/i.test(expectedDigest) || crypto.createHash('sha256').update(bytes).digest('hex') !== expectedDigest.toLowerCase())) throw Error('Integridad del corpus local no verificada');\n  const hashes=bytes.toString('utf8').replace(/^\\uFEFF/, '').split(/\\r?\\n/).map(line => line.trim()).filter(Boolean);"
+    },
+    {
+      "criterion": "S24",
+      "file": "apps/backend/src/modules/administracion/application/administrar-parametros.js",
+      "function": "createParametros",
+      "startLine": 4,
+      "endLine": 25,
+      "fragment": "export function createParametros({ repositorio }) {\n  return {\n    async listar(actor) {\n      exigirSuperadmin(actor);\n      const filas = await repositorio.listar();\n      return Object.entries(PARAMETROS).map(([clave, regla]) => ({ clave, ...regla,"
+    },
+    {
+      "criterion": "S24",
+      "file": "apps/backend/src/modules/administracion/adapters/outbound/mysql-parametros.js",
+      "function": "createMysqlParametros",
+      "startLine": 3,
+      "endLine": 35,
+      "fragment": "export function createMysqlParametros({ pool, disponible }) {\n  return {\n    async listar() {\n      // Compatibilidad de lectura con instalaciones anteriores a la migración aditiva.\n      if (!await disponible()) return [];\n      const [rows] = await pool.execute('SELECT clave, valor, revision FROM parametros_sistema ORDER BY clave');"
+    },
+    {
+      "criterion": "S30",
+      "file": "apps/backend/src/modules/administracion/adapters/outbound/mysql-administracion.js",
+      "function": "createMysqlAdministracion",
+      "startLine": 23,
+      "endLine": 139,
+      "fragment": "export const createMysqlAdministracion = ({ pool, jerarquiaDisponible, usuarioModel, entidadModel, correlationId = () => null }) => {\n  const scopeSql = (alcance) => {\n    if (!alcance) return { where: [], params: [] };\n    const where = [`rol IN (${alcance.roles.map(() => '?').join(', ')})`];\n    const params = [...alcance.roles];\n    if (alcance.id_entidad !== null) { where.push('id_entidad = ?'); params.push(alcance.id_entidad); }"
+    },
+    {
+      "criterion": "D38",
+      "file": "apps/backend/src/modules/zonas-riesgo/adapters/outbound/redis-cache.js",
+      "function": "createRedisCache",
+      "startLine": 6,
+      "endLine": 53,
+      "fragment": "export function createRedisCache({ url, pool, ttlSeconds = 300, prefix = 'greenalert:zonas:public:v1', client }) {\n  const redis = client ?? createClient({ url, disableOfflineQueue: true,\n    socket: { connectTimeout: 500, reconnectStrategy: retries => Math.min(100 * (retries + 1), 2000) } });\n  const metrics = { hits: 0, misses: 0, errors: 0, operations: 0, latencyMs: 0, invalidations: 0 };\n  redis.on('error', () => { metrics.errors++; });\n  if (!client) void redis.connect().catch(() => { metrics.errors++; });"
+    },
+    {
+      "criterion": "D38",
+      "file": "apps/backend/src/modules/integracion/adapters/outbound/outbox.js",
+      "function": "createOutbox",
+      "startLine": 3,
+      "endLine": 45,
+      "fragment": "export function createOutbox({ pool, publish }) {\n  return {\n    async drain(limit = 32) {\n      if (!Number.isInteger(limit) || limit < 1 || limit > 128) throw new RangeError('Lote outbox entre 1 y 128');\n      const connection = await pool.getConnection();\n      let locked = false;"
+    },
+    {
+      "criterion": "D38",
+      "file": "apps/analytics/greenalert_analytics/runtime.py",
+      "function": "ComputeRuntime.execute_many",
+      "startLine": 37,
+      "endLine": 78,
+      "fragment": "    async def execute_many(self, function, arguments, timeout=None):\n        \"\"\"Un grupo acotado; mantiene el cupo hasta finalizar TODOS sus hijos, incluso si uno falla.\"\"\"\n        if not 1 <= len(arguments) <= self.workers:\n            raise ValueError(\"Grupo CPU fuera del límite de trabajadores\")\n        self.available()"
+    },
+    {
+      "criterion": "D38",
+      "file": "apps/analytics/greenalert_analytics/runtime.py",
+      "function": "ComputeRuntime.execute",
+      "startLine": 80,
+      "endLine": 111,
+      "fragment": "    async def execute(self, function, *args):\n        self.available()\n        try:\n            await asyncio.wait_for(self.slots.acquire(), timeout=0.05)\n        except TimeoutError:"
+    },
+    {
+      "criterion": "D38",
+      "file": "apps/events/src/main/java/org/greenalert/events/application/EventService.java",
+      "function": "EventService.batch",
+      "startLine": 47,
+      "endLine": 68,
+      "fragment": "    public List<Receipt> batch(List<EnvironmentalEvent> events, boolean concurrent) {\n        events.forEach(EnvironmentalEvent::checkTimestamp);\n        if(!concurrent) return events.stream().map(this::register).toList();\n        var futures=new ArrayList<Future<Receipt>>();\n        try {"
+    }
+  ],
+  "limitations": [
+    "S35 requiere prueba humana de custodia individual.",
+    "Matriz por capas y categorías de objetos, no prueba formal de toda intercalación posible.",
+    "Fallos de pool CPU se rechazan con 503 hasta reiniciar; cancelar HTTP no equivale a detener código nativo.",
+    "Pruebas Java y Python con dobles/datos sintéticos y sin red; MySQL fue un motor real aislado.",
+    "No se cambiaron contraseñas existentes ni factores MFA ni se crearon administradores."
+  ],
+  "httpsDemoCheck": {
+    "checkedAt": "2026-12-05T05:24:33.905Z",
+    "status": "passed",
+    "checks": [
+      "Admin sin TOTP rechazado; no se omite MFA",
+      "Admin con factor existente accede; política del servidor 8 con MFA garantizado",
+      "Ciudadano entra sin TOTP; política de contraseña nueva 15",
+      "Perfil propio permitido y panel administrativo prohibido a ciudadano",
+      "Token de recuperación inexistente no revela política ni cuenta",
+      "Cierre de ambas sesiones propias y rechazo posterior de access"
+    ],
+    "scope": "API HTTPS automatizada con cuentas demo existentes; no cambia contraseñas/factores ni suplanta aceptación humana."
+  },
+  "composedPasswordPolicyCheck": {
+    "publicPublishedPhrase": true,
+    "localBlocked": false,
+    "composedPolicyRejected": true,
+    "noAccountCreated": true
+  }
+}

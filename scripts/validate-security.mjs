@@ -273,6 +273,7 @@ try {
       await api(row.method,route,body,null,401);anonymous++;
       for(const [role,token] of Object.entries(identities)) if(!row.roles.includes(role)) {await api(row.method,route,body,token,403);vertical++;}
     }
+    await mkdir(path.join(root,'.local/mysql-validation'),{recursive:true});
     await writeFile(path.join(root,'.local/mysql-validation/authorization-matrix.json'),JSON.stringify({routes:policy.routes.length,authenticatedRoutes:anonymous,deniedRoleRequests:vertical,source:'Express real, sesiones y MySQL aislados; casos positivos/propiedad en pruebas separadas'},null,2));
     assert.ok(anonymous>50&&vertical>50);
   });

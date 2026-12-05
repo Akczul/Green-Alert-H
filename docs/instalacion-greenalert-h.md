@@ -35,3 +35,7 @@ Configurar Google/Microsoft/Firebase/Cloudinary/SMTP según [credenciales](crede
 `npm.cmd run test:cierre -- --plan` enumera el procedimiento local por backend, web, móvil y salud. Los pasos de integración requieren servicios y herramientas preparados; consultar [resultados comprobados](cierre-smtp-ml/04-verificacion.md). Benchmarks y aceptación SMTP se documentan por separado. No se ejecutan ni publican workflows automáticos.
 
 La recuperación SMTP fue aceptada personalmente en el equipo original. El modelo integrado usa Ridge con CV temporal paralela; la demostración es sintética. La APK nueva quedó pendiente tras interrumpirse Docker/WSL durante CMake; conservar la APK anterior como artefacto histórico. No declarar una nueva instalación física hasta completarla. No se debe repetir la compilación costosa antes de estabilizar Docker.
+
+## Actualización de seguridad y permisos (fase 2)
+
+Consulta [la migración aditiva 026, las variables y los límites operativos](seguridad-permisos-concurrencia.md). Las bases existentes requieren únicamente `node scripts/migrar-parametros.mjs` dentro del backend actualizado; no ejecutar el esquema completo. Compose conserva nombre de proyecto y volúmenes. `PASSWORD_BREACH_CHECK_ENABLED=true` activa comprobación de filtraciones sin correo, contraseña ni hash completo; no necesita una clave de proveedor.
