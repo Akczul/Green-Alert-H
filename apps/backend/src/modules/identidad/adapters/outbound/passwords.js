@@ -4,12 +4,15 @@ import { readFileSync, statSync } from 'node:fs';
 const scrypt = promisify(crypto.scrypt);
 const common = new Set(JSON.parse(readFileSync(new URL('./data/common-passwords.json', import.meta.url), 'utf8')));
 const knownLong = new Set(['passwordpassword', 'passwordpasswordpassword', 'password123456789', '12345678901234567890', 'correcthorsebatterystaple', 'administrador123456']);
-export function loadCompromisedHashes(filename) {
+export function loadCompromisedHashes(filename, expectedDigest) {
   if (!filename) return [];
   if (statSync(filename).size > 32 * 1024 * 1024) throw Error('Corpus local de contraseñas excede el límite permitido');
-  const hashes=readFileSync(filename,'utf8').split(/\r?\n/).filter(Boolean);
+  const bytes = readFileSync(filename);
+  if (expectedDigest && (!/^[a-f0-9]{64}$/i.test(expectedDigest) || crypto.createHash('sha256').update(bytes).digest('hex') !== expectedDigest.toLowerCase())) throw Error('Integridad del corpus local no verificada');
+  const hashes=bytes.toString('utf8').replace(/^\uFEFF/, '').split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+  if (!hashes.length) throw Error('Corpus local de contraseñas vacío');
   if(hashes.some(hash=>!/^[a-f0-9]{64}$/i.test(hash))) throw Error('Corpus local de contraseñas inválido; usar SHA-256 por línea');
-  return hashes;
+  return [...new Set(hashes.map(hash => hash.toLowerCase()))];
 }
 export function createPasswordBlocklist({ compromisedHashes = [] } = {}) {
   if(compromisedHashes.some(hash=>!/^[a-f0-9]{64}$/i.test(hash))) throw Error('Corpus local de contraseñas inválido');
@@ -26,7 +29,7 @@ export function createPasswordBlocklist({ compromisedHashes = [] } = {}) {
   };
 }
 // Corpus de hashes opcional y exclusivamente local: jamás se consulta una API con la contraseña.
-export const passwordBlocklist=createPasswordBlocklist({compromisedHashes:loadCompromisedHashes(process.env.PASSWORD_COMPROMISED_SHA256_FILE)});
+export const passwordBlocklist=createPasswordBlocklist({compromisedHashes:loadCompromisedHashes(process.env.PASSWORD_COMPROMISED_SHA256_FILE, process.env.PASSWORD_COMPROMISED_SHA256_DIGEST)});
 
 // Mismo formato salt:key y parámetros históricos; no invalida hashes existentes.
 export const hashPassword = async (password) => {

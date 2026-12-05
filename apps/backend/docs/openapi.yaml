@@ -6281,3 +6281,156 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ApiError"
+  /admin/parametros:
+    get:
+      tags:
+        - Administración
+      summary: Consultar parámetros operativos; solo superadministrador
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            clave:
+                              type: string
+                            valor:
+                              type: integer
+                            revision:
+                              type: integer
+                            min:
+                              type: integer
+                            max:
+                              type: integer
+                            inicial:
+                              type: integer
+                          required:
+                            - clave
+                            - valor
+                            - revision
+                    required:
+                      - items
+                required:
+                  - status
+                  - message
+                  - data
+        "400":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          description: Revisión obsoleta
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /admin/parametros/{clave}:
+    patch:
+      tags:
+        - Administración
+      summary: Cambiar parámetro con revisión y auditoría; solo superadministrador
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      clave:
+                        type: string
+                      valor:
+                        type: integer
+                      revision:
+                        type: integer
+                      min:
+                        type: integer
+                      max:
+                        type: integer
+                      inicial:
+                        type: integer
+                    required:
+                      - clave
+                      - valor
+                      - revision
+                required:
+                  - status
+                  - message
+                  - data
+        "400":
+          description: Entrada inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          description: Revisión obsoleta
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+      parameters:
+        - in: path
+          name: clave
+          required: true
+          schema:
+            type: string
+            enum:
+              - usuarios.pagina_por_defecto
+              - auditoria.pagina_por_defecto
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                valor:
+                  type: integer
+                  minimum: 10
+                  maximum: 100
+                revision:
+                  type: integer
+                  minimum: 0
+              required:
+                - valor
+                - revision

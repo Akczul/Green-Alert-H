@@ -75,6 +75,14 @@ set('/notificaciones','get',ref('NotificacionesPagina'));set('/notificaciones/co
 set('/notificaciones/fcm-token','post',object({id_fcm_token:{type:'integer',nullable:true},token_hash:str,registrado:bool},['id_fcm_token','token_hash','registrado']));set('/notificaciones/fcm-token','delete',nil);
 set('/notificaciones/marcar-todas','patch',object({actualizadas:int},['actualizadas']));
 for(const[p,m]of [['/notificaciones/{uuid}/leida','patch'],['/notificaciones/{uuid}','delete']])set(p,m,object({uuid:{type:'string',format:'uuid'}},['uuid']));
+for (const [path, method, summary] of [['/admin/parametros','get','Consultar parámetros operativos; solo superadministrador'],['/admin/parametros/{clave}','patch','Cambiar parámetro con revisión y auditoría; solo superadministrador']]) {
+ spec.paths[path] ??= {};
+ spec.paths[path][method] ??= {tags:['Administración'],summary,security:[{bearerAuth:[]}],responses:{'200':{description:'Operación completada'},'400':{description:'Entrada inválida'},'409':{description:'Revisión obsoleta'}}};
+ if(method==='patch')spec.paths[path][method].parameters=[{in:'path',name:'clave',required:true,schema:{type:'string',enum:['usuarios.pagina_por_defecto','auditoria.pagina_por_defecto']}}];
+}
+const parametro=object({clave:str,valor:int,revision:int,min:int,max:int,inicial:int},['clave','valor','revision']);
+set('/admin/parametros','get',object({items:array(parametro)},['items']));
+set('/admin/parametros/{clave}','patch',parametro);
 set('/admin/usuarios','get',page('usuarios','Usuario'));
 set('/admin/usuarios/stats','get',object({usuarios:object(Object.fromEntries(['total','ciudadanos','moderadores','admins','entidades','activos','inactivos','nuevos_este_mes'].map(k=>[k,num]))),reportes:ref('StatsReportes')},['usuarios','reportes']));
 for(const[p,m]of [['/admin/usuarios/{id}','get'],['/admin/usuarios/{id}/rol','patch'],['/admin/usuarios/{id}/estado','patch']])set(p,m,object({usuario:ref('Usuario')},['usuario']));
@@ -99,6 +107,7 @@ for(const[path,item]of Object.entries(spec.paths))for(const[method,op]of Object.
  if(path.endsWith('/callback')){op.responses['303']??={description:'Redirección al frontend con código opaco de un solo uso en fragmento; nunca tokens de proveedor.',headers:{Location:{schema:{type:'string',format:'uri'}}}};}
 }
 const body=(p,m,schema,required=true,media='application/json')=>{spec.paths[p][m].requestBody=request(schema,required,media);};
+body('/admin/parametros/{clave}','patch',object({valor:{type:'integer',minimum:10,maximum:100},revision:{type:'integer',minimum:0}},['valor','revision']));
 body('/auth/forgot-password','post',object({email:{type:'string',format:'email'}},['email']));
 body('/auth/notificaciones','patch',{oneOf:[ref('Preferencias'),object({preferences:ref('Preferencias')},['preferences'])]});
 body('/auth/verificar-email','post',{oneOf:[object({otp_code:{type:'string',pattern:'^\\d{6}$'}},['otp_code']),object({codigo:{type:'string',pattern:'^\\d{6}$'}},['codigo'])]});

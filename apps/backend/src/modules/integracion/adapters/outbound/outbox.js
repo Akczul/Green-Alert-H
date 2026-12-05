@@ -3,6 +3,7 @@
 export function createOutbox({ pool, publish }) {
   return {
     async drain(limit = 32) {
+      if (!Number.isInteger(limit) || limit < 1 || limit > 128) throw new RangeError('Lote outbox entre 1 y 128');
       const connection = await pool.getConnection();
       let locked = false;
       try {

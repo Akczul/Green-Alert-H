@@ -5,6 +5,7 @@ import { RefreshTokenModel } from '../models/refresh-token.model.js';
 import { createSeguridad } from '../modules/identidad/application/seguridad.js';
 import { createMysqlSessionReader } from '../modules/identidad/adapters/outbound/mysql-session-reader.js';
 import { passwordBlocklist } from '../modules/identidad/adapters/outbound/passwords.js';
+import { createBreachedPasswords } from '../modules/identidad/adapters/outbound/breached-passwords.js';
 import { createAuthMiddleware } from '../modules/identidad/adapters/inbound/auth-middleware.js';
 import { createSessionLimits } from '../modules/identidad/adapters/outbound/session-limits.js';
 import { createWebSession } from '../modules/identidad/adapters/inbound/web-session.js';
@@ -15,6 +16,7 @@ export const sessionLimits = process.env.SESSION_LIMITS_ENABLED === 'true' ? cre
   pool, idleSeconds: Number(process.env.SESSION_IDLE_SECONDS ?? 1800), maxSeconds: Number(process.env.SESSION_MAX_SECONDS ?? 604800),
 }) : null;
 const reader = createMysqlSessionReader({ pool });
+const breached = process.env.PASSWORD_BREACH_CHECK_ENABLED === 'true' ? createBreachedPasswords() : null;
 export const seguridad = createSeguridad({
   tokens: { verify: (token) => jwt.verify(token, process.env.JWT_SECRET, { algorithms: ['HS256'] }) },
   sesiones: {
@@ -28,7 +30,8 @@ export const seguridad = createSeguridad({
     revokeAllForUser: (id) => RefreshTokenModel.revokeAllForUser(id),
   },
   usuarios: reader, identificadores: { next: randomUUID },
-  passwords: { ...passwordBlocklist, mfaGuaranteed: user => adminMfa?.isGuaranteed(user) ?? false },
+  passwords: { isBlocked: async (value, original) => passwordBlocklist.isBlocked(value, original) || (breached ? await breached.isBlocked(original) : false),
+    mfaGuaranteed: user => adminMfa?.isGuaranteed(user) ?? false },
 });
 export const { verifyToken, optionalAuth } = createAuthMiddleware({ verificarAcceso: (token) => seguridad.verificarAcceso(token) });
 export const passwordPolicyQueries = createPasswordPolicyQueries({

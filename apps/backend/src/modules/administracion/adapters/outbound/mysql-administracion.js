@@ -1,4 +1,4 @@
-import { Conflicto } from '../../domain/jerarquia.js';
+import { Conflicto, PermisoDenegado, autorizarGestion, decidirCambioRol, estadoRol } from '../../domain/jerarquia.js';
 
 // Adaptador MySQL del módulo administrativo. MySQL es la fuente de verdad de usuarios, roles y auditoría.
 // Recibe pool y funciones de compatibilidad por fábrica; no lee entorno ni conoce Express.
@@ -42,7 +42,7 @@ export const createMysqlAdministracion = ({ pool, jerarquiaDisponible, usuarioMo
       const enabled = await jerarquiaDisponible();
       const [rows] = await pool.execute(
         enabled
-          ? 'SELECT id_usuario, rol, id_entidad, nivel_admin, ambito_entidad, activo FROM usuarios WHERE id_usuario = ? AND deleted_at IS NULL LIMIT 1'
+          ? 'SELECT id_usuario, rol, id_entidad, nivel_admin, ambito_entidad, activo, auth_version FROM usuarios WHERE id_usuario = ? AND deleted_at IS NULL LIMIT 1'
           : 'SELECT id_usuario, rol, id_entidad, activo FROM usuarios WHERE id_usuario = ? AND deleted_at IS NULL LIMIT 1',
         [id]);
       const row = rows[0];
@@ -69,16 +69,29 @@ export const createMysqlAdministracion = ({ pool, jerarquiaDisponible, usuarioMo
 
   const cambios = {
     // Cambio, comprobación del último superadministrador y auditoría en una sola transacción.
-    async aplicar({ actorId, targetId, accion, cambio, anterior, protegerUltimoSuperadmin }) {
+    async aplicar({ actorId, actorVersion, targetId, accion, cambio, anterior, protegerUltimoSuperadmin }) {
       const enabled = await jerarquiaDisponible();
       const conn = await pool.getConnection();
       try {
         await conn.beginTransaction();
-        if (enabled && protegerUltimoSuperadmin) {
-          // FOR UPDATE serializa degradaciones simultáneas entre superadministradores.
-          const [rows] = await conn.execute(
-            "SELECT id_usuario FROM usuarios WHERE rol = 'admin' AND nivel_admin = 'global' AND activo = 1 AND deleted_at IS NULL FOR UPDATE");
-          if (!rows.some((row) => Number(row.id_usuario) !== Number(targetId))) {
+        if (enabled) {
+          // Orden común para todos los cambios: serializa promoción, revocación y cambio de ámbito.
+          const [admins] = await conn.execute("SELECT id_usuario, rol, id_entidad, nivel_admin, ambito_entidad, activo, auth_version FROM usuarios WHERE rol = 'admin' AND deleted_at IS NULL ORDER BY id_usuario FOR UPDATE");
+          const actor = admins.find(row => Number(row.id_usuario) === Number(actorId));
+          if (!actor || Number(actor.activo) !== 1 || (actorVersion !== undefined && Number(actor.auth_version) !== Number(actorVersion))) {
+            throw new PermisoDenegado('Los permisos administrativos cambiaron. Inicia sesión de nuevo.');
+          }
+          const [targets] = await conn.execute('SELECT id_usuario, rol, id_entidad, nivel_admin, ambito_entidad, activo FROM usuarios WHERE id_usuario = ? AND deleted_at IS NULL FOR UPDATE', [targetId]);
+          const target = targets[0];
+          if (!target) { await conn.rollback(); return false; }
+          const decision = accion === 'cambiar_rol'
+            ? decidirCambioRol(actor, target, cambio) : autorizarGestion(actor, target, accion);
+          const actual = accion === 'cambiar_rol' ? estadoRol(target) : accion === 'eliminar' ? { eliminado: false } : { activo: Number(target.activo) };
+          if (Object.keys(anterior ?? {}).some(key => actual[key] !== anterior[key])) {
+            throw new Conflicto('El usuario cambió durante la operación. Actualiza la página.');
+          }
+          protegerUltimoSuperadmin = decision.degradaSuperadmin;
+          if (protegerUltimoSuperadmin && !admins.some(row => Number(row.id_usuario) !== Number(targetId) && row.nivel_admin === 'global' && Number(row.activo) === 1)) {
             throw new Conflicto('Debe existir al menos otro superadministrador activo.');
           }
         }

@@ -10,16 +10,21 @@ export function createRedisCache({ url, pool, ttlSeconds = 300, prefix = 'greena
   redis.on('error', () => { metrics.errors++; });
   if (!client) void redis.connect().catch(() => { metrics.errors++; });
   const key = (name, revision) => `${prefix}:${revision}:${createHash('sha256').update(name).digest('hex')}`;
+  let active = 0;
   async function operation(fn, fallback) {
     const start = performance.now();
+    let timer;
     try {
-      if (!redis.isReady) return fallback;
-      return await Promise.race([fn(), new Promise((_, reject) => {
-        const timer = setTimeout(() => reject(new Error('Tiempo de caché agotado')), 600);
+      if (!redis.isReady || active >= 16) return fallback;
+      active++;
+      // El timeout del consumidor no devuelve un cupo aún ocupado por una orden Redis.
+      const work = Promise.resolve().then(fn).finally(() => { active--; });
+      return await Promise.race([work, new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error('Tiempo de caché agotado')), 600);
         timer.unref?.();
       })]);
     } catch { metrics.errors++; return fallback; }
-    finally { metrics.operations++; metrics.latencyMs += performance.now() - start; }
+    finally { clearTimeout(timer); metrics.operations++; metrics.latencyMs += performance.now() - start; }
   }
   return {
     async getRevision() {

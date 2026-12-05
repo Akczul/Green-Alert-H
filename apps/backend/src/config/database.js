@@ -42,7 +42,15 @@ const pool = mysql.createPool({
   ssl:              getSslConfig(),
   connectionLimit:  10,
   waitForConnections: true,
-  queueLimit:       0,
+  queueLimit:       50,
+  connectTimeout:  5000,
+});
+
+// Límites del motor, sin simular cancelación mediante Promise.race sobre escrituras.
+pool.on('connection', connection => {
+  connection.query('SET SESSION max_execution_time=10000, innodb_lock_wait_timeout=10', error => {
+    if (error) connection.destroy();
+  });
 });
 
 // verifica la conexión al iniciar el servidor

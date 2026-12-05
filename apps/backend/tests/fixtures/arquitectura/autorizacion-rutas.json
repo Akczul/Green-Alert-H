@@ -1,0 +1,1084 @@
+{
+  "version": 1,
+  "description": "Política revisada por ruta y método. Las puertas HTTP se prueban separadas de la autorización de objetos y la persistencia real; no sustituye estas pruebas.",
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "publico"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/refresh",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/oauth/exchange",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/logout",
+      "authentication": "conditional_logout",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/verify-email",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/forgot-password",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/reset-password",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/reset-password/policy",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/password-policy",
+      "authentication": "required",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/perfil",
+      "authentication": "required",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "PATCH",
+      "path": "/auth/perfil",
+      "authentication": "required",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "PATCH",
+      "path": "/auth/avatar",
+      "authentication": "required",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "PATCH",
+      "path": "/auth/cambiar-contrasena",
+      "authentication": "required",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "PATCH",
+      "path": "/auth/notificaciones",
+      "authentication": "required",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/enviar-verificacion",
+      "authentication": "required",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/verificar-email",
+      "authentication": "required",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/google/url",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/google",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/google/login",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/google/callback",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/facebook/url",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/facebook",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/facebook/callback",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/microsoft/url",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/microsoft/callback",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "GET",
+      "path": "/reportes/stats",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "publico"
+    },
+    {
+      "method": "GET",
+      "path": "/reportes/stats/categoria",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "publico"
+    },
+    {
+      "method": "GET",
+      "path": "/reportes/stats/timeline",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "publico"
+    },
+    {
+      "method": "GET",
+      "path": "/reportes/stats/heatmap",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "publico"
+    },
+    {
+      "method": "GET",
+      "path": "/reportes/stats/ia",
+      "authentication": "required",
+      "roles": [
+        "moderador",
+        "admin"
+      ],
+      "scope": "publico"
+    },
+    {
+      "method": "GET",
+      "path": "/reportes/zonas-riesgo",
+      "authentication": "required",
+      "roles": [
+        "moderador",
+        "admin"
+      ],
+      "scope": "publico"
+    },
+    {
+      "method": "GET",
+      "path": "/reportes/alertas-predictivas",
+      "authentication": "optional",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "publico"
+    },
+    {
+      "method": "GET",
+      "path": "/reportes/trending",
+      "authentication": "optional",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "publico"
+    },
+    {
+      "method": "GET",
+      "path": "/reportes/export",
+      "authentication": "required",
+      "roles": [
+        "moderador",
+        "admin"
+      ],
+      "scope": "publico"
+    },
+    {
+      "method": "GET",
+      "path": "/reportes/mis-reportes",
+      "authentication": "required",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "publico"
+    },
+    {
+      "method": "POST",
+      "path": "/reportes/analizar-imagen",
+      "authentication": "required",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "publico"
+    },
+    {
+      "method": "POST",
+      "path": "/reportes/sugerir-contenido",
+      "authentication": "required",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "publico"
+    },
+    {
+      "method": "GET",
+      "path": "/reportes",
+      "authentication": "optional",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "publico"
+    },
+    {
+      "method": "POST",
+      "path": "/reportes/:id/like",
+      "authentication": "required",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "reporte_propiedad_y_ambito"
+    },
+    {
+      "method": "POST",
+      "path": "/reportes/:id/asignaciones",
+      "authentication": "required",
+      "roles": [
+        "moderador",
+        "admin"
+      ],
+      "scope": "reporte_propiedad_y_ambito"
+    },
+    {
+      "method": "GET",
+      "path": "/reportes/:id/evidencias",
+      "authentication": "required",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "reporte_propiedad_y_ambito"
+    },
+    {
+      "method": "POST",
+      "path": "/reportes/:id/evidencias",
+      "authentication": "required",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "reporte_propiedad_y_ambito"
+    },
+    {
+      "method": "DELETE",
+      "path": "/reportes/:id/evidencias/:evidenciaId",
+      "authentication": "required",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "reporte_propiedad_y_ambito"
+    },
+    {
+      "method": "GET",
+      "path": "/reportes/:id",
+      "authentication": "optional",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "reporte_propiedad_y_ambito"
+    },
+    {
+      "method": "POST",
+      "path": "/reportes",
+      "authentication": "required",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "publico"
+    },
+    {
+      "method": "PATCH",
+      "path": "/reportes/:id",
+      "authentication": "required",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "reporte_propiedad_y_ambito"
+    },
+    {
+      "method": "DELETE",
+      "path": "/reportes/:id",
+      "authentication": "required",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "reporte_propiedad_y_ambito"
+    },
+    {
+      "method": "GET",
+      "path": "/categorias/estadisticas/resumen",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "publico"
+    },
+    {
+      "method": "GET",
+      "path": "/categorias/estadisticas/por-severidad",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "publico"
+    },
+    {
+      "method": "GET",
+      "path": "/categorias",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "publico"
+    },
+    {
+      "method": "POST",
+      "path": "/categorias",
+      "authentication": "required",
+      "roles": [
+        "admin"
+      ],
+      "scope": "superadministrador"
+    },
+    {
+      "method": "PATCH",
+      "path": "/categorias/:codigo",
+      "authentication": "required",
+      "roles": [
+        "admin"
+      ],
+      "scope": "superadministrador"
+    },
+    {
+      "method": "PATCH",
+      "path": "/categorias/:codigo/estado",
+      "authentication": "required",
+      "roles": [
+        "admin"
+      ],
+      "scope": "superadministrador"
+    },
+    {
+      "method": "GET",
+      "path": "/categorias/:codigo/reportes",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "publico"
+    },
+    {
+      "method": "GET",
+      "path": "/categorias/:codigo",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "publico"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/usuarios/stats",
+      "authentication": "required",
+      "roles": [
+        "admin"
+      ],
+      "scope": "jerarquia_usuarios"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/usuarios",
+      "authentication": "required",
+      "roles": [
+        "admin"
+      ],
+      "scope": "jerarquia_usuarios"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/usuarios/:id",
+      "authentication": "required",
+      "roles": [
+        "admin"
+      ],
+      "scope": "jerarquia_usuarios"
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/usuarios/:id/rol",
+      "authentication": "required",
+      "roles": [
+        "admin"
+      ],
+      "scope": "jerarquia_usuarios"
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/usuarios/:id/estado",
+      "authentication": "required",
+      "roles": [
+        "admin"
+      ],
+      "scope": "jerarquia_usuarios"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/usuarios/:id",
+      "authentication": "required",
+      "roles": [
+        "admin"
+      ],
+      "scope": "jerarquia_usuarios"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/parametros",
+      "authentication": "required",
+      "roles": [
+        "admin"
+      ],
+      "scope": "superadministrador"
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/parametros/:clave",
+      "authentication": "required",
+      "roles": [
+        "admin"
+      ],
+      "scope": "superadministrador"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/auditoria",
+      "authentication": "required",
+      "roles": [
+        "admin"
+      ],
+      "scope": "superadministrador"
+    },
+    {
+      "method": "POST",
+      "path": "/chatbot/mensaje",
+      "authentication": "optional",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "publico"
+    },
+    {
+      "method": "GET",
+      "path": "/chatbot/faqs",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "publico"
+    },
+    {
+      "method": "GET",
+      "path": "/notificaciones/contador",
+      "authentication": "required",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "POST",
+      "path": "/notificaciones/fcm-token",
+      "authentication": "required",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "DELETE",
+      "path": "/notificaciones/fcm-token",
+      "authentication": "required",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "PATCH",
+      "path": "/notificaciones/marcar-todas",
+      "authentication": "required",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "GET",
+      "path": "/notificaciones",
+      "authentication": "required",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "PATCH",
+      "path": "/notificaciones/:uuid/leida",
+      "authentication": "required",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "DELETE",
+      "path": "/notificaciones/:uuid",
+      "authentication": "required",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "identidad_propia"
+    },
+    {
+      "method": "GET",
+      "path": "/entidades",
+      "authentication": "required",
+      "roles": [
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "entidad_autenticada"
+    },
+    {
+      "method": "GET",
+      "path": "/entidades/:id/reportes",
+      "authentication": "required",
+      "roles": [
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "entidad_autenticada"
+    },
+    {
+      "method": "GET",
+      "path": "/entidades/mis-alertas",
+      "authentication": "required",
+      "roles": [
+        "entidad"
+      ],
+      "scope": "entidad_autenticada"
+    },
+    {
+      "method": "GET",
+      "path": "/entidades/mis-alertas/no-leidas",
+      "authentication": "required",
+      "roles": [
+        "entidad"
+      ],
+      "scope": "entidad_autenticada"
+    },
+    {
+      "method": "GET",
+      "path": "/entidades/mis-alertas/no-leidas/count",
+      "authentication": "required",
+      "roles": [
+        "entidad"
+      ],
+      "scope": "entidad_autenticada"
+    },
+    {
+      "method": "PATCH",
+      "path": "/entidades/mis-alertas/leer-todas",
+      "authentication": "required",
+      "roles": [
+        "entidad"
+      ],
+      "scope": "entidad_autenticada"
+    },
+    {
+      "method": "PATCH",
+      "path": "/entidades/mis-alertas/:id/leer",
+      "authentication": "required",
+      "roles": [
+        "entidad"
+      ],
+      "scope": "entidad_autenticada"
+    },
+    {
+      "method": "PATCH",
+      "path": "/entidades/mis-alertas/:id",
+      "authentication": "required",
+      "roles": [
+        "entidad"
+      ],
+      "scope": "entidad_autenticada"
+    },
+    {
+      "method": "GET",
+      "path": "/entidades/mis-reportes",
+      "authentication": "required",
+      "roles": [
+        "entidad"
+      ],
+      "scope": "entidad_autenticada"
+    },
+    {
+      "method": "GET",
+      "path": "/entidades/mis-reportes/:id",
+      "authentication": "required",
+      "roles": [
+        "entidad"
+      ],
+      "scope": "entidad_autenticada"
+    },
+    {
+      "method": "PATCH",
+      "path": "/entidades/mis-reportes/:id/atencion",
+      "authentication": "required",
+      "roles": [
+        "entidad"
+      ],
+      "scope": "entidad_autenticada"
+    },
+    {
+      "method": "POST",
+      "path": "/integracion/analisis/riesgo",
+      "authentication": "required",
+      "roles": [
+        "moderador",
+        "admin"
+      ],
+      "scope": "analitica_por_usuario"
+    },
+    {
+      "method": "POST",
+      "path": "/integracion/ml/entrenamientos",
+      "authentication": "required",
+      "roles": [
+        "moderador",
+        "admin"
+      ],
+      "scope": "analitica_por_usuario"
+    },
+    {
+      "method": "GET",
+      "path": "/integracion/ml/entrenamientos",
+      "authentication": "required",
+      "roles": [
+        "moderador",
+        "admin"
+      ],
+      "scope": "analitica_por_usuario"
+    },
+    {
+      "method": "GET",
+      "path": "/integracion/ml/entrenamientos/:id",
+      "authentication": "required",
+      "roles": [
+        "moderador",
+        "admin"
+      ],
+      "scope": "analitica_por_usuario"
+    },
+    {
+      "method": "GET",
+      "path": "/integracion/ml/modelos/:id",
+      "authentication": "required",
+      "roles": [
+        "moderador",
+        "admin"
+      ],
+      "scope": "analitica_por_usuario"
+    },
+    {
+      "method": "POST",
+      "path": "/integracion/ml/modelos/:id/predecir",
+      "authentication": "required",
+      "roles": [
+        "moderador",
+        "admin"
+      ],
+      "scope": "analitica_por_usuario"
+    },
+    {
+      "method": "GET",
+      "path": "/integracion/ml/resumen",
+      "authentication": "required",
+      "roles": [
+        "moderador",
+        "admin"
+      ],
+      "scope": "analitica_por_usuario"
+    },
+    {
+      "method": "GET",
+      "path": "/integracion/reportes/:id/historial",
+      "authentication": "required",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "reporte_propiedad_y_ambito"
+    },
+    {
+      "method": "GET",
+      "path": "/integracion/indicadores",
+      "authentication": "required",
+      "roles": [
+        "moderador",
+        "admin"
+      ],
+      "scope": "analitica_por_usuario"
+    },
+    {
+      "method": "GET",
+      "path": "/integracion/cache/metricas",
+      "authentication": "required",
+      "roles": [
+        "admin"
+      ],
+      "scope": "superadministrador"
+    },
+    {
+      "method": "POST",
+      "path": "/integracion/eventos/reenviar",
+      "authentication": "required",
+      "roles": [
+        "admin"
+      ],
+      "scope": "superadministrador"
+    },
+    {
+      "method": "POST",
+      "path": "/integracion/eventos/reconciliar/:day",
+      "authentication": "required",
+      "roles": [
+        "admin"
+      ],
+      "scope": "superadministrador"
+    }
+  ]
+}

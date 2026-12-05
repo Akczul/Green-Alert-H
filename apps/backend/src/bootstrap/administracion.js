@@ -1,4 +1,6 @@
 // Composition root del módulo administrativo (jerarquía superadministrador / administrador de ámbito).
+import { createParametros } from '../modules/administracion/application/administrar-parametros.js';
+import { createMysqlParametros } from '../modules/administracion/adapters/outbound/mysql-parametros.js';
 import pool from '../config/database.js';
 import { columnExists, tableExists } from '../config/schema-compat.js';
 import { UsuarioModel } from '../models/usuario.model.js';
@@ -23,5 +25,6 @@ const actorDe = async (req) => {
   return state && Number(state.activo) === 1 ? { ...state, sub: Number(state.id_usuario) } : null;
 };
 
-export const adminHttp = createAdminHttp({ administracion, actorDe, successResponse, errorResponse });
+const parametros = createParametros({ repositorio: createMysqlParametros({ pool, disponible: () => tableExists('parametros_sistema') }) });
+export const adminHttp = createAdminHttp({ administracion, parametros, actorDe, successResponse, errorResponse });
 export const statsUsuarios=adminHttp.estadisticas;

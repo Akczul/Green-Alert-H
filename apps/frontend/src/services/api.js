@@ -233,6 +233,8 @@ export const getAdminUsuarios     = (params)            => api.get('/admin/usuar
 export const getAdminUsuario      = (id)                => api.get(`/admin/usuarios/${id}`);
 export const cambiarRolUsuario    = (id, rol, extra = {}) => api.patch(`/admin/usuarios/${id}/rol`, { rol, ...extra });
 // Solo superadministrador: bitácora de cambios administrativos (solo lectura).
+export const getAdminParametros = () => api.get('/admin/parametros');
+export const cambiarParametroAdmin = (clave, valor, revision) => api.patch(`/admin/parametros/${clave}`, { valor, revision });
 export const getAdminAuditoria    = (params)            => api.get('/admin/auditoria', { params });
 export const cambiarEstadoUsuario = (id, activo)        => api.patch(`/admin/usuarios/${id}/estado`, { activo });
 export const eliminarUsuarioAdmin = (id)                => api.delete(`/admin/usuarios/${id}`);

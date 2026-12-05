@@ -60,7 +60,11 @@ public class EventService {
         } catch(InterruptedException e) {
             Thread.currentThread().interrupt(); throw new IllegalStateException("Lote interrumpido; reintentar",e);
         } catch(TimeoutException e) { throw new IllegalStateException("Timeout de lote; reintentar con mismos IDs",e); }
-        finally { futures.forEach(f -> { if(!f.isDone()) f.cancel(true); }); }
+        finally {
+            futures.forEach(f -> { if(!f.isDone()) f.cancel(true); });
+            // Los futuros cancelados que todavía esperaban no deben retener capacidad de cola.
+            executor.getThreadPoolExecutor().purge();
+        }
     }
     public ProjectionWriter.Projection reconcile(LocalDate day) {
         if(day.isBefore(LocalDate.of(2000,1,1)) || day.isAfter(LocalDate.now(ZoneOffset.UTC))) throw new IllegalArgumentException("Día fuera de rango");

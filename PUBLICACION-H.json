@@ -1,8 +1,8 @@
 {
-  "sourceLocalCommit": "5dca602662f2e3595b96aef8475ee32abbbce1f1",
+  "sourceLocalCommit": "47b33411a391e5a665da11736d6f9ee1d757e6be",
   "codeMapCommit": "2ac6ed81a19ed40ad2aae287966d4fa03caae419",
   "target": "https://github.com/Akczul/Green-Alert-H.git",
-  "files": 796,
+  "files": 810,
   "excludedFiles": 39,
   "privateValueFindings": 0,
   "history": "Historial publicable independiente; no se publican ancestros académicos.",

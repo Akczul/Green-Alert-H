@@ -1,3 +1,4 @@
+import ParametrosAdmin from '../components/admin/ParametrosAdmin';
 import { useState, useEffect, useCallback, useRef, useId } from 'react';
 import {
   Users, Search, Shield, ShieldCheck, UserCircle, Building2,
@@ -53,7 +54,7 @@ const ROL_ACCENT = {
 const formatDate = (iso) =>
   iso ? new Date(iso).toLocaleDateString('es-CO', { year: 'numeric', month: 'short', day: 'numeric' }) : '—';
 
-const PAGE_SIZE = 20;
+
 
 // ── Modal de confirmación ─────────────────────────────────────────────────────
 
@@ -211,7 +212,7 @@ function AuditoriaAdmin() {
   const [items, setItems] = useState(null);
   const [error, setError] = useState('');
   useEffect(() => {
-    getAdminAuditoria({ limit: 20 })
+    getAdminAuditoria()
       .then(({ data }) => setItems(data.data.items ?? []))
       .catch((err) => setError(err.response?.data?.message ?? 'No se pudo cargar la auditoría.'));
   }, []);
@@ -244,6 +245,7 @@ export default function AdminUsuarios() {
   const [total,      setTotal]      = useState(0);
   const [loading,    setLoading]    = useState(true);
   const [loadingId,  setLoadingId]  = useState(null);
+  const [pageSize, setPageSize] = useState(20);
   const [page,       setPage]       = useState(0);
   const [search,     setSearch]     = useState('');
   const [searchInput,setSearchInput]= useState('');
@@ -269,8 +271,8 @@ export default function AdminUsuarios() {
     setLoading(true);
     try {
       const params = {
-        limit:  PAGE_SIZE,
-        offset: page * PAGE_SIZE,
+        ...(page > 0 && { limit: pageSize }),
+        offset: page * pageSize,
         ...(search     && { search }),
         ...(filtroRol  && { rol: filtroRol }),
         ...(filtroActivo !== '' && { activo: filtroActivo }),
@@ -278,13 +280,14 @@ export default function AdminUsuarios() {
       const { data } = await getAdminUsuarios(params);
       setUsuarios(data.data.usuarios ?? []);
       setTotal(data.data.total ?? 0);
+      setPageSize(data.data.limit ?? 20);
     } catch {
       showToast('No se pudieron cargar los usuarios.', 'error');
     } finally {
       setLoading(false);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [page, search, filtroRol, filtroActivo]);
+  }, [page, pageSize, search, filtroRol, filtroActivo]);
 
   useEffect(() => { fetchUsuarios(); }, [fetchUsuarios]);
 
@@ -335,7 +338,7 @@ export default function AdminUsuarios() {
     }
   };
 
-  const totalPages = Math.ceil(total / PAGE_SIZE);
+  const totalPages = Math.ceil(total / pageSize);
 
   const modalMessage = () => {
     if (!modal) return '';
@@ -498,7 +501,7 @@ export default function AdminUsuarios() {
         </div>
       )}
 
-      {esSuperadmin(currentUser) && <AuditoriaAdmin />}
+      {esSuperadmin(currentUser) && <><ParametrosAdmin /><AuditoriaAdmin /></>}
 
       {/* Modal de confirmación */}
       <AnimatePresence>

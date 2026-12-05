@@ -9,13 +9,15 @@ export const notFoundHandler = (req, res, next) => {
 // manejador global de errores 
  
 export const errorHandler = (err, req, res, next) => {
-  console.error('error:', err.message);
+  console.error('error:', err.code || err.name || 'Error');
 
-  const statusCode = err.statusCode || (err.name === 'MulterError' ? 400 : 500);
+  const unavailable = ['ECONNREFUSED', 'ETIMEDOUT', 'PROTOCOL_CONNECTION_LOST', 'ER_CON_COUNT_ERROR'].includes(err.code) || err.message === 'Queue limit reached.';
+  const statusCode = err.statusCode || (err.name === 'MulterError' ? 400 : unavailable ? 503 : 500);
+  if (unavailable) res.set('Retry-After', '2');
 
   res.status(statusCode).json({
     status: 'error',
-    message: err.message || 'error interno del servidor',
+    message: unavailable ? 'Capacidad o dependencia no disponible. Reintenta más tarde.' : err.message || 'error interno del servidor',
     ...(process.env.NODE_ENV === 'development' && { stack: err.stack }),
   });
 };

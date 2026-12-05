@@ -16,6 +16,8 @@ adminRouter.patch('/usuarios/:id/rol', validatePositiveIdParam('id'), adminHttp.
 adminRouter.patch('/usuarios/:id/estado', validatePositiveIdParam('id'), adminHttp.cambiarEstado);
 adminRouter.delete('/usuarios/:id', validatePositiveIdParam('id'), adminHttp.eliminarUsuario);
 // Solo superadministrador; la auditoría es de solo lectura (no hay rutas de borrado).
+adminRouter.get('/parametros', adminHttp.listarParametros);
+adminRouter.patch('/parametros/:clave', adminHttp.cambiarParametro);
 adminRouter.get('/auditoria', adminHttp.listarAuditoria);
 
 export default adminRouter;

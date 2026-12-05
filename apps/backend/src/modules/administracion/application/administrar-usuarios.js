@@ -46,7 +46,7 @@ export const createAdministracion = ({ usuarios, cambios, entidades, auditoria, 
       }
       if (!decision.sinCambios) {
         const ok = await cambios.aplicar({
-          actorId: actor.sub, targetId: id, accion: 'cambiar_rol',
+          actorId: actor.sub, actorVersion: actor.auth_version, targetId: id, accion: 'cambiar_rol',
           anterior: decision.anterior, cambio: decision.siguiente,
           protegerUltimoSuperadmin: decision.degradaSuperadmin,
         });
@@ -61,7 +61,7 @@ export const createAdministracion = ({ usuarios, cambios, entidades, auditoria, 
       const { degradaSuperadmin } = autorizarGestion(actor, target, activo ? 'activar' : 'desactivar');
       if (Number(target.activo) !== activo) {
         const ok = await cambios.aplicar({
-          actorId: actor.sub, targetId: id, accion: activo ? 'activar' : 'desactivar',
+          actorId: actor.sub, actorVersion: actor.auth_version, targetId: id, accion: activo ? 'activar' : 'desactivar',
           anterior: { activo: Number(target.activo) }, cambio: { activo },
           protegerUltimoSuperadmin: degradaSuperadmin,
         });
@@ -75,7 +75,7 @@ export const createAdministracion = ({ usuarios, cambios, entidades, auditoria, 
       if (!target) return false;
       const { degradaSuperadmin } = autorizarGestion(actor, target, 'eliminar');
       return cambios.aplicar({
-        actorId: actor.sub, targetId: id, accion: 'eliminar',
+        actorId: actor.sub, actorVersion: actor.auth_version, targetId: id, accion: 'eliminar',
         anterior: { eliminado: false }, cambio: { eliminado: true },
         protegerUltimoSuperadmin: degradaSuperadmin,
       });

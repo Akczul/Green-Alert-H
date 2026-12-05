@@ -3,6 +3,21 @@ import assert from 'node:assert/strict';
 import { createOutbox } from '../../src/modules/integracion/adapters/outbound/outbox.js';
 import { createChatProviders } from '../../src/modules/chatbot/adapters/outbound/providers.js';
 
+test('outbox acota publicaciones, conserva fallos para reintento y libera tras todos los hijos', async () => {
+  let active=0,peak=0,released=0,retries=0;
+  const connection={query:async()=>[[{acquired:1}]],execute:async(sql)=>{
+    if(sql.startsWith('SELECT'))return [Array.from({length:9},(_,id)=>({id,event_id:`synthetic-${id}`,report_uuid:'demo',attempts:0,payload:{occurredAt:'2026-12-01T00:00:00Z'}}))];
+    if(sql.includes('attempts=attempts+1'))retries++;return [{affectedRows:1}];
+  },release:()=>{assert.equal(active,0);released++;}};
+  const outbox=createOutbox({pool:{getConnection:async()=>connection},publish:async event=>{
+    active++;peak=Math.max(peak,active);
+    try{await new Promise(r=>setTimeout(r,5));if(event.eventId==='synthetic-2')throw Error('fallo');}
+    finally{active--;}
+  }});
+  assert.deepEqual(await outbox.drain(),{delivered:8,selected:9});assert.equal(peak,4);assert.equal(retries,1);assert.equal(released,1);
+  for(const limit of [0,129,1.5])await assert.rejects(outbox.drain(limit),RangeError);
+});
+
 test('outbox devuelve conexión incluso si RELEASE_LOCK falla', async () => {
   let released=0;
   const failure=Error('conexión interrumpida');

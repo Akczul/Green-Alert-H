@@ -19,6 +19,11 @@ class ComputeRuntime:
         self.slots = asyncio.Semaphore(settings.max_cpu_jobs)
         self.timeout = settings.compute_timeout_seconds
         self.broken = False
+        self.closed = False
+
+    def available(self):
+        if self.closed or self.broken:
+            raise ServiceError(503, "COMPUTE_UNAVAILABLE", "Proceso de cálculo no disponible; requiere reinicio del servicio")
 
     async def warmup(self):
         from .training import ml_worker_probe
@@ -33,6 +38,7 @@ class ComputeRuntime:
         """Un grupo acotado; mantiene el cupo hasta finalizar TODOS sus hijos, incluso si uno falla."""
         if not 1 <= len(arguments) <= self.workers:
             raise ValueError("Grupo CPU fuera del límite de trabajadores")
+        self.available()
         try:
             await asyncio.wait_for(self.slots.acquire(), timeout=0.05)
         except TimeoutError:
@@ -72,6 +78,7 @@ class ComputeRuntime:
             raise ServiceError(422, "INVALID_ANALYSIS", str(exc)) from None
 
     async def execute(self, function, *args):
+        self.available()
         try:
             await asyncio.wait_for(self.slots.acquire(), timeout=0.05)
         except TimeoutError:
@@ -104,4 +111,5 @@ class ComputeRuntime:
             raise ServiceError(503, "COMPUTE_UNAVAILABLE", "Proceso de cálculo no disponible; requiere reinicio del servicio") from None
 
     def close(self):
+        self.closed = True
         self.pool.shutdown(wait=True, cancel_futures=True)

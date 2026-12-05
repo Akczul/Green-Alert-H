@@ -21,7 +21,7 @@ export const parseActivo = (value) => {
   return null;
 };
 
-export const createAdminHttp = ({ administracion, actorDe, successResponse, errorResponse }) => {
+export const createAdminHttp = ({ administracion, parametros, actorDe, successResponse, errorResponse }) => {
   const handle = (fn) => async (req, res, next) => {
     try {
       const actor = await actorDe(req);
@@ -35,12 +35,14 @@ export const createAdminHttp = ({ administracion, actorDe, successResponse, erro
   const idDe = (req) => Number(req.params.id);
 
   return {
+    listarParametros: handle(async (req, res, actor) => successResponse(res, { items: await parametros.listar(actor) }, 'Parámetros obtenidos correctamente.')),
+    cambiarParametro: handle(async (req, res, actor) => successResponse(res, await parametros.cambiar(actor, req.params.clave, req.body?.valor, req.body?.revision), 'Parámetro actualizado correctamente.')),
     estadisticas: handle(async (req, res, actor) => successResponse(res, await administracion.estadisticas(actor), 'Estadisticas obtenidas correctamente.')),
     listarUsuarios: handle(async (req, res, actor) => {
       const { rol, activo, search } = req.query ?? {};
       const data = await administracion.listar(actor, {
         rol, activo: parseActivo(activo), search,
-        limit: parseLimit(req.query?.limit, 20), offset: parseOffset(req.query?.offset, 0),
+        limit: parseLimit(req.query?.limit, await parametros.pagina(actor, 'usuarios')), offset: parseOffset(req.query?.offset, 0),
       });
       return successResponse(res, data, 'Usuarios obtenidos correctamente.');
     }),
@@ -73,7 +75,7 @@ export const createAdminHttp = ({ administracion, actorDe, successResponse, erro
     }),
     listarAuditoria: handle(async (req, res, actor) => {
       const data = await administracion.auditoria(actor, {
-        limit: parseLimit(req.query?.limit, 50), offset: parseOffset(req.query?.offset, 0),
+        limit: parseLimit(req.query?.limit, await parametros.pagina(actor, 'auditoria')), offset: parseOffset(req.query?.offset, 0),
         actorId: Number(req.query?.actor) || null, targetId: Number(req.query?.usuario) || null,
       });
       return successResponse(res, data, 'Auditoria obtenida correctamente.');

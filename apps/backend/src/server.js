@@ -24,6 +24,12 @@ const startServer = async () => {
   startOutbox();
 
   const server = http.createServer(app);
+  server.maxConnections = 128;
+  server.headersTimeout = 10000;
+  server.requestTimeout = 30000; // Recepción del cuerpo; no es un deadline del cálculo.
+  server.keepAliveTimeout = 5000;
+  server.maxRequestsPerSocket = 1000;
+  server.setTimeout(300000, socket => socket.destroy());
   initializeSocket(server);
 
   server.listen(PORT, () => {

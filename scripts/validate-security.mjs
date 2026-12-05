@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import mysql from '../apps/backend/node_modules/mysql2/promise.js';
+import { createMysqlAdministracion } from '../apps/backend/src/modules/administracion/adapters/outbound/mysql-administracion.js';
 import { fork } from 'node:child_process';
 import { once } from 'node:events';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -23,7 +25,7 @@ try {
     await executeSqlFile(admin, sql); await executeSqlFile(admin, sql);
   });
   await check('Migraciones 022-024 aditivas: auditoría y jerarquía administrativa', async () => {
-    for (const file of ['022_session_activity_audit.sql','023_admin_mfa.sql','024_admin_hierarchy.sql']) {
+    for (const file of ['022_session_activity_audit.sql','023_admin_mfa.sql','024_admin_hierarchy.sql','026_admin_parameters.sql']) {
       await executeSqlFile(admin, await readFile(path.join(root,'apps/backend/migrations',file),'utf8'));
     }
     const [[row]]=await admin.query("SELECT COUNT(*) AS n FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='usuarios' AND COLUMN_NAME IN ('nivel_admin','ambito_entidad')");
@@ -36,7 +38,7 @@ try {
     ...process.env, NODE_ENV:'production', TZ:'UTC', API_PREFIX:'/api', JWT_SECRET:secret, JWT_EXPIRES_IN:'15m',
     DB_HOST:'127.0.0.1', DB_PORT:String(sandbox.config.port), DB_NAME:database, DB_USER:'ga_security', DB_PASSWORD:password, DB_SSL:'false',
     EMAIL_TRANSPORT:'json', EMAIL_HOST:'localhost', EMAIL_PORT:'1025', EMAIL_USER:'test', EMAIL_PASS:'test-only', EMAIL_FROM:'test@example.test',
-    RATE_LIMIT_AUTH_MAX:'500', RATE_LIMIT_LOGIN_MAX:'500', RATE_LIMIT_PASSWORD_RESET_MAX:'500',
+    ANALYTICS_URL:'', EVENTS_URL:'', REDIS_URL:'', PASSWORD_BREACH_CHECK_ENABLED:'false', RATE_LIMIT_AUTH_MAX:'500', RATE_LIMIT_LOGIN_MAX:'500', RATE_LIMIT_PASSWORD_RESET_MAX:'500',
     HF_API_KEY:'', GROQ_API_KEY:'', GEMINI_API_KEY:'', CLOUDINARY_CLOUD_NAME:'', CLOUDINARY_API_KEY:'', CLOUDINARY_API_SECRET:'', FIREBASE_SERVICE_ACCOUNT_JSON:'', FIREBASE_PRIVATE_KEY:'',
   } });
   child.stdout.resume(); child.stderr.resume();
@@ -191,6 +193,88 @@ try {
     await assert.rejects(admin.query('UPDATE admin_audit SET actor_id=NULL'),/solo anexado/);
     await admin.query("INSERT INTO security_audit (actor_id,method,resource,status_code,correlation_id) VALUES (NULL,'GET','/x',200,UUID())");
     await assert.rejects(admin.query('DELETE FROM security_audit'),/solo anexado/);
+  });
+  await check('Parámetros globales: CAS concurrente, efecto real de paginación y auditoría',async()=>{
+    await api('GET','/admin/parametros',null,current.token,403);
+    let {items}=await api('GET','/admin/parametros',null,rootSession.token);
+    const key='usuarios.pagina_por_defecto', item=items.find(row=>row.clave===key);
+    await api('PATCH','/admin/parametros/'+key,{valor:101,revision:item.revision},rootSession.token,400);
+    await api('PATCH','/admin/parametros/'+key,{valor:30,revision:item.revision},rootSession.token);
+    assert.equal((await api('GET','/admin/usuarios',null,rootSession.token)).limit,30);
+    const revision=item.revision+1;
+    const results=await Promise.all([40,50].map(valor=>fetch('http://127.0.0.1:'+ready.port+'/api/admin/parametros/'+key,{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+rootSession.token},body:JSON.stringify({valor,revision}),signal:AbortSignal.timeout(15000)})));
+    assert.deepEqual(results.map(r=>r.status).sort(),[200,409]);
+    ({items}=await api('GET','/admin/parametros',null,rootSession.token));
+    await api('PATCH','/admin/parametros/'+key,{valor:20,revision:items.find(row=>row.clave===key).revision},rootSession.token);
+    const [[audit]]=await admin.query("SELECT COUNT(*) AS n FROM admin_audit WHERE action='cambiar_parametro'");assert.equal(audit.n,3);
+  });
+  await check('Transacción rechaza actor revocado y destino movido de ámbito después de la comprobación',async()=>{
+    const actor=await api('POST','/auth/register',account('race-admin@example.test'),null,201);
+    const target=await api('POST','/auth/register',account('race-target@example.test'),null,201);
+    const actorId=actor.user.id_usuario,targetId=target.user.id_usuario;
+    await api('PATCH','/admin/usuarios/'+actorId+'/rol',{rol:'admin',nivel_admin:'ambito'},rootSession.token);
+    const pool=mysql.createPool({host:'127.0.0.1',port:sandbox.config.port,database,user:'ga_security',password,connectionLimit:2});
+    const ports=createMysqlAdministracion({pool,jerarquiaDisponible:async()=>true});
+    try {
+      const stale=await ports.usuarios.findState(actorId);
+      await api('PATCH','/admin/usuarios/'+actorId+'/rol',{rol:'ciudadano'},rootSession.token);
+      const write=()=>ports.cambios.aplicar({actorId,actorVersion:stale.auth_version,targetId,accion:'desactivar',anterior:{activo:1},cambio:{activo:0}});
+      await assert.rejects(write(),{statusCode:403});
+      await api('PATCH','/admin/usuarios/'+actorId+'/rol',{rol:'admin',nivel_admin:'ambito'},rootSession.token);
+      const fresh=await ports.usuarios.findState(actorId);
+      await api('PATCH','/admin/usuarios/'+targetId+'/rol',{rol:'entidad',id_entidad:2},rootSession.token);
+      await assert.rejects(ports.cambios.aplicar({actorId,actorVersion:fresh.auth_version,targetId,accion:'desactivar',anterior:{activo:1},cambio:{activo:0}}),{statusCode:403});
+      const [[state]]=await admin.query('SELECT activo FROM usuarios WHERE id_usuario=?',[targetId]);assert.equal(state.activo,1);
+      const [[audit]]=await admin.query("SELECT COUNT(*) AS n FROM admin_audit WHERE actor_id=? AND action='desactivar'",[actorId]);assert.equal(audit.n,0);
+    } finally {await pool.end();}
+  });
+  await check('Acceso horizontal real: reportes, evidencias, notificaciones e instituciones aisladas',async()=>{
+    const intruder=await api('POST','/auth/login',{email:'target@example.test',password:valid});
+    const ownerId=current.user.id_usuario;
+    const [a]=await admin.execute("INSERT INTO reportes (uuid,id_usuario,tipo_contaminacion,titulo) VALUES (UUID(),?,'aire','Reporte sintético A')",[ownerId]);
+    const [b]=await admin.execute("INSERT INTO reportes (uuid,id_usuario,tipo_contaminacion,titulo) VALUES (UUID(),?,'aire','Reporte sintético B')",[ownerId]);
+    const [evidence]=await admin.execute("INSERT INTO evidencias (uuid,id_reporte,id_usuario,url_archivo) VALUES (UUID(),?,?,'https://example.test/synthetic.jpg')",[b.insertId,ownerId]);
+    await api('GET','/reportes/'+a.insertId+'/evidencias',null,current.token);
+    await api('GET','/reportes/'+a.insertId+'/evidencias',null,intruder.token,403);
+    await api('PATCH','/reportes/'+a.insertId,{titulo:'Ataque horizontal'},intruder.token,403);
+    await api('DELETE','/reportes/'+a.insertId,null,intruder.token,403);
+    await api('DELETE','/reportes/'+a.insertId+'/evidencias/'+evidence.insertId,null,current.token,404);
+    const [[n]]=await admin.query('SELECT UUID() AS uuid');
+    await admin.execute("INSERT INTO notificaciones (uuid,id_usuario,tipo,titulo,mensaje) VALUES (?,?,'sistema','Prueba','Sintética')",[n.uuid,ownerId]);
+    await api('PATCH','/notificaciones/'+n.uuid+'/leida',{},intruder.token,404);
+    await api('DELETE','/notificaciones/'+n.uuid,null,intruder.token,404);
+    const [[notification]]=await admin.query('SELECT leida FROM notificaciones WHERE uuid=?',[n.uuid]);assert.equal(notification.leida,0);
+    await api('PATCH','/notificaciones/'+n.uuid+'/leida',{},current.token);
+    const member=await api('POST','/auth/register',account('institution-one@example.test'),null,201);
+    await api('PATCH','/admin/usuarios/'+member.user.id_usuario+'/rol',{rol:'entidad',id_entidad:1},rootSession.token);
+    const institution=await api('POST','/auth/login',{email:'institution-one@example.test',password:valid});
+    const other=await api('POST','/auth/login',{email:'race-target@example.test',password:valid});
+    await admin.execute('INSERT INTO reporte_entidades (id_reporte,id_entidad) VALUES (?,1)',[a.insertId]);
+    await api('GET','/entidades/mis-reportes/'+a.insertId,null,institution.token);
+    await api('GET','/entidades/mis-reportes/'+a.insertId,null,other.token,404);
+    await api('PATCH','/entidades/mis-reportes/'+a.insertId+'/atencion',{estado_atencion:'atendido'},other.token,404);
+    const [[report]]=await admin.query('SELECT titulo,deleted_at FROM reportes WHERE id_reporte=?',[a.insertId]);assert.equal(report.titulo,'Reporte sintético A');assert.equal(report.deleted_at,null);
+  });
+  await check('Registro y perfil ignoran elevación, ID ajeno y campos administrativos del cliente',async()=>{
+    const person=await api('POST','/auth/register',{...account('injection@example.test'),rol:'admin',nivel_admin:'global',id_entidad:1},null,201);
+    assert.equal(person.user.rol,'ciudadano');
+    await api('PATCH','/auth/perfil',{nombre:'Persona',apellido:'Sintética',rol:'admin',nivel_admin:'global',id_usuario:rootUser.user.id_usuario},person.token);
+    const [[row]]=await admin.query('SELECT rol,nivel_admin FROM usuarios WHERE id_usuario=?',[person.user.id_usuario]);assert.equal(row.rol,'ciudadano');assert.equal(row.nivel_admin,null);
+  });
+  await check('Matriz HTTP real: todas las puertas autenticadas rechazan anónimo y roles no permitidos',async()=>{
+    const policy=JSON.parse(await readFile(path.join(root,'apps/backend/tests/fixtures/arquitectura/autorizacion-rutas.json'),'utf8'));
+    const mod=await api('POST','/auth/login',{email:'other@example.test',password:changed});
+    const institution=await api('POST','/auth/login',{email:'institution-one@example.test',password:valid});
+    const identities={ciudadano:current.token,moderador:mod.token,entidad:institution.token,admin:rootSession.token};
+    let anonymous=0,vertical=0;
+    for(const row of policy.routes.filter(r=>r.authentication==='required')) {
+      const route=row.path.replace(/:uuid/g,'00000000-0000-4000-8000-000000000001').replace(/:codigo/g,'synthetic-missing').replace(/:[A-Za-z]+/g,'90000000');
+      const body=['POST','PATCH','PUT'].includes(row.method)?{}:null;
+      await api(row.method,route,body,null,401);anonymous++;
+      for(const [role,token] of Object.entries(identities)) if(!row.roles.includes(role)) {await api(row.method,route,body,token,403);vertical++;}
+    }
+    await writeFile(path.join(root,'.local/mysql-validation/authorization-matrix.json'),JSON.stringify({routes:policy.routes.length,authenticatedRoutes:anonymous,deniedRoleRequests:vertical,source:'Express real, sesiones y MySQL aislados; casos positivos/propiedad en pruebas separadas'},null,2));
+    assert.ok(anonymous>50&&vertical>50);
   });
   await check('El último superadministrador no puede degradarse ni con solicitudes simultáneas',async()=>{
     const second=await api('POST','/auth/register',account('super2@example.test'),null,201);

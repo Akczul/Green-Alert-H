@@ -66,6 +66,8 @@ const expectedFrontendContracts = [
   { method: 'patch', path: '/admin/usuarios/${id}/estado' },
   { method: 'delete', path: '/admin/usuarios/${id}' },
   { method: 'get', path: '/admin/auditoria' },
+  { method: 'get', path: '/admin/parametros' },
+  { method: 'patch', path: '/admin/parametros/${id}' },
   { method: 'post', path: '/chatbot/mensaje' },
   { method: 'get', path: '/chatbot/faqs' },
   { method: 'get', path: '/notificaciones' },
