@@ -29,27 +29,27 @@ Run/model ID: `0d3b9f08-9aab-4178-bbd9-5644fa10dd07`, ejecutado `2026-12-03 02:5
 
 MAE **1.2780487243080756**, RMSE **1.7029409341811919**, R² **0.9507298909424384**, referencia semana anterior MAE **1.95**. Entrenamiento 320 muestras hasta 2025-08-04; evaluación 80 entre 2025-08-11 y 2025-12-22. Son datos sintéticos y no acreditan precisión ambiental real. R² no es un porcentaje de aciertos.
 
-La inferencia guardada `b072372a-47a2-4582-b95b-c96a65d155fa` usa ese mismo modelo, cuatro semanas y 4 zonas (16 filas). Fechas de salida relativas al fin del dataset histórico, **no un pronóstico de diciembre de 2026**. JSON saneado: ../06-Evidencias-visuales/ml-persistido-sintetico.json.
+La inferencia guardada `b072372a-47a2-4582-b95b-c96a65d155fa` usa ese mismo modelo, cuatro semanas y 4 zonas (16 filas). Fechas de salida relativas al fin del dataset histórico, **no un pronóstico de diciembre de 2026**. JSON saneado: evidencias/ml-persistido-sintetico.json.
 
 ## Código exacto
 
-- [training_payload (8–22)](<../../apps/analytics/greenalert_analytics/datasets.py:8>)
-- [createSnapshots.weekly (3–31)](<../../apps/backend/src/modules/integracion/adapters/outbound/mysql-snapshots.js:3>)
-- [createMachineLearning.train (16–27)](<../../apps/backend/src/modules/integracion/application/machine-learning.js:16>)
-- [prepare_training (21–53)](<../../apps/analytics/greenalert_analytics/training.py:21>)
-- [_estimator (56–58)](<../../apps/analytics/greenalert_analytics/training.py:56>)
-- [fit_candidate_block (61–76)](<../../apps/analytics/greenalert_analytics/training.py:61>)
-- [finalize_training (79–113)](<../../apps/analytics/greenalert_analytics/training.py:79>)
-- [train_sequential (116–119)](<../../apps/analytics/greenalert_analytics/training.py:116>)
-- [train_parallel (128–145)](<../../apps/analytics/greenalert_analytics/training.py:128>)
-- [features (11–17)](<../../apps/analytics/greenalert_analytics/ml.py:11>)
-- [forecast_job (26–51)](<../../apps/analytics/greenalert_analytics/ml.py:26>)
-- [ComputeRuntime.execute_many (37–78)](<../../apps/analytics/greenalert_analytics/runtime.py:37>)
-- [TrainingJobs.submit (44–64)](<../../apps/analytics/greenalert_analytics/jobs.py:44>)
-- [RunRepository.save (35–44)](<../../apps/analytics/greenalert_analytics/repository.py:35>)
-- [MachineLearningPanel (11–113)](<../../apps/frontend/src/components/dashboard/MachineLearningPanel.jsx:11>)
+- [training_payload (8–22)](<../../apps/analytics/greenalert_analytics/datasets.py#L8>)
+- [createSnapshots.weekly (3–31)](<../../apps/backend/src/modules/integracion/adapters/outbound/mysql-snapshots.js#L3>)
+- [createMachineLearning.train (16–27)](<../../apps/backend/src/modules/integracion/application/machine-learning.js#L16>)
+- [prepare_training (21–53)](<../../apps/analytics/greenalert_analytics/training.py#L21>)
+- [_estimator (56–58)](<../../apps/analytics/greenalert_analytics/training.py#L56>)
+- [fit_candidate_block (61–76)](<../../apps/analytics/greenalert_analytics/training.py#L61>)
+- [finalize_training (79–113)](<../../apps/analytics/greenalert_analytics/training.py#L79>)
+- [train_sequential (116–119)](<../../apps/analytics/greenalert_analytics/training.py#L116>)
+- [train_parallel (128–145)](<../../apps/analytics/greenalert_analytics/training.py#L128>)
+- [features (11–17)](<../../apps/analytics/greenalert_analytics/ml.py#L11>)
+- [forecast_job (26–51)](<../../apps/analytics/greenalert_analytics/ml.py#L26>)
+- [ComputeRuntime.execute_many (37–78)](<../../apps/analytics/greenalert_analytics/runtime.py#L37>)
+- [TrainingJobs.submit (44–64)](<../../apps/analytics/greenalert_analytics/jobs.py#L44>)
+- [RunRepository.save (35–44)](<../../apps/analytics/greenalert_analytics/repository.py#L35>)
+- [MachineLearningPanel (11–113)](<../../apps/frontend/src/components/dashboard/MachineLearningPanel.jsx#L11>)
 
-El mapa completo aporta fragmentos y pruebas. Pydantic y contratos: [apps/analytics/greenalert_analytics/schemas.py:81](<../../apps/analytics/greenalert_analytics/schemas.py:81>) y [apps/analytics/greenalert_analytics/schemas.py:96](<../../apps/analytics/greenalert_analytics/schemas.py:96>). API: [apps/analytics/greenalert_analytics/main.py:65](<../../apps/analytics/greenalert_analytics/main.py:65>). Configuración acotada: [apps/analytics/greenalert_analytics/config.py:5](<../../apps/analytics/greenalert_analytics/config.py:5>).
+El mapa completo aporta fragmentos y pruebas. Pydantic y contratos: [apps/analytics/greenalert_analytics/schemas.py:81](<../../apps/analytics/greenalert_analytics/schemas.py#L81>) y [apps/analytics/greenalert_analytics/schemas.py:96](<../../apps/analytics/greenalert_analytics/schemas.py#L96>). API: [apps/analytics/greenalert_analytics/main.py:65](<../../apps/analytics/greenalert_analytics/main.py#L65>). Configuración acotada: [apps/analytics/greenalert_analytics/config.py:5](<../../apps/analytics/greenalert_analytics/config.py#L5>).
 
 ## Integración y permisos
 

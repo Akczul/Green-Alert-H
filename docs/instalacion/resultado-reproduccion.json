@@ -1,0 +1,140 @@
+{
+  "checkedAt": "2026-12-08T20:25:38.854Z",
+  "sourceSnapshot": "685a88e2b357e7363b1933d9a62438788c5bfbf4",
+  "sourceLocalCommit": "09a8bdb",
+  "isolatedCopy": true,
+  "privateConfigurationGenerated": true,
+  "composeConfigPassed": true,
+  "initProtectsExisting": true,
+  "npmCI": {
+    "backendPackages": 473,
+    "frontendPackages": 558,
+    "ignoreScripts": true
+  },
+  "builds": [
+    {
+      "kind": "analytics",
+      "passed": true,
+      "cacheAllowed": true
+    },
+    {
+      "kind": "backend",
+      "passed": true,
+      "cacheAllowed": true
+    },
+    {
+      "kind": "events",
+      "passed": true,
+      "cacheAllowed": true
+    },
+    {
+      "kind": "frontend",
+      "passed": true,
+      "cacheAllowed": true
+    }
+  ],
+  "tests": [
+    {
+      "kind": "mysql",
+      "checks": 65,
+      "passed": true
+    },
+    {
+      "kind": "express",
+      "checks": 6,
+      "passed": true
+    },
+    {
+      "kind": "react",
+      "checks": 2,
+      "passed": true
+    },
+    {
+      "kind": "python",
+      "checks": 18,
+      "passed": true
+    },
+    {
+      "kind": "java",
+      "checks": 8,
+      "passed": true
+    }
+  ],
+  "checksPassed": 99,
+  "fullSecondStackStarted": false,
+  "fullSecondStackReason": "RAM Docker 8247709696bytes con stack activo alrededor de5–6GiB; no detener ni duplicar el activo",
+  "activeServices": [
+    {
+      "service": "analytics",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "backend-prod",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "broker",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "cassandra",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "coordinator",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "events",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "frontend",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "historical",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "metadata",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "middlemanager",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "mongo",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "mysql",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "redis",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "zookeeper",
+      "state": "running",
+      "health": "healthy"
+    }
+  ],
+  "providersTested": false,
+  "newApkBuilt": false
+}

@@ -1,0 +1,3 @@
+# Verificación por otro integrante
+
+Ejecutar config/up/check del asistente. Consultar /api/health desde Nginx. Comprobar FastAPI /health/ready con token interno y Spring /actuator/health/readiness en red Docker. Revisar apps/backend/docs/openapi.yaml, FastAPI /openapi.json, Spring /v3/api-docs. Usar tests SQL aislados para escrituras sintéticas; no ejecutar seeds históricos sobre bases reales. Mongo conserva runs/jobs/índices; Cassandraevents_by_id/by_report/by_day; Druidindicadores se actualizan por reconciliación explícita, no por solo encender la web. Redis debe conservar TTL y revocación. Registrar fecha, versión y si la prueba usa dobles, SQLreal o proveedorremoto.

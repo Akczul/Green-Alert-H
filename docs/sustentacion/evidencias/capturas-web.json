@@ -1,0 +1,101 @@
+{
+  "capturedAt": "2026-12-08T19:21:56.126Z",
+  "codeCommit": "f0607eec52588aa5866c220768a1e96cf04d8a7d",
+  "syntheticHttpOnly": true,
+  "externalTrafficBlocked": true,
+  "results": [
+    {
+      "role": "publico",
+      "route": "/",
+      "name": "web-inicio",
+      "overflow": false,
+      "source": "React desplegado; API con fixtures sinteticos, sin persistencia"
+    },
+    {
+      "role": "publico",
+      "route": "/login",
+      "name": "web-login",
+      "overflow": false,
+      "source": "React desplegado; API con fixtures sinteticos, sin persistencia"
+    },
+    {
+      "role": "ciudadano",
+      "route": "/dashboard",
+      "name": "ciudadano-panel",
+      "overflow": false,
+      "source": "React desplegado; API con fixtures sinteticos, sin persistencia"
+    },
+    {
+      "role": "ciudadano",
+      "route": "/reports/new",
+      "name": "ciudadano-crear",
+      "overflow": false,
+      "source": "React desplegado; API con fixtures sinteticos, sin persistencia"
+    },
+    {
+      "role": "ciudadano",
+      "route": "/reports",
+      "name": "ciudadano-consulta",
+      "overflow": false,
+      "source": "React desplegado; API con fixtures sinteticos, sin persistencia"
+    },
+    {
+      "role": "ciudadano",
+      "route": "/reports/19",
+      "name": "ciudadano-detalle",
+      "overflow": false,
+      "source": "React desplegado; API con fixtures sinteticos, sin persistencia"
+    },
+    {
+      "role": "ciudadano",
+      "route": "/reports",
+      "name": "web-adaptable",
+      "overflow": false,
+      "source": "React desplegado; API con fixtures sinteticos, sin persistencia"
+    },
+    {
+      "role": "moderador",
+      "route": "/moderacion",
+      "name": "moderador-panel",
+      "overflow": false,
+      "source": "React desplegado; API con fixtures sinteticos, sin persistencia"
+    },
+    {
+      "role": "entidad",
+      "route": "/entidad",
+      "name": "entidad-panel",
+      "overflow": false,
+      "source": "React desplegado; API con fixtures sinteticos, sin persistencia"
+    },
+    {
+      "role": "admin",
+      "route": "/admin",
+      "name": "administrador-panel",
+      "overflow": false,
+      "source": "React desplegado; API con fixtures sinteticos, sin persistencia"
+    },
+    {
+      "role": "superadmin",
+      "route": "/admin/usuarios",
+      "name": "superadministrador-usuarios",
+      "overflow": false,
+      "source": "React desplegado; API con fixtures sinteticos, sin persistencia"
+    },
+    {
+      "role": "superadmin",
+      "route": "/dashboard",
+      "name": "ml-entrenamiento-real-sintetico",
+      "overflow": false,
+      "source": "React desplegado, HTTP controlado; modelo y prediccion reales leidos de MongoDB, exclusivamente synthetic"
+    },
+    {
+      "role": "superadmin",
+      "route": "/dashboard",
+      "name": "ml-inferencia-real-sintetica",
+      "overflow": false,
+      "source": "React desplegado, HTTP controlado; modelo y prediccion reales leidos de MongoDB, exclusivamente synthetic"
+    }
+  ],
+  "errors": [],
+  "limit": "No constituye prueba end-to-end de autorización ni aceptación humana."
+}

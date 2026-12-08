@@ -1,0 +1,43 @@
+{
+  "checkedAt": "2026-12-08T19:23:04.348Z",
+  "syntheticReportOnly": true,
+  "MySQL": {
+    "query": "SELECT id_reporte,uuid FROM reportes WHERE id_reporte=23 AND titulo LIKE 'Prueba fisica GreenAlert%' AND deleted_at IS NULL",
+    "result": [
+      {
+        "id_reporte": 23,
+        "uuid": "a684bdf7-0d59-4c30-a3f9-a150dbd20146"
+      }
+    ]
+  },
+  "Cassandra": {
+    "query": "SELECT event_id FROM greenalert_events.events_by_report WHERE report_id=a684bdf7-0d59-4c30-a3f9-a150dbd20146 AND month='2026-12' LIMIT 10;",
+    "result": "event_id\n--------------------------------------\n b5320696-f0dd-11f1-8055-ae8baf6fbc66\n\n(1 rows)"
+  },
+  "MongoDB": {
+    "query": "RunRepository.summary(scope interno del modelo sintético): $match→$sort→$limit→$group→$project→$sort",
+    "result": [
+      {
+        "runs": 3,
+        "mean_mae": 1.2780487243080756,
+        "mean_baseline_mae": 1.95,
+        "latest_run_id": "0d3b9f08-9aab-4178-bbd9-5644fa10dd07",
+        "latest_at": "2026-12-03 02:51:59.826000",
+        "source_kind": "synthetic",
+        "version": "weekly-count-ridge-temporal-v2"
+      }
+    ]
+  },
+  "Redis": {
+    "query": "SET clave aleatoria propia synthetic NX PX 5000; GET; PTTL; DEL",
+    "result": true
+  },
+  "Druid": {
+    "query": "SELECT COUNT(*) AS rows, SUM(events) AS events, SUM(reportsCreated) AS created FROM greenalert_events_v1",
+    "result": {
+      "rows": 23,
+      "events": 38,
+      "created": 21
+    }
+  }
+}

@@ -31,14 +31,9 @@
   },
   "ANALYTICS_INTERNAL_TOKEN": {
     "files": [
-      "apps/analytics/compose.yaml",
-      "apps/analytics/integration/probe-live.mjs",
-      "apps/backend/src/bootstrap/integracion.js",
-      "compose.apps.yml"
+      "apps/analytics/greenalert_analytics/config.py"
     ],
-    "composeDefault": [
-      "Definir secreto local"
-    ]
+    "note": "BaseSettings env_prefix ANALYTICS_; consultar Field para default/rango"
   },
   "ANALYTICS_PORT": {
     "files": [
@@ -1039,19 +1034,15 @@
   },
   "ANALYTICS_CPU_WORKERS": {
     "files": [
-      "compose.apps.yml"
+      "apps/analytics/greenalert_analytics/config.py"
     ],
-    "composeDefault": [
-      "2"
-    ]
+    "note": "BaseSettings env_prefix ANALYTICS_; consultar Field para default/rango"
   },
   "ANALYTICS_MAX_CPU_JOBS": {
     "files": [
-      "compose.apps.yml"
+      "apps/analytics/greenalert_analytics/config.py"
     ],
-    "composeDefault": [
-      "2"
-    ]
+    "note": "BaseSettings env_prefix ANALYTICS_; consultar Field para default/rango"
   },
   "ANALYTICS_CPU_LIMIT": {
     "files": [
@@ -1248,5 +1239,35 @@
       "scripts/validate-reportes-create.mjs"
     ],
     "composeDefault": []
+  },
+  "ANALYTICS_MONGO_URI": {
+    "files": [
+      "apps/analytics/greenalert_analytics/config.py"
+    ],
+    "note": "BaseSettings env_prefix ANALYTICS_; consultar Field para default/rango"
+  },
+  "ANALYTICS_MONGO_DATABASE": {
+    "files": [
+      "apps/analytics/greenalert_analytics/config.py"
+    ],
+    "note": "BaseSettings env_prefix ANALYTICS_; consultar Field para default/rango"
+  },
+  "ANALYTICS_MONGO_TIMEOUT_MS": {
+    "files": [
+      "apps/analytics/greenalert_analytics/config.py"
+    ],
+    "note": "BaseSettings env_prefix ANALYTICS_; consultar Field para default/rango"
+  },
+  "ANALYTICS_COMPUTE_TIMEOUT_SECONDS": {
+    "files": [
+      "apps/analytics/greenalert_analytics/config.py"
+    ],
+    "note": "BaseSettings env_prefix ANALYTICS_; consultar Field para default/rango"
+  },
+  "ANALYTICS_MAX_BODY_BYTES": {
+    "files": [
+      "apps/analytics/greenalert_analytics/config.py"
+    ],
+    "note": "BaseSettings env_prefix ANALYTICS_; consultar Field para default/rango"
   }
 }

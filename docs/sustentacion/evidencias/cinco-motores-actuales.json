@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-12-08T19:14:11.252Z",
+  "mysql": true,
+  "previousSyntheticReportFound": true,
+  "redisWriteReadTtl": true,
+  "cassandraHistoryEntries": 1,
+  "singleCreatedEvent": true,
+  "sharedIdAndOutboxDelivery": true,
+  "druidPersistedAggregateRows": 23,
+  "druidPersistedEvents": 38,
+  "druidReportsCreated": 21,
+  "fastapiAuthenticatedMongoReady": true,
+  "personalCredentialsUsed": false,
+  "primaryDataModified": false,
+  "scope": "Consulta de datos persistidos anteriores; no entrenamiento, reconciliación ni aceptación física nuevos."
+}

@@ -1,0 +1,344 @@
+{
+  "capturedAt": "2026-12-08T19:14:09.987998+00:00",
+  "source": "Modelo MongoDB existente y prediccion FastAPI sobre snapshot exclusivamente synthetic; sin entrenamiento nuevo",
+  "newInferenceExecuted": false,
+  "model": {
+    "run_id": "0d3b9f08-9aab-4178-bbd9-5644fa10dd07",
+    "kind": "training",
+    "algorithm_version": "weekly-count-ridge-temporal-v2",
+    "source_kind": "synthetic",
+    "period": {
+      "start": "2024-01-01",
+      "end": "2025-12-29"
+    },
+    "parameters": {
+      "zones": 4,
+      "horizon_weeks": null,
+      "model_id": null,
+      "period_semantics": "weekly_start_end_exclusive",
+      "compute": {
+        "mechanism": "ProcessPoolExecutor: ajustes Ridge de seleccion temporal",
+        "configured_workers": 2,
+        "used_worker_pids": [
+          16,
+          19
+        ],
+        "cv_fit_count": 12,
+        "blas_threads_per_worker": 1,
+        "blocks": [
+          {
+            "worker_pid": 16,
+            "fits": 6,
+            "started_ns": 1192917671461,
+            "finished_ns": 1192934891192
+          },
+          {
+            "worker_pid": 19,
+            "fits": 6,
+            "started_ns": 1192917483550,
+            "finished_ns": 1192935307414
+          }
+        ]
+      }
+    },
+    "results": {
+      "model_id": "0d3b9f08-9aab-4178-bbd9-5644fa10dd07",
+      "model_version": "weekly-count-ridge-temporal-v2",
+      "library_version": "1.9.1",
+      "source_kind": "synthetic",
+      "anchor": "2024-01-01",
+      "trained_through": "2025-12-22",
+      "zones": [
+        "1.0000:-76.6500",
+        "1.0500:-76.6500",
+        "1.1000:-76.6500",
+        "1.1500:-76.6500"
+      ],
+      "feature_names": [
+        "lag_1",
+        "lag_2",
+        "mean_4",
+        "season_sin",
+        "season_cos",
+        "trend_weeks",
+        "zone:1.0500:-76.6500",
+        "zone:1.1000:-76.6500",
+        "zone:1.1500:-76.6500"
+      ],
+      "coefficients": [
+        -0.05288088467954706,
+        -0.07080050878735633,
+        0.10397684467516492,
+        8.09033573140762,
+        0.03428974909050305,
+        0.12496531495340296,
+        6.180014136160371,
+        12.184590815947713,
+        19.012560642021644
+      ],
+      "intercept": 25.180530465315186,
+      "metrics": {
+        "mae": 1.2780487243080756,
+        "rmse": 1.7029409341811919,
+        "r2": 0.9507298909424384,
+        "baseline_lag1_mae": 1.95,
+        "train_samples": 320,
+        "test_samples": 80,
+        "train_through": "2025-08-04",
+        "test_from": "2025-08-11",
+        "test_through": "2025-12-22",
+        "protocol": "temporal_holdout_one_step_observed_lags"
+      },
+      "fit_samples": 400,
+      "selection": {
+        "algorithm": "StandardScaler + Ridge",
+        "selected_alpha": 0.1,
+        "candidates": [
+          {
+            "alpha": 0.1,
+            "mae": 1.886606848468232,
+            "folds": [
+              {
+                "mae": 2.004064142071172,
+                "train_samples": 160,
+                "validation_samples": 52
+              },
+              {
+                "mae": 1.8055888925012478,
+                "train_samples": 212,
+                "validation_samples": 52
+              },
+              {
+                "mae": 1.852770320663416,
+                "train_samples": 264,
+                "validation_samples": 56
+              }
+            ]
+          },
+          {
+            "alpha": 1,
+            "mae": 1.9968150651347742,
+            "folds": [
+              {
+                "mae": 2.3711732132117698,
+                "train_samples": 160,
+                "validation_samples": 52
+              },
+              {
+                "mae": 1.755225193621831,
+                "train_samples": 212,
+                "validation_samples": 52
+              },
+              {
+                "mae": 1.8735302368967257,
+                "train_samples": 264,
+                "validation_samples": 56
+              }
+            ]
+          },
+          {
+            "alpha": 10,
+            "mae": 2.2782479930123407,
+            "folds": [
+              {
+                "mae": 3.0073827055897953,
+                "train_samples": 160,
+                "validation_samples": 52
+              },
+              {
+                "mae": 1.89594328328606,
+                "train_samples": 212,
+                "validation_samples": 52
+              },
+              {
+                "mae": 1.9561915617933932,
+                "train_samples": 264,
+                "validation_samples": 56
+              }
+            ]
+          },
+          {
+            "alpha": 100,
+            "mae": 2.7833376988340266,
+            "folds": [
+              {
+                "mae": 3.684104633359241,
+                "train_samples": 160,
+                "validation_samples": 52
+              },
+              {
+                "mae": 2.591513641207796,
+                "train_samples": 212,
+                "validation_samples": 52
+              },
+              {
+                "mae": 2.125033598856399,
+                "train_samples": 264,
+                "validation_samples": 56
+              }
+            ]
+          }
+        ],
+        "cv_folds": 3,
+        "cv_fit_count": 12,
+        "total_fit_count": 14,
+        "dataset_hash": "392c4c794a85ed27153337f0077f12ff3594de039c0f6ff8a57532099234bd6a",
+        "holdout_used_for_selection": false,
+        "scaler_mean": [
+          40.2275,
+          40.1625,
+          40.1125,
+          -0.011930869479920139,
+          -0.041453601910070074,
+          53.5,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "scaler_scale": [
+          8.98363755669161,
+          8.96443493757414,
+          8.773156857710914,
+          0.7194058650362245,
+          0.6932492009325476,
+          28.86607004772212,
+          0.4330127018922193,
+          0.4330127018922193,
+          0.4330127018922193
+        ]
+      },
+      "warning": "Validación sintética; no acredita precisión predictiva real."
+    },
+    "executed_at": "2026-12-03 02:51:59.826000"
+  },
+  "job": {
+    "run_id": "0d3b9f08-9aab-4178-bbd9-5644fa10dd07",
+    "model_id": "0d3b9f08-9aab-4178-bbd9-5644fa10dd07",
+    "source_kind": "synthetic",
+    "status": "completed",
+    "stage": "persistido",
+    "created_at": "2026-12-03 02:51:59.663000"
+  },
+  "forecast": {
+    "run_id": "b072372a-47a2-4582-b95b-c96a65d155fa",
+    "kind": "forecast",
+    "algorithm_version": "weekly-count-ridge-temporal-v2",
+    "source_kind": "synthetic",
+    "period": {
+      "start": "2025-12-29",
+      "end": "2026-01-26"
+    },
+    "parameters": {
+      "zones": 4,
+      "horizon_weeks": 4,
+      "model_id": "0d3b9f08-9aab-4178-bbd9-5644fa10dd07",
+      "period_semantics": "weekly_start_end_exclusive"
+    },
+    "results": {
+      "model_id": "0d3b9f08-9aab-4178-bbd9-5644fa10dd07",
+      "model_version": "weekly-count-ridge-temporal-v2",
+      "training_source_kind": "synthetic",
+      "inference_source_kind": "synthetic",
+      "synthetic": true,
+      "warning": "Datos sintéticos; no acredita precisión predictiva real.",
+      "zones": [
+        {
+          "zone_id": "1.0000:-76.6500",
+          "predictions": [
+            {
+              "week": "2025-12-29",
+              "expected_reports": 38.36856614277952
+            },
+            {
+              "week": "2026-01-05",
+              "expected_reports": 39.550907647387604
+            },
+            {
+              "week": "2026-01-12",
+              "expected_reports": 40.43337338497338
+            },
+            {
+              "week": "2026-01-19",
+              "expected_reports": 41.42992310670881
+            }
+          ]
+        },
+        {
+          "zone_id": "1.0500:-76.6500",
+          "predictions": [
+            {
+              "week": "2025-12-29",
+              "expected_reports": 44.61854522606667
+            },
+            {
+              "week": "2026-01-05",
+              "expected_reports": 45.487632290687486
+            },
+            {
+              "week": "2026-01-12",
+              "expected_reports": 46.35568979919205
+            },
+            {
+              "week": "2026-01-19",
+              "expected_reports": 47.4511433245322
+            }
+          ]
+        },
+        {
+          "zone_id": "1.1000:-76.6500",
+          "predictions": [
+            {
+              "week": "2025-12-29",
+              "expected_reports": 50.05681716221984
+            },
+            {
+              "week": "2026-01-05",
+              "expected_reports": 51.39900108920517
+            },
+            {
+              "week": "2026-01-12",
+              "expected_reports": 52.581521673241
+            },
+            {
+              "week": "2026-01-19",
+              "expected_reports": 53.450761457628026
+            }
+          ]
+        },
+        {
+          "zone_id": "1.1500:-76.6500",
+          "predictions": [
+            {
+              "week": "2025-12-29",
+              "expected_reports": 56.96459697246738
+            },
+            {
+              "week": "2026-01-05",
+              "expected_reports": 57.876382753800556
+            },
+            {
+              "week": "2026-01-12",
+              "expected_reports": 59.107783693414476
+            },
+            {
+              "week": "2026-01-19",
+              "expected_reports": 60.148561870974845
+            }
+          ]
+        }
+      ]
+    },
+    "executed_at": "2026-12-03 02:52:08.401000"
+  },
+  "counts": {
+    "runs": 42,
+    "jobs": 5,
+    "active": 0
+  },
+  "indexes": [
+    "_id_",
+    "run_id_unique",
+    "scope_kind_time",
+    "source_revision"
+  ]
+}
