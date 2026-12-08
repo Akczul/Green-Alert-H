@@ -7,6 +7,7 @@ export const NIVELES_SEVERIDAD_PERMITIDOS = [
 
 export const ESTADO_INICIAL_REPORTE = 'pendiente';
 export class CrearReporteError extends Error {}
+export class ConflictoCreacion extends Error {}
 
 export const parseCoordinate = (value, { field, min, max }) => {
   if (value === undefined || value === null || value === '') {

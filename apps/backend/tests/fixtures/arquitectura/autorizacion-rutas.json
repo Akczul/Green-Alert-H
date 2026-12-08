@@ -1079,6 +1079,54 @@
         "admin"
       ],
       "scope": "superadministrador"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/mobile/oauth/start",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "intento_federado_con_PKCE_y_estado; canje_requiere_MFA_si_admin"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/mobile/oauth/authorize",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "intento_federado_con_PKCE_y_estado; canje_requiere_MFA_si_admin"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/mobile/oauth/exchange",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "intento_federado_con_PKCE_y_estado; canje_requiere_MFA_si_admin"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/mobile/oauth/cancel",
+      "authentication": "public",
+      "roles": [
+        "ciudadano",
+        "moderador",
+        "entidad",
+        "admin"
+      ],
+      "scope": "intento_federado_con_PKCE_y_estado; canje_requiere_MFA_si_admin"
     }
   ]
 }

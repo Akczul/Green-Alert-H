@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { FlatList, Image, Linking, Text, View } from "react-native";
-import { Button, Loading, Notice, Page, styles } from "./ui";
+import { Alert, FlatList, Image, Linking, Text, View } from "react-native";
+import { Button, Field, Loading, Notice, Page, styles, useAction } from "./ui";
 
 function EvidenceImage({ evidence }) {
   const [attempt, setAttempt] = useState(0);
@@ -19,9 +19,8 @@ function EvidenceImage({ evidence }) {
         style={{ height: 220, width: "100%", resizeMode: "contain" }}
         onLoadStart={() => setStatus("loading")}
         onLoad={() => setStatus("ready")}
-        onError={(event) => {
+        onError={() => {
           setStatus("error");
-          console.warn("No se pudo cargar la imagen de evidencia:", event.nativeEvent.error);
         }}
       />}
       {status === "loading" && <Loading />}
@@ -150,10 +149,12 @@ export function ReportsScreen({ client, own, entity, onDetail }) {
     </View>
   );
 }
-export function DetailScreen({ client, id, onBack }) {
+export function DetailScreen({ client, id, onBack, user }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
+  const [editing,setEditing]=useState(false),[form,setForm]=useState({}),[history,setHistory]=useState(null);
+  const action=useAction();
   useEffect(() => {
     let alive = true;
     client
@@ -168,11 +169,19 @@ export function DetailScreen({ client, id, onBack }) {
       alive = false;
     };
   }, [id, attempt, client]);
+  const ownPending=Boolean(user?.id_usuario && Number(data?.reporte.id_usuario)===Number(user.id_usuario) && data?.reporte.estado==='pendiente');
+  if(editing)return <Page><Text style={styles.title}>Editar mi reporte</Text>
+    {Object.entries({titulo:'Título',descripcion:'Descripción',direccion:'Dirección',municipio:'Municipio',departamento:'Departamento'}).map(([key,label])=><Field key={key} label={label} value={form[key]||''} onChangeText={value=>setForm(old=>({...old,[key]:value}))} editable={!action.busy} multiline={key==='descripcion'}/>)}
+    <Notice error text={action.error}/>{action.busy&&<Loading/>}
+    <Button title="Guardar cambios" disabled={action.busy} onPress={()=>action.run(async()=>{await client.request(`/reportes/${id}`,{method:'PATCH',body:form});setEditing(false);setData(null);setAttempt(n=>n+1);})}/>
+    <Button secondary title="Cancelar edición" disabled={action.busy} onPress={()=>setEditing(false)}/>
+  </Page>;
   return (
     <Page>
       <Button title="Volver a reportes" secondary onPress={onBack} />
       {!data && !error && <Loading />}
       <Notice error text={error} />
+      <Notice error text={action.error} />
       {error && (
         <Button
           title="Reintentar"
@@ -207,6 +216,13 @@ export function DetailScreen({ client, id, onBack }) {
             </Text>
           </View>
           <Text style={styles.heading}>Evidencias</Text>
+          {ownPending&&<>
+            <Button secondary title="Editar mi reporte" disabled={action.busy} onPress={()=>{setForm(Object.fromEntries(['titulo','descripcion','direccion','municipio','departamento'].map(key=>[key,data.reporte[key]||''])));setEditing(true);}}/>
+            <Button secondary title="Eliminar mi reporte" disabled={action.busy} onPress={()=>Alert.alert('Eliminar reporte','Se eliminará tu reporte pendiente. Esta acción se confirma en el servidor.',[{text:'Cancelar',style:'cancel'},{text:'Eliminar',style:'destructive',onPress:()=>action.run(async()=>{await client.request(`/reportes/${id}`,{method:'DELETE'});onBack();})}])}/>
+          </>}
+          <Button secondary title="Consultar historial" disabled={action.busy} onPress={()=>action.run(async()=>{const result=await client.request(`/integracion/reportes/${id}/historial`);setHistory(Array.isArray(result)?result:result.events||result.items||[]);})}/>
+          {action.busy&&<Loading/>}
+          {history&&<View style={styles.card}><Text style={styles.heading}>Historial de eventos</Text>{!history.length&&<Notice text="No hay eventos en el periodo consultado."/>}{history.map((event,index)=><Text key={event.eventId||event.event_id||index} style={styles.text}>{event.type||event.eventType||event.event_type||'Evento'} · {event.occurredAt||event.occurred_at||event.created_at||''}</Text>)}</View>}
           {!data.evidencias?.length && (
             <Text style={styles.muted}>Este reporte no tiene evidencias.</Text>
           )}

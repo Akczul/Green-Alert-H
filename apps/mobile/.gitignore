@@ -27,3 +27,5 @@ expo-env.d.ts
 /android
 *.apk
 *.aab
+google-services.json
+local-tls.crt

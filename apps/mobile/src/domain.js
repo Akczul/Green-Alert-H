@@ -16,6 +16,7 @@ export function destinations(user) {
     user.rol === "entidad" ? "Asignados" : "Reportes",
     "Crear",
     "Mis reportes",
+    "Alertas",
     "Cuenta",
   ];
 }

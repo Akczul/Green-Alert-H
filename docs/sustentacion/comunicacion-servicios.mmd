@@ -1,0 +1,23 @@
+sequenceDiagram
+ participant UI as Web o Android
+ participant X as Express
+ participant SQL as MySQL
+ participant J as Spring
+ participant C as Cassandra
+ participant D as Druid
+ participant F as FastAPI
+ participant M as MongoDB
+ UI->>X: HTTPS sesión / permiso / reporte
+ X->>SQL: Reporte + outbox local
+ X-->>UI: Contrato HTTP
+ X->>J: Evento / credencial de servicio / mismo UUID
+ J->>C: LWT y proyecciones idempotentes
+ J-->>X: ACK created/replayed
+ X->>SQL: Marcar entrega
+ Note over J,D: Reconciliación explícita solicitada, no streaming
+ J->>D: Snapshot diario y verificación de visibilidad
+ UI->>X: Entrenar synthetic (autorizado)
+ X->>F: Job / scope de sesión / token interno
+ F->>M: Estado y modelo JSON
+ F-->>X: 202 y run_id
+ X-->>UI: Consulta de estado y resultados

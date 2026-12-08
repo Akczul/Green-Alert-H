@@ -83,6 +83,7 @@ services:
       API_PREFIX: /api
       # La web se sirve solo por HTTPS; las cookies de sesión son Secure/HttpOnly/SameSite=Strict.
       FRONTEND_URL: https://localhost:${FRONTEND_TLS_PORT:-8443}
+      MOBILE_OAUTH_PUBLIC_ORIGIN: ${MOBILE_OAUTH_PUBLIC_ORIGIN:-}
       CORS_ORIGIN: https://localhost:${FRONTEND_TLS_PORT:-8443},http://localhost:5173
       API_PUBLIC_URL: https://localhost:${FRONTEND_TLS_PORT:-8443}
       # OIDC Microsoft Entra ID (opcional; sin estas variables el botón responde 503 y el resto sigue).

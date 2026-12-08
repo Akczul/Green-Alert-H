@@ -50,3 +50,12 @@ it('una respuesta incompleta o sin garantía MFA no rebaja el mínimo a ocho',as
   fireEvent.click(screen.getByRole('button',{name:'Restablecer contraseña'}));
   expect(resetPasswordToken).not.toHaveBeenCalled();expect(screen.getByRole('alert')).toHaveTextContent('15');
 });
+
+it('Android conserva la recuperación en HTTPS y no transmite el token a esquemas interceptables',async()=>{
+ const ua=vi.spyOn(window.navigator,'userAgent','get').mockReturnValue('Android');
+ try{const token='e'.repeat(64);render(<MemoryRouter initialEntries={['/reset-password#token='+token]}><ResetPassword/><Location/></MemoryRouter>);
+ await waitFor(()=>expect(screen.getByTestId('location')).toHaveTextContent(/^\/reset-password$/));
+ for(const link of screen.getAllByRole('link'))expect(link.getAttribute('href')).not.toMatch(/^co\.greenalert\.mobile:/);
+ expect(screen.queryByText(token)).not.toBeInTheDocument();expect(resetPasswordToken).not.toHaveBeenCalled();
+ }finally{ua.mockRestore();}
+});

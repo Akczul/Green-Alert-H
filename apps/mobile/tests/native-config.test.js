@@ -1,0 +1,3 @@
+const {validateAndroidFirebase}=require('../config/native-push.cjs');
+const config={project_info:{project_id:'greenalert-448a1'},client:[{client_info:{android_client_info:{package_name:'co.greenalert.mobile'}}}]};
+test('solo admite configuración pública Android del proyecto y paquete vigentes',()=>{expect(validateAndroidFirebase(config)).toBe(true);for(const bad of [{...config,private_key:'secret-sintetico'},{...config,type:'service_account'},{...config,client_secret:'secret-sintetico'},{...config,client:[]},{...config,project_info:{project_id:'other'}}])expect(()=>validateAndroidFirebase(bad)).toThrow();});

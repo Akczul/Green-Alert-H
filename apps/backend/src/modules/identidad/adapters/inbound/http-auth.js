@@ -3,7 +3,7 @@ import { PasswordPolicyError,CredencialRechazada } from '../../domain/seguridad.
 import { successResponse,errorResponse } from '../../../../utils/response.js';
 
 // Traducción HTTP y protocolo del navegador. No accede a SQL, SDK, red, archivos ni entorno.
-export function createAuthHttp({local,sesiones,mensajes,avatar,policies,proveedores,federado,urls,estado,settings,logger}) {
+export function createAuthHttp({local,sesiones,mensajes,avatar,policies,proveedores,federado,mobileFederation,urls,estado,settings,logger}) {
  const status={validation:400,unauthenticated:401,forbidden:403,missing:404,conflict:409,saturated:429,internal:500,unavailable:503};
  const forward=(error,res,next)=>{
   if(error instanceof FalloCaso){
@@ -22,7 +22,16 @@ export function createAuthHttp({local,sesiones,mensajes,avatar,policies,proveedo
   res.set({'Cache-Control':'no-store',Pragma:'no-cache','Referrer-Policy':'no-referrer'});
   return res.redirect(303,urls.frontendCallback(payload));
  };
- const complete=async(res,user,req)=>redirect(res,await sesiones.completarFederado(user,context(req)));
+ const mobileRedirect=(res,url)=>{res.set({'Cache-Control':'no-store',Pragma:'no-cache','Referrer-Policy':'no-referrer'});return res.redirect(303,url);};
+ const mobileError=(id,error)=>{
+  if(!id||!mobileFederation)return null;
+  const reason=error?.denied?'cancelled':error?.statusCode===409?'account_conflict':error?.statusCode===403?'account_disabled':[502,503].includes(error?.statusCode)?'provider_unavailable':'provider_error';
+  try{return mobileFederation.error(id,reason);}catch{return null;}
+ };
+ const complete=async(res,user,req,mobileId,provider,state)=>{
+  if(mobileId){if(!mobileFederation)throw new FalloCaso('unavailable','Acceso móvil no disponible.');return mobileRedirect(res,mobileFederation.complete(mobileId,provider,user.id_usuario,state));}
+  return redirect(res,await sesiones.completarFederado(user,context(req)));
+ };
  const googleLogin=handle(async(req,res)=>successResponse(res,await sesiones.emitir(await proveedores.googleId(req.body?.id_token),context(req)),'Autenticación con Google exitosa.',200));
  return {
   register:envelope(local.registrar,req=>({fields:req.body,context:context(req)}),201),
@@ -47,7 +56,9 @@ export function createAuthHttp({local,sesiones,mensajes,avatar,policies,proveedo
    const browserState=String(req.headers?.cookie??'').split(';').map(p=>p.trim()).find(p=>p.startsWith('ga_google_state='))?.slice('ga_google_state='.length);
    if(browserState!==state||!validation.context?.nonce||!validation.context?.codeVerifier)return errorResponse(res,'State OAuth invalido.',400);
    res.clearCookie('ga_google_state',{path:`${settings.apiPrefix()}/auth/google/callback`,secure:true,httpOnly:true,sameSite:'lax'});
-   return complete(res,await proveedores.googleCode({code,context:validation.context,denied:req.query?.error}),req);
+   const mobileId=validation.context?.mobileTransactionId;
+   try {if(mobileId)mobileFederation?.validateCallback(mobileId,'google',state);return await complete(res,await proveedores.googleCode({code,context:validation.context,denied:req.query?.error}),req,mobileId,'google',state);}
+   catch(error){const target=mobileError(mobileId,req.query?.error?{denied:true}:error);if(target)return mobileRedirect(res,target);throw error;}
   }),
   getGoogleAuthUrl:handle(async(req,res)=>{
    const result=urls.google();
@@ -79,21 +90,25 @@ export function createAuthHttp({local,sesiones,mensajes,avatar,policies,proveedo
    }catch(error){if(error.statusCode)return errorResponse(res,error.message,error.statusCode);return next(error);}
   },
   microsoftCallback:async(req,res,next)=>{
+   let mobileId;
    try{
     const state=req.query?.state;
     const cookie=String(req.headers?.cookie??'').split(';').map(v=>v.trim()).find(v=>v.startsWith('ga_microsoft_state='))?.slice('ga_microsoft_state='.length);
     if(typeof state!=='string'||!state||cookie!==state)return errorResponse(res,'State OIDC no vinculado a este navegador.',400);
+    mobileId=(await federado.contexto?.('microsoft',state))?.mobileTransactionId;
+    if(mobileId)mobileFederation?.validateCallback(mobileId,'microsoft',state);
     res.clearCookie('ga_microsoft_state',{secure:true,httpOnly:true,sameSite:'lax',path:`${settings.apiPrefix()}/auth/microsoft/callback`});
     if(req.query?.error){
      await federado.cancelar('microsoft',state);
+     if(mobileId){const target=mobileError(mobileId,['server_error','temporarily_unavailable'].includes(req.query.error)?{statusCode:503}:{denied:true});if(target)return mobileRedirect(res,target);}
      if(['server_error','temporarily_unavailable'].includes(req.query.error)){
       logger.microsoftFailure();
       return errorResponse(res,'Microsoft no pudo completar el inicio de sesión por un error del proveedor. Vuelve a Iniciar sesión e inténtalo de nuevo.',400);
      }
      return errorResponse(res,'Microsoft canceló o rechazó la autorización.',400);
     }
-    return await complete(res,await federado.completar('microsoft',{code:req.query?.code,state:req.query?.state}),req);
-   }catch(error){if(error.statusCode)return errorResponse(res,error.message,error.statusCode);return forward(error,res,next);}
+    return await complete(res,await federado.completar('microsoft',{code:req.query?.code,state:req.query?.state}),req,mobileId,'microsoft',state);
+   }catch(error){const target=mobileError(mobileId,error);if(target)return mobileRedirect(res,target);if(error.statusCode)return errorResponse(res,error.message,error.statusCode);return forward(error,res,next);}
   },
  };
 }

@@ -18,10 +18,16 @@ Acceso expresa los middlewares declarados. Las comprobaciones de propiedad, esta
 | POST | `/auth/login` | Público | `login` |
 | POST | `/auth/refresh` | Público | `refreshAccessToken` |
 | POST | `/auth/oauth/exchange` | Público | `exchangeOAuthCallbackCode` |
+| POST | `/auth/mobile/oauth/start` | Público | `start` |
+| GET | `/auth/mobile/oauth/authorize` | Público | `authorize` |
+| POST | `/auth/mobile/oauth/exchange` | Público | `exchange` |
+| POST | `/auth/mobile/oauth/cancel` | Público | `cancel` |
 | POST | `/auth/logout` | JWT si allDevices=true | `logout` |
 | GET | `/auth/verify-email` | Público | `verifyEmail` |
 | POST | `/auth/forgot-password` | Público | `forgotPassword` |
 | POST | `/auth/reset-password` | Público | `resetPassword` |
+| POST | `/auth/reset-password/policy` | Público | `getResetPasswordPolicy` |
+| GET | `/auth/password-policy` | JWT | `getPasswordPolicy` |
 | GET | `/auth/perfil` | JWT | `getPerfil` |
 | PATCH | `/auth/perfil` | JWT | `updatePerfil` |
 | PATCH | `/auth/avatar` | JWT | `updateAvatar` |
@@ -89,6 +95,8 @@ Acceso expresa los middlewares declarados. Las comprobaciones de propiedad, esta
 | PATCH | `/admin/usuarios/:id/rol` | JWT; admin | `cambiarRol` |
 | PATCH | `/admin/usuarios/:id/estado` | JWT; admin | `cambiarEstado` |
 | DELETE | `/admin/usuarios/:id` | JWT; admin | `eliminarUsuario` |
+| GET | `/admin/parametros` | JWT; admin | `listarParametros` |
+| PATCH | `/admin/parametros/:clave` | JWT; admin | `cambiarParametro` |
 | GET | `/admin/auditoria` | JWT; admin | `listarAuditoria` |
 
 ## chatbot
@@ -130,14 +138,20 @@ Acceso expresa los middlewares declarados. Las comprobaciones de propiedad, esta
 
 | Método | Ruta sin prefijo | Acceso declarado | Controlador |
 | --- | --- | --- | --- |
-| POST | `/integracion/analisis/riesgo` | JWT; admin, moderador | `ver fuente` |
-| GET | `/integracion/reportes/:id/historial` | JWT | `ver fuente` |
-| GET | `/integracion/indicadores` | JWT; admin, moderador | `ver fuente` |
-| GET | `/integracion/cache/metricas` | JWT; admin | `ver fuente` |
-| POST | `/integracion/eventos/reenviar` | JWT; admin | `ver fuente` |
-| POST | `/integracion/eventos/reconciliar/:day` | JWT; admin | `ver fuente` |
+| POST | `/integracion/analisis/riesgo` | JWT; admin, moderador | `riesgo` |
+| POST | `/integracion/ml/entrenamientos` | JWT; admin, moderador | `entrenar` |
+| GET | `/integracion/ml/entrenamientos` | JWT; admin, moderador | `entrenamientos` |
+| GET | `/integracion/ml/entrenamientos/:id` | JWT; admin, moderador | `entrenamiento` |
+| GET | `/integracion/ml/modelos/:id` | JWT; admin, moderador | `modelo` |
+| POST | `/integracion/ml/modelos/:id/predecir` | JWT; admin, moderador | `predecir` |
+| GET | `/integracion/ml/resumen` | JWT; admin, moderador | `resumen` |
+| GET | `/integracion/reportes/:id/historial` | JWT | `historial` |
+| GET | `/integracion/indicadores` | JWT; admin, moderador | `indicadores` |
+| GET | `/integracion/cache/metricas` | JWT; admin | `metricas` |
+| POST | `/integracion/eventos/reenviar` | JWT; admin | `reenviar` |
+| POST | `/integracion/eventos/reconciliar/:day` | JWT; admin | `reconciliar` |
 
-Total: **88 registros HTTP**, además de archivos estáticos en `/uploads` y Socket.IO en `/socket.io/`.
+Total: **102 registros HTTP**, además de archivos estáticos en `/uploads` y Socket.IO en `/socket.io/`.
 
 Socket.IO: autenticación JWT en `handshake.auth.token` o Authorization Bearer; sala `entidad:<id>`; evento `reporte:critico_asignado`. El frontend actual consulta alertas mediante polling y no incluye un cliente Socket.IO.
 

@@ -43,9 +43,11 @@ COPY . .
 # La URL de compilación es solo el valor inicial: la app permite elegir el servidor al iniciar sesión.
 ARG EXPO_PUBLIC_API_URL
 ARG EXPO_PUBLIC_ALLOW_HTTP=false
+ARG GREENALERT_LOCAL_TLS_TRUST=false
 ARG ANDROID_ABIS=arm64-v8a
 ENV EXPO_PUBLIC_API_URL=${EXPO_PUBLIC_API_URL} \
-    EXPO_PUBLIC_ALLOW_HTTP=${EXPO_PUBLIC_ALLOW_HTTP}
+    EXPO_PUBLIC_ALLOW_HTTP=${EXPO_PUBLIC_ALLOW_HTTP} \
+    GREENALERT_LOCAL_TLS_TRUST=${GREENALERT_LOCAL_TLS_TRUST}
 RUN test -n "$EXPO_PUBLIC_API_URL" || (echo "Define EXPO_PUBLIC_API_URL" >&2; exit 1)
 RUN npx expo prebuild --platform android --no-install
 

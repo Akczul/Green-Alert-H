@@ -11,6 +11,7 @@ const paths = {
   Crear: "/crear",
   "Mis reportes": "/propios",
   Cuenta: "/cuenta",
+  Alertas: "/notificaciones",
 };
 export function Shell({ children }) {
   const { user } = useSession();

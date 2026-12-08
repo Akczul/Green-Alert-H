@@ -1,0 +1,37 @@
+flowchart TB
+ N[Red externa Compose / proyecto ga-android-20261125223033]
+ subgraph Apps[compose.apps.yml]
+ W[frontend Nginx HTTPS8443]
+ E[backend-prod Express]
+ A[analytics FastAPI y pool2procesos]
+ S[events Spring y executor4hilos]
+ end
+ subgraph Datos[compose.datos.yml]
+ Q[mysql + volumen]
+ M[mongo + volumen]
+ C[cassandra + volumen]
+ R[redis + volumen]
+ B[broker]
+ H[historical]
+ CO[coordinator]
+ MM[middlemanager]
+ PG[metadata PostgreSQL + volumen]
+ Z[zookeeper + volumen]
+ V[Segmentos y tareas Druid compartidos]
+ end
+ W --> E
+ E --> A
+ E --> S
+ E --> Q
+ E --> R
+ A --> M
+ S --> C
+ S --> B
+ B --> H
+ CO --> PG
+ CO --> Z
+ MM --> Z
+ MM --> V
+ H --> V
+ N -. conecta por DNS .-> Apps
+ N -. conecta por DNS .-> Datos

@@ -1,0 +1,10 @@
+flowchart LR
+ A[Reporte de prueba / UUID] --> Q[(MySQL / verdad de negocio)]
+ Q --> O[Outbox / evento durable]
+ O --> C[(Cassandra / historial canónico)]
+ C --> S[Snapshot diario explícito]
+ S --> D[(Druid / indicadores horarios)]
+ Q --> T[Agregados semanales sin identidad personal]
+ T --> F[FastAPI / Ridge]
+ F --> M[(MongoDB / modelos y resultados)]
+ R[(Redis / TTL de sesiones y cachés)] -. apoya .-> Q

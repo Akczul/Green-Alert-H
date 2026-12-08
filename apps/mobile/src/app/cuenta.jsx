@@ -6,7 +6,7 @@ export default function AccountRoute() {
   const session = useSession();
   return (
     <Shell>
-      <Account {...session} />
+      <Account key={session.client.draftScope?.()} {...session} />
     </Shell>
   );
 }

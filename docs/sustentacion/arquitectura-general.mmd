@@ -1,0 +1,13 @@
+flowchart LR
+ W[Web React] --> N[Nginx HTTPS]
+ M[Android React Native / Expo] --> N
+ N --> E[Express / negocio e identidad]
+ E --> F[FastAPI monolítico / ML]
+ E --> S[Spring Boot / eventos]
+ E --> Q[(MySQL)]
+ E --> R[(Redis)]
+ F --> G[(MongoDB)]
+ S --> C[(Cassandra)]
+ S --> D[(Druid)]
+ O[Google y Microsoft OIDC] --> E
+ E --> P[Gmail SMTP / Cloudinary / Firebase]

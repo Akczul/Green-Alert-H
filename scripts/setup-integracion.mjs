@@ -7,7 +7,8 @@ const root = new URL('../', import.meta.url);
 const file = new URL('.env.integracion', root);
 let previous = '';
 try { previous = await readFile(file, 'utf8'); } catch (e) { if (e.code !== 'ENOENT') throw e; }
-const defaults = { GREENALERT_NETWORK: 'greenalert-final', COMPOSE_PROJECT_NAME: 'greenalert-final',
+const freshProject = 'greenalert-h-' + randomBytes(4).toString('hex');
+const defaults = { GREENALERT_NETWORK: freshProject, COMPOSE_PROJECT_NAME: freshProject,
   FRONTEND_PORT: '8080', FRONTEND_TLS_PORT: '8443', WEB_BIND: '127.0.0.1' };
 for (const key of ['MYSQL_PASSWORD','MYSQL_ROOT_PASSWORD','MONGO_ROOT_PASSWORD','MONGO_APP_PASSWORD',
   'REDIS_PASSWORD','ANALYTICS_INTERNAL_TOKEN','EVENTS_SERVICE_TOKEN','EVENTS_RECONCILE_TOKEN',

@@ -14,8 +14,11 @@ export const toPublicUser = (user) => ({
   email_verificado: user.email_verificado,
   avatar_url: user.avatar_url,
   telefono: user.telefono,
-  es_oauth: Boolean(user.google_id || user.facebook_id || (
+  es_oauth: Boolean(user.es_oauth || user.google_id || user.facebook_id || (
     typeof user.password_hash === 'string' && user.password_hash.startsWith('oauth:')
+  )),
+  has_local_password: Boolean(user.has_local_password || (
+    typeof user.password_hash === 'string' && /^[a-f0-9]{32}:[a-f0-9]{128}$/i.test(user.password_hash)
   )),
   notification_preferences: parseNotificationPreferences(user.notification_preferences),
   created_at: user.created_at,

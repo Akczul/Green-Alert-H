@@ -1,5 +1,12 @@
-import React, { useEffect, useState } from "react";
-import { Image, Text, View } from "react-native";
+import React, {
+  useEffect,
+  useState,
+  useRef,
+  useCallback,
+  useLayoutEffect,
+} from "react";
+import { Alert, AppState, Image, Text, View } from "react-native";
+import * as Crypto from "expo-crypto";
 import * as Location from "expo-location";
 import * as ImagePicker from "expo-image-picker";
 import { File } from "expo-file-system";
@@ -14,6 +21,14 @@ import {
   useAction,
 } from "./ui";
 import { reportPayload, validateReport } from "./domain";
+import { reportDrafts } from "./drafts";
+import {
+  pickerAssets,
+  retainImage,
+  removeRetainedImage,
+  retainedImageExists,
+  pruneRetainedImages,
+} from "./media";
 const empty = () => ({
   titulo: "",
   descripcion: "",
@@ -23,8 +38,9 @@ const empty = () => ({
   tipo_contaminacion: "",
   nivel_severidad: "medio",
   location: null,
+  operationKey: null,
 });
-export function CreateScreen({ client, onCreated }) {
+export function CreateScreen({ client, onCreated, drafts = reportDrafts }) {
   const [form, setForm] = useState(empty);
   const [files, setFiles] = useState([]);
   const [categories, setCategories] = useState(null);
@@ -32,6 +48,146 @@ export function CreateScreen({ client, onCreated }) {
   const [attempt, setAttempt] = useState(0);
   const action = useAction();
   const [success, setSuccess] = useState(false);
+  const [notice, setNotice] = useState("");
+  const scope = client.draftScope?.() || null;
+  const [draftReady, setDraftReady] = useState(!scope);
+  const snapshot = useRef({ form, files });
+  useLayoutEffect(() => {
+    snapshot.current = { form, files };
+  }, [form, files]);
+  const alive = useRef(true),
+    appendQueue = useRef(Promise.resolve());
+  const acceptResult = useCallback(
+    (result) => {
+      appendQueue.current = appendQueue.current
+        .catch(() => {})
+        .then(async () => {
+          if (!alive.current) return;
+          if (result?.canceled) {
+            if (alive.current)
+              setNotice(
+                "Captura cancelada. El formulario y las imágenes anteriores se conservan.",
+              );
+            return;
+          }
+          for (const asset of pickerAssets(result)) {
+            if (snapshot.current.files.some((f) => f.sourceUri === asset.uri))
+              continue;
+            if (snapshot.current.files.length >= 10)
+              throw new Error("Máximo 10 imágenes.");
+            const image = await retainImage(asset);
+            if (!alive.current) {
+              removeRetainedImage(image);
+              return;
+            }
+            const next = [...snapshot.current.files, image];
+            try {
+              await drafts.save(scope, snapshot.current.form, next);
+            } catch {
+              removeRetainedImage(image);
+              throw new Error(
+                "No se pudo conservar la imagen de forma segura. Reintenta la selección.",
+              );
+            }
+            if (!alive.current) return;
+            snapshot.current.files = next;
+            setFiles(next);
+            setNotice("Imagen adjunta y conservada en el borrador.");
+          }
+        });
+      return appendQueue.current;
+    },
+    [drafts, scope],
+  );
+  useEffect(() => {
+    alive.current = true;
+    let mounted = true;
+    const recover = async () => {
+      if (!scope) return;
+      try {
+        const saved = await drafts.read(scope);
+        if (!mounted || !saved) return;
+        const available = saved.files.filter(retainedImageExists);
+        setForm({ ...empty(), ...saved.form });
+        setFiles(available);
+        snapshot.current = {
+          form: { ...empty(), ...saved.form },
+          files: available,
+        };
+        setNotice(
+          available.length === saved.files.length
+            ? "Borrador recuperado."
+            : "Borrador recuperado. Algunas imágenes ya no están disponibles; vuelve a adjuntarlas.",
+        );
+      } catch {
+        if (mounted)
+          setNotice(
+            "No se pudo recuperar el borrador. Comprueba el almacenamiento seguro.",
+          );
+      }
+    };
+    const ready = recover();
+    let recoveringPicker = null;
+    const pending = async () => {
+      if (!scope) return;
+      if (recoveringPicker) return recoveringPicker;
+      const task = (async () => {
+        try {
+          await ready;
+          const capture = await drafts.readCapture?.();
+          const result = await ImagePicker.getPendingResultAsync?.();
+          if (result && mounted) {
+            if (capture?.scope === scope && capture.kind === "report")
+              await acceptResult(result);
+            else
+              setNotice(
+                "Se descartó una captura que no pertenece a este borrador.",
+              );
+            await drafts.finishCapture?.(capture);
+          }
+        } catch (e) {
+          if (mounted) action.setError(e.message);
+        }
+      })();
+      recoveringPicker = task;
+      try {
+        await task;
+      } finally {
+        if (recoveringPicker === task) recoveringPicker = null;
+      }
+    };
+    ready.then(async () => {
+      if (mounted) {
+        pruneRetainedImages();
+        await pending();
+        if (mounted) setDraftReady(true);
+      }
+    });
+    const listener = AppState.addEventListener("change", (state) => {
+      if (state === "active") void pending();
+    });
+    return () => {
+      mounted = false;
+      alive.current = false;
+      listener.remove();
+    };
+    // setError es un setter estable; los puertos de borrador y la identidad delimitan la recuperación.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scope, drafts, acceptResult]);
+  useEffect(() => {
+    if (!scope || !draftReady || success || action.busy) return;
+    const timer = setTimeout(
+      () =>
+        drafts.save(scope, form, files).catch(() => {
+          if (alive.current)
+            setNotice(
+              "No se pudo guardar el borrador. Conserva esta pantalla y reintenta antes de salir.",
+            );
+        }),
+      250,
+    );
+    return () => clearTimeout(timer);
+  }, [scope, drafts, form, files, draftReady, success, action.busy]);
   const set = (key) => (value) => setForm((old) => ({ ...old, [key]: value }));
   useEffect(() => {
     let alive = true;
@@ -89,27 +245,28 @@ export function CreateScreen({ client, onCreated }) {
       exif: false,
     };
     // El selector del sistema concede acceso solo al archivo elegido; no pide acceso global a la galería.
-    const result = camera
-      ? await ImagePicker.launchCameraAsync(options)
-      : await ImagePicker.launchImageLibraryAsync(options);
-    if (result.canceled) return;
-    const asset = result.assets[0];
-    const file = {
-      ...asset,
-      fileSize: asset.fileSize ?? new File(asset.uri).size,
-    };
-    const error = validateReport(
-      {
-        titulo: "Imagen válida",
-        direccion: "Dirección",
-        tipo_contaminacion: "validacion",
-        nivel_severidad: "medio",
-      },
-      [file],
-    );
-    if (error) throw new Error(error);
-    setFiles((previous) => [...previous, file]);
+    await drafts.save(scope, snapshot.current.form, snapshot.current.files);
+    const capture = scope ? await drafts.beginCapture(scope, "report") : null;
+    try {
+      const result = camera
+        ? await ImagePicker.launchCameraAsync(options)
+        : await ImagePicker.launchImageLibraryAsync(options);
+      if (
+        alive.current &&
+        (!client.draftScope || client.draftScope() === scope)
+      )
+        await acceptResult(result);
+    } finally {
+      await drafts.finishCapture?.(capture);
+    }
   }
+  if (!draftReady)
+    return (
+      <Page>
+        <Loading />
+        <Text style={styles.text}>Recuperando borrador…</Text>
+      </Page>
+    );
   if (success)
     return (
       <Page>
@@ -133,6 +290,7 @@ export function CreateScreen({ client, onCreated }) {
       <Text style={styles.muted}>
         Describe el problema ambiental. Ubicación y fotos son opcionales.
       </Text>
+      <Notice text={notice} />
       <Field
         label="Título"
         value={form.titulo}
@@ -254,7 +412,12 @@ export function CreateScreen({ client, onCreated }) {
             secondary
             disabled={action.busy}
             onPress={() =>
-              setFiles((previous) => previous.filter((_, index) => index !== i))
+              action.run(async () => {
+                const next = files.filter((_, index) => index !== i);
+                await drafts.save(scope, form, next);
+                setFiles(next);
+                removeRetainedImage(f);
+              })
             }
           />
         </View>
@@ -270,23 +433,80 @@ export function CreateScreen({ client, onCreated }) {
             if (error) throw new Error(error);
             if (!categories.some((c) => c.codigo === form.tipo_contaminacion))
               throw new Error("Selecciona una categoría disponible.");
+            const pending = {
+              ...form,
+              operationKey: form.operationKey || Crypto.randomUUID(),
+            };
+            if (
+              typeof pending.operationKey !== "string" ||
+              !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(
+                pending.operationKey,
+              )
+            )
+              throw Error(
+                "No se pudo preparar un identificador seguro. Reinicia GreenAlert antes de enviar.",
+              );
+            await drafts.save(scope, pending, files);
+            setForm(pending);
             try {
               await client.request("/reportes", {
                 method: "POST",
+                headers: { "Idempotency-Key": pending.operationKey },
                 // Expo 58 serializa File/Blob; el descriptor URI heredado no es un archivo para expo/fetch.
-                body: reportPayload(form, files, undefined, (file) => new File(file.uri)),
+                body: reportPayload(
+                  form,
+                  files,
+                  undefined,
+                  (file) => new File(file.uri),
+                ),
                 multipart: true,
                 timeoutMs: 60000,
               });
             } catch (e) {
               if (!e.status)
                 throw new Error(
-                  `${e.message} Antes de reenviar, revisa Mis reportes para evitar duplicados.`,
+                  `${e.message} Conservamos el identificador del envío. Revisa Mis reportes; reenviar los mismos datos no crea otro reporte.`,
                 );
+              if (e.status === 400)
+                setForm((old) => ({ ...old, operationKey: null }));
               throw e;
             }
             setSuccess(true);
+            await drafts
+              .clear(scope)
+              .then(() => files.forEach(removeRetainedImage))
+              .catch(() => {
+                setNotice(
+                  "El reporte se envió, pero no se pudo eliminar el borrador local. No vuelvas a enviarlo.",
+                );
+              });
           })
+        }
+      />
+      <Button
+        secondary
+        title="Descartar borrador"
+        disabled={action.busy}
+        onPress={() =>
+          Alert.alert(
+            "Descartar borrador",
+            "Si hubo un envío sin confirmar, revisa primero Mis reportes. Descartar no elimina ningún reporte del servidor.",
+            [
+              { text: "Conservar", style: "cancel" },
+              {
+                text: "Descartar",
+                style: "destructive",
+                onPress: () =>
+                  action.run(async () => {
+                    await drafts.clear(scope);
+                    files.forEach(removeRetainedImage);
+                    setForm(empty());
+                    setFiles([]);
+                    setNotice("Borrador descartado.");
+                  }),
+              },
+            ],
+          )
         }
       />
     </Page>

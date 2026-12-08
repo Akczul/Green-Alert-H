@@ -9,12 +9,14 @@ function Routes() {
   const { user } = useSession();
   return (
     <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="reset-password" />
       <Stack.Protected guard={!user}>
         <Stack.Screen name="login" />
       </Stack.Protected>
       <Stack.Protected guard={!!user}>
         <Stack.Screen name="index" />
         <Stack.Screen name="cuenta" />
+        <Stack.Screen name="notificaciones" />
         <Stack.Protected guard={destinations(user).length > 0}>
           <Stack.Screen name="reportes" />
           <Stack.Screen name="propios" />

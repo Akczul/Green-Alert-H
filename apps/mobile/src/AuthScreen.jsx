@@ -3,12 +3,15 @@ import { Image, Text } from "react-native";
 import { Button, Field, Loading, Notice, Page, styles, useAction } from "./ui";
 import { validateAuth } from "./domain";
 import { serverPreference } from "./storage";
-export function AuthScreen({ client, onUser }) {
+import { RecoveryScreen } from './RecoveryScreen';
+export function AuthScreen({ client, onUser, federation, federatedStatus }) {
   const [register, setRegister] = useState(false);
+  const [recovery, setRecovery] = useState(false);
   const [mfaRequired, setMfaRequired] = useState(false);
   const [editServer, setEditServer] = useState(false);
   const [server, setServer] = useState(client.server?.() || "");
   const [serverNotice, setServerNotice] = useState("");
+  const [federatedCode, setFederatedCode] = useState('');
   const [form, setForm] = useState({
     email: "",
     password: "",
@@ -22,6 +25,19 @@ export function AuthScreen({ client, onUser }) {
     if (key === 'email') { setMfaRequired(false); setForm(old => ({ ...old, [key]: value, totp: '' })); }
     else setForm((old) => ({ ...old, [key]: value }));
   };
+  if (recovery) return <RecoveryScreen client={client} onBack={() => setRecovery(false)}/>;
+  if (federatedStatus?.mfaRequired) return <Page>
+    <Text style={styles.title}>Verificación administrativa</Text>
+    <Notice text={`Identidad ${federatedStatus.provider === 'google' ? 'Google' : 'Microsoft'} comprobada. Falta el código de tu autenticador; todavía no se abrió una sesión.`} />
+    <Field label="Código del autenticador para administradores" value={federatedCode} onChangeText={setFederatedCode} keyboardType="number-pad" autoComplete="one-time-code" maxLength={6} editable={!action.busy} />
+    <Notice error text={action.error} />
+    {action.busy && <Loading />}
+    <Button title="Verificar y continuar" disabled={action.busy} onPress={() => action.run(async () => {
+      if (!/^\d{6}$/.test(federatedCode)) throw new Error('Introduce los seis dígitos del autenticador.');
+      const next = await federation.finish(federatedCode); if (next) onUser(next);
+    })} />
+    <Button secondary title="Cancelar acceso federado" disabled={action.busy} onPress={() => action.run(() => federation.cancel())} />
+  </Page>;
   return (
     <Page>
       <Image
@@ -137,6 +153,11 @@ export function AuthScreen({ client, onUser }) {
           })
         }
       />
+      {!register && <Button secondary title="Olvidé mi contraseña" disabled={action.busy} onPress={() => {setForm(old=>({...old,password:'',totp:''}));setRecovery(true);}}/>}
+      {federation && <>
+        <Button secondary title="Continuar con Google" disabled={action.busy} onPress={() => action.run(async () => { setForm(old => ({...old,password:'',confirmar:''})); const next = await federation.start('google'); if (next) onUser(next); })} />
+        <Button secondary title="Continuar con Microsoft" disabled={action.busy} onPress={() => action.run(async () => { setForm(old => ({...old,password:'',confirmar:''})); const next = await federation.start('microsoft'); if (next) onUser(next); })} />
+      </>}
       {editServer ? (
         <>
           <Field

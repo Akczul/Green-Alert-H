@@ -239,3 +239,52 @@ test("respuesta de perfil pendiente no restaura la identidad tras logout", async
   await expect(pending).rejects.toMatchObject({ status: 401 });
   expect(f.storage.clear).toHaveBeenCalled();
 });
+const deferred = () => { let resolve; const promise = new Promise(r => { resolve = r; }); return {promise, resolve}; };
+const flush = async () => { for(let i=0;i<20;i++) await Promise.resolve(); };
+
+test('logout durante login impide reactivar sesión y revoca la emisión tardía', async () => {
+ const f=fixture(null), login=deferred();
+ f.fetcher.mockImplementation(url=>url.endsWith('/login')?login.promise:Promise.resolve(ok({})));
+ const pending=f.client.authenticate({email:'ana@example.test',password:'privada'});
+ const assertion=expect(pending).rejects.toThrow(/sesión cambió/);
+ expect(()=>f.client.useServer('https://otro.example.test/api')).toThrow(/pendiente/);
+ await f.client.logout();login.resolve(ok(session));await assertion;
+ expect(f.client.getUser()).toBeNull();expect(f.storage.set).not.toHaveBeenCalled();
+ expect(f.fetcher.mock.calls.filter(([url])=>url.endsWith('/logout'))).toHaveLength(1);
+});
+test('lectura tardía de SecureStore no restaura después de logout',async()=>{
+ const read=deferred(),f=fixture(null);f.storage.get.mockReturnValue(read.promise);
+ const pending=f.client.restore(),assertion=expect(pending).rejects.toThrow(/sesión cambió/);
+ await flush();await f.client.logout();read.resolve(session);await assertion;
+ expect(f.fetcher).not.toHaveBeenCalled();expect(f.client.getUser()).toBeNull();
+});
+test('logout espera y limpia una escritura de perfil ya iniciada sin publicar otra identidad',async()=>{
+ const f=fixture();f.fetcher.mockResolvedValue(ok({user}));await f.client.restore();
+ const write=deferred();f.storage.set.mockReturnValueOnce(write.promise);
+ const profile=f.client.profile(),assertion=expect(profile).rejects.toThrow(/sesión cambió/);
+ await flush();const closed=f.client.logout();await flush();write.resolve();
+ await closed;await assertion;expect(f.storage.clear).toHaveBeenCalled();expect(f.client.getUser()).toBeNull();
+});
+test('restauraciones simultáneas comparten lectura y validación de perfil',async()=>{
+ const f=fixture();f.fetcher.mockResolvedValue(ok({user}));
+ const [a,b]=await Promise.all([f.client.restore(),f.client.restore()]);
+ expect(a).toBe(b);expect(f.storage.get).toHaveBeenCalledTimes(1);expect(f.fetcher).toHaveBeenCalledTimes(1);
+});
+test('fallo de SecureStore en login revoca la sesión recién creada y no la publica',async()=>{
+ const f=fixture(null);f.storage.set.mockRejectedValueOnce(Error('capacidad'));
+ f.fetcher.mockImplementation(url=>Promise.resolve(ok(url.endsWith('/login')?session:{})));
+ await expect(f.client.authenticate({email:'ana@example.test',password:'privada'})).rejects.toThrow(/forma segura/);
+ expect(f.client.getUser()).toBeNull();expect(f.fetcher.mock.calls.filter(([url])=>url.endsWith('/logout'))).toHaveLength(1);
+});
+
+test('cambio de contraseña confirma revocación antes de limpiar sesión local',async()=>{
+ const f=fixture();f.fetcher.mockResolvedValueOnce(ok({user}));await f.client.restore();
+ f.fetcher.mockResolvedValueOnce(fail(400));await expect(f.client.changePassword({newPassword:'synthetic'})).rejects.toMatchObject({status:400});expect(f.storage.clear).not.toHaveBeenCalled();
+ f.fetcher.mockResolvedValueOnce(ok({}));await f.client.changePassword({currentPassword:'old-synthetic',newPassword:'new-synthetic',confirmPassword:'new-synthetic'});
+ expect(f.client.getUser()).toBeNull();expect(f.storage.clear).toHaveBeenCalledTimes(1);
+});
+test('salida global renueva y presenta Bearer además del refresh, sin ocultar fallos',async()=>{
+ const f=fixture();f.fetcher.mockResolvedValueOnce(ok({user}));await f.client.restore();
+ f.fetcher.mockResolvedValueOnce(ok(session)).mockResolvedValueOnce(ok({}));await f.client.logout({allDevices:true});
+ const [url,options]=f.fetcher.mock.calls.at(-1);expect(url).toMatch(/auth\/logout$/);expect(options.headers.Authorization).toBe('Bearer '+session.accessToken);expect(JSON.parse(options.body)).toEqual({refreshToken:session.refreshToken,allDevices:true});expect(f.client.getUser()).toBeNull();
+});

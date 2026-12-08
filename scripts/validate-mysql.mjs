@@ -22,7 +22,8 @@ try {
   const statements = await executeSqlFile(admin, await readFile(path.join(root, 'apps/backend/DATABASE_SCHEMA_COMPLETE.sql'), 'utf8'));
   result.checks.push({ name: 'Inicialización del esquema completo', status: 'passed', statements });
   const [tables] = await admin.query("SELECT table_name AS name FROM information_schema.tables WHERE table_schema=? AND table_type='BASE TABLE' ORDER BY table_name", [database]);
-  assert.equal(tables.length, 12);
+  assert.equal(tables.length, 14); // Incluye parámetros (026) y operaciones de reporte (027).
+  assert.ok(tables.some(table=>table.name==='reporte_operaciones'));
   const [relations] = await admin.query('SELECT table_name AS source, column_name AS columnName, referenced_table_name AS target FROM information_schema.key_column_usage WHERE table_schema=? AND referenced_table_name IS NOT NULL', [database]);
   result.tables = tables.map((row) => row.name);
   result.relations = relations;

@@ -30,7 +30,9 @@ export const UsuarioModel = {
     const nivelAdmin = await UsuarioModel._optionalColumnSelect('nivel_admin', "IF(rol = 'admin', 'global', NULL)");
     const ambitoEntidad = await UsuarioModel._optionalColumnSelect('ambito_entidad');
 
-    return `${UsuarioModel._publicUserFields}, ${idEntidad}, ${notificationPreferences}, ${googleId}, ${facebookId}, ${nivelAdmin}, ${ambitoEntidad}`;
+    return `${UsuarioModel._publicUserFields}, ${idEntidad}, ${notificationPreferences}, ${googleId}, ${facebookId}, ${nivelAdmin}, ${ambitoEntidad},
+      (password_hash LIKE 'oauth:%') AS es_oauth,
+      (password_hash REGEXP '^[A-Fa-f0-9]{32}:[A-Fa-f0-9]{128}$') AS has_local_password`;
   },
   
     // Busca un usuario por su email 

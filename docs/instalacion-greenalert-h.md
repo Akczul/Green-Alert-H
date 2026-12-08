@@ -1,3 +1,7 @@
+# Guía de instalación
+
+Para otros ordenadores, seguir [la guía portable y vigente](instalacion/EQUIPO.md), [Android con versiones diferenciadas](instalacion/ANDROID.md) y [agentes IA](agentes-ia/INCORPORACION.md). Las instrucciones siguientes conservan contexto histórico del equipo de origen; su APK enlazada es anterior, no la vigente.
+
 # Instalación y recuperación de GreenAlert H
 
 El repositorio H contiene código, lockfiles, configuraciones de ejemplo, pruebas y documentación. No incluye credenciales, bases de datos, uploads, APK privada ni el historial académico importado. El corte publicable parte de un commit raíz saneado; los commits locales históricos se conservan en el equipo original. La publicación posterior avanza desde ese corte sin force push.
@@ -36,7 +40,7 @@ Configurar Google/Microsoft/Firebase/Cloudinary/SMTP según [credenciales](crede
 
 La recuperación SMTP fue aceptada personalmente en el equipo original. El modelo integrado usa Ridge con CV temporal paralela; la demostración es sintética.
 
-## APK Android de evaluación vigente
+## APK Android de evaluación anterior
 
 Descargar [GreenAlert H arm64](https://github.com/Akczul/Green-Alert-H/releases/download/h-evaluacion-20261203-f613ba91/GreenAlert-H-evaluacion-arm64.apk) desde la [versión de evaluación](https://github.com/Akczul/Green-Alert-H/releases/tag/h-evaluacion-20261203-f613ba91). La compilación posterior al incidente de CMake terminó correctamente. SHA-256:
 

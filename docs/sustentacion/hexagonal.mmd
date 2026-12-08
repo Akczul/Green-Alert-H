@@ -1,0 +1,9 @@
+flowchart LR
+ H[HTTP rutas y controladores puente] --> U[Casos de uso / application]
+ U --> D[Dominio y reglas]
+ U --> P[Puertos inyectados]
+ A[Adaptadores SQL / SDK / HTTP] -. implementan .-> P
+ A --> I[Infraestructura]
+ B[src/bootstrap / composition root] -. ensambla .-> H
+ B -. ensambla .-> U
+ B -. ensambla .-> A

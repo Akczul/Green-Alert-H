@@ -18,11 +18,13 @@ export const createInicioFederado = ({ proveedores, transacciones, cuentas }) =>
   return {
     disponibles: () => [...proveedores.keys()],
 
-    async iniciar(providerId) {
+    async iniciar(providerId, context) {
       const p = proveedor(providerId);
-      const tx = await transacciones.crear(providerId);
+      const tx = context ? await transacciones.crear(providerId, context) : await transacciones.crear(providerId);
       return { url: await p.authorizationUrl(tx) };
     },
+
+    contexto: (providerId, state) => transacciones.contexto?.(providerId, state) || null,
 
     async cancelar(providerId, state) {
       proveedor(providerId);

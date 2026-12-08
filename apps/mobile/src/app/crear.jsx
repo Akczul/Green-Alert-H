@@ -8,6 +8,7 @@ export default function Create() {
   return (
     <Shell>
       <CreateScreen
+        key={client.draftScope?.()}
         client={client}
         onCreated={() => router.replace("/propios")}
       />

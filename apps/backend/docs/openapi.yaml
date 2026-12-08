@@ -185,8 +185,18 @@ components:
         avatar_url:
           type: string
           nullable: true
+        has_local_password:
+          oneOf:
+            - type: boolean
+            - type: integer
+              enum: [0, 1]
+          description: Indica que existe una contraseña local, incluso si la cuenta también tiene identidades federadas. No incluye el hash.
+          example: true
         es_oauth:
-          type: boolean
+          oneOf:
+            - type: boolean
+            - type: integer
+              enum: [0, 1]
         notification_preferences:
           $ref: "#/components/schemas/Preferencias"
       required:
@@ -445,6 +455,10 @@ components:
     Notificacion:
       type: object
       properties:
+        id_reporte:
+          type: integer
+          nullable: true
+          description: Identificador del reporte no eliminado al que se refiere la notificación; el acceso al detalle se autoriza separadamente.
         uuid:
           type: string
           example: b4fd9f48-6a61-48d0-bd56-68f8f15460fa
@@ -3172,6 +3186,15 @@ paths:
       tags:
         - Reportes
       summary: Crea un reporte ambiental con evidencias opcionales.
+      description: Si se incluye Idempotency-Key, la operación se reserva de forma persistente por usuario. Repetir los mismos datos devuelve el reporte ya confirmado. Una operación incierta o un contenido diferente produce 409; no se repiten efectos externos. Sin cabecera se conserva el comportamiento histórico.
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: false
+          schema:
+            type: string
+            format: uuid
+            example: 00000000-0000-4000-8000-000000000042
       security:
         - bearerAuth: []
       requestBody:
@@ -3244,6 +3267,12 @@ paths:
                   - status
                   - message
                   - data
+        "409":
+          description: Operación ya reservada, contenido diferente, reporte eliminado o resultado incierto. No se repite la creación.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
         "400":
           description: Datos invalidos, tipo de archivo no permitido, mas de 10 evidencias o mas de un video.
           content:
@@ -6807,3 +6836,236 @@ paths:
               required:
                 - valor
                 - revision
+
+  /auth/mobile/oauth/start:
+    post:
+      tags:
+        - Auth
+      summary: Inicia Google/Microsoft Android; PKCE S256 obligatorio.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                provider: &a3
+                  type: string
+                  enum:
+                    - google
+                    - microsoft
+                state: &a4
+                  type: string
+                  minLength: 32
+                  maxLength: 128
+                codeChallenge:
+                  type: string
+                  pattern: ^[A-Za-z0-9_-]{43}$
+                codeChallengeMethod:
+                  type: string
+                  enum:
+                    - S256
+              required:
+                - provider
+                - state
+                - codeChallenge
+                - codeChallengeMethod
+      responses:
+        "201":
+          description: Operación completada.
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                example: no-store
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message: &a5
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      transactionId: &a2
+                        type: string
+                        minLength: 32
+                        maxLength: 128
+                      authorizationUrl:
+                        type: string
+                        format: uri
+                      redirectUri:
+                        type: string
+                        enum:
+                          - co.greenalert.mobile://login
+                      expiresInSeconds:
+                        type: integer
+                        example: 300
+                    required:
+                      - transactionId
+                      - authorizationUrl
+                      - redirectUri
+                      - expiresInSeconds
+                required:
+                  - status
+                  - message
+                  - data
+        "400": &a1
+          description: Intento rechazado; respuesta sin secretos.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  message:
+                    type: string
+        "403": *a1
+        "429": *a1
+        "503": *a1
+  /auth/mobile/oauth/authorize:
+    get:
+      tags:
+        - Auth
+      summary: Abre el proveedor en navegador y vincula su state con cookie HttpOnly Secure.
+      security: []
+      parameters:
+        - in: query
+          name: transactionId
+          required: true
+          schema: *a2
+      responses:
+        "303":
+          description: Redirección al proveedor, sin credenciales de sesión.
+          headers:
+            Location:
+              schema:
+                type: string
+                format: uri
+            Set-Cookie:
+              schema:
+                type: string
+                description: Cookie ga_google_state o ga_microsoft_state, Secure/HttpOnly/SameSite=Lax; 5 minutos y ruta del
+                  callback.
+        "400": *a1
+        "429": *a1
+        "503": *a1
+  /auth/mobile/oauth/exchange:
+    post:
+      tags:
+        - Auth
+      summary: Canjea una vez el código móvil de 2 minutos; preserva MFA administrativa.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                transactionId: *a2
+                provider: *a3
+                state: *a4
+                codeVerifier: &a6
+                  type: string
+                  minLength: 43
+                  maxLength: 128
+                code:
+                  type: string
+                  minLength: 32
+                  maxLength: 128
+                totp:
+                  type: string
+                  pattern: ^[0-9]{6}$
+              required:
+                - transactionId
+                - provider
+                - state
+                - codeVerifier
+                - code
+      responses:
+        "200":
+          description: Operación completada.
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                example: no-store
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message: *a5
+                  data:
+                    $ref: "#/components/schemas/AuthData"
+                required:
+                  - status
+                  - message
+                  - data
+        "400": *a1
+        "403": *a1
+        "429": *a1
+        "503": *a1
+  /auth/mobile/oauth/cancel:
+    post:
+      tags:
+        - Auth
+      summary: Cancela solo el intento cuya prueba PKCE pertenece al cliente.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                transactionId: *a2
+                provider: *a3
+                state: *a4
+                codeVerifier: *a6
+              required:
+                - transactionId
+                - provider
+                - state
+                - codeVerifier
+      responses:
+        "200":
+          description: Operación completada.
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                example: no-store
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - success
+                  message: *a5
+                  data:
+                    type: object
+                    nullable: true
+                required:
+                  - status
+                  - message
+                  - data
+        "400": *a1
+        "403": *a1
+        "429": *a1
+        "503": *a1

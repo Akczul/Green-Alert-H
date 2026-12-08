@@ -4,7 +4,7 @@ import { useSession } from "../../session";
 import { DetailScreen } from "../../ReportsScreen";
 import { Button, Notice, Page } from "../../ui";
 export default function Detail() {
-  const { client } = useSession();
+  const { client,user } = useSession();
   const { id } = useLocalSearchParams();
   const back = () =>
     router.canGoBack() ? router.back() : router.replace("/reportes");
@@ -15,5 +15,5 @@ export default function Detail() {
         <Button title="Volver a reportes" onPress={back} />
       </Page>
     );
-  return <DetailScreen key={id} client={client} id={id} onBack={back} />;
+  return <DetailScreen key={id} client={client} user={user} id={id} onBack={back} />;
 }

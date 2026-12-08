@@ -1,3 +1,13 @@
+# Incorporación portable de GreenAlert H
+
+Para un clon en otro ordenador, la raíz es el directorio actual: las rutas D: de las notas históricas no son requisitos de instalación. Lee primero [instalación](docs/instalacion/EQUIPO.md), [configuración](docs/instalacion/CONFIGURACION.md), [agentes IA](docs/agentes-ia/INCORPORACION.md) y [estudio técnico](docs/sustentacion/ESTUDIO.md).
+
+Estado base funcional f0607ee: Express hexagonal17módulos+común, FastAPI monolítico Ridge/Mongo, Spring eventos/Cassandra/Druid; React y React Native. Node24 y DockerLinux/Composev2 bastan para orquestar; Python/Java/Nginx y motores se instalan en contenedores. Nuevo clon: node scripts/equipo.mjs init, config, up, check. Dos proyectos y red independientes. HTTPS8443/HTTP8080 externos por defecto; FastAPI8000/Spring8080/MySQL3306/Mongo27017/Redis6379/Cassandra9042/Druid internos por DNS, no abrirlos a Internet.
+
+No sobrescribir .env existentes, inicializar bases previas, migrar sin respaldo, eliminar volúmenes ni apagar otros proyectos. No imprimir credenciales, inspecciones completas de entorno, QR/códigosTOTP. No desactivar MFA/TLS. Leer los límites de reproducción antes de afirmar éxito. Las pruebas físicas de la APK anterior no aceptan la vigente. Publicar únicamente en Akczul/Green-Alert-H cuando se autorice, conservando su historial saneado; no publicar ancestros académicos. No modificar entrega original. Los diagramas y mapas de líneas están en docs/sustentacion; regenerar rangos si cambia código.
+
+## Convenciones conservadas del entorno de origen
+
 # Convenciones de trabajo para GreenAlert
 
 ## Sustentación exclusivamente local (instrucción del usuario del 26 de noviembre de 2026)

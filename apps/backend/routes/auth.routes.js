@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { verifyToken, verifyTokenWhenAllDevicesLogout } from '../middlewares/auth.middleware.js';
 import { upload } from '../middlewares/upload.middleware.js';
+import {mobileOAuthHttp} from '../src/bootstrap/auth.js';
 import {
 	authRateLimit,
 	loginRateLimit,
@@ -41,6 +42,10 @@ authRouter.post('/register', authRateLimit, register);
 authRouter.post('/login', loginRateLimit, login);
 authRouter.post('/refresh', authRateLimit, refreshAccessToken);
 authRouter.post('/oauth/exchange', authRateLimit, exchangeOAuthCallbackCode);
+authRouter.post('/mobile/oauth/start', authRateLimit, mobileOAuthHttp.start);
+authRouter.get('/mobile/oauth/authorize', authRateLimit, mobileOAuthHttp.authorize);
+authRouter.post('/mobile/oauth/exchange', authRateLimit, mobileOAuthHttp.exchange);
+authRouter.post('/mobile/oauth/cancel', authRateLimit, mobileOAuthHttp.cancel);
 authRouter.post('/logout', authRateLimit, verifyTokenWhenAllDevicesLogout, logout);
 authRouter.get('/verify-email', authRateLimit, verifyEmail);
 authRouter.post('/forgot-password', passwordResetRateLimit, forgotPassword);

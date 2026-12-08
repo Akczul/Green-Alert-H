@@ -49,11 +49,11 @@ export const NotificacionModel = {
   },
 
   findByUsuario: async (id_usuario, { leida, limit = 20, offset = 0 } = {}) => {
-    const where = ['id_usuario = ?'];
+    const where = ['n.id_usuario = ?'];
     const params = [id_usuario];
 
     if (leida === true || leida === false) {
-      where.push('leida = ?');
+      where.push('n.leida = ?');
       params.push(leida ? 1 : 0);
     }
 
@@ -61,12 +61,14 @@ export const NotificacionModel = {
     const safeOffset = Math.max(0, parseInt(offset, 10) || 0);
 
     const [rows] = await pool.execute(
-      `SELECT id_notificacion, uuid, tipo, titulo, mensaje,
-              referencia_tipo, referencia_uuid, link,
-              leida, leida_at, created_at
-       FROM notificaciones
+      `SELECT n.id_notificacion, n.uuid, n.tipo, n.titulo, n.mensaje,
+              n.referencia_tipo, n.referencia_uuid, n.link,
+              n.leida, n.leida_at, n.created_at, r.id_reporte
+       FROM notificaciones n
+       LEFT JOIN reportes r ON n.referencia_tipo = 'reporte'
+         AND r.uuid = n.referencia_uuid AND r.deleted_at IS NULL
        WHERE ${where.join(' AND ')}
-       ORDER BY created_at DESC
+       ORDER BY n.created_at DESC
        LIMIT ${safeLimit} OFFSET ${safeOffset}`,
       params
     );

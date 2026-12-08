@@ -1,0 +1,1252 @@
+{
+  "MONGO_ROOT_PASSWORD": {
+    "files": [
+      "apps/analytics/compose.yaml",
+      "compose.datos.yml"
+    ],
+    "composeDefault": [
+      "Definir secreto local",
+      "Ejecutar setup:integracion"
+    ]
+  },
+  "MONGO_APP_PASSWORD": {
+    "files": [
+      "apps/analytics/compose.yaml",
+      "apps/analytics/mongo-init.js",
+      "compose.apps.yml",
+      "compose.datos.yml"
+    ],
+    "composeDefault": [
+      "Definir secreto local",
+      "Ejecutar setup:integracion"
+    ]
+  },
+  "ANALYTICS_IMAGE": {
+    "files": [
+      "apps/analytics/compose.yaml"
+    ],
+    "composeDefault": [
+      "greenalert-analytics:local"
+    ]
+  },
+  "ANALYTICS_INTERNAL_TOKEN": {
+    "files": [
+      "apps/analytics/compose.yaml",
+      "apps/analytics/integration/probe-live.mjs",
+      "apps/backend/src/bootstrap/integracion.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "Definir secreto local"
+    ]
+  },
+  "ANALYTICS_PORT": {
+    "files": [
+      "apps/analytics/compose.yaml"
+    ],
+    "composeDefault": [
+      "8010"
+    ]
+  },
+  "BENCHMARK_RUN_ID": {
+    "files": [
+      "apps/analytics/scripts/benchmark.py"
+    ],
+    "composeDefault": []
+  },
+  "DB_SSL": {
+    "files": [
+      "apps/backend/docker-compose.yml",
+      "apps/backend/src/config/database.js"
+    ],
+    "composeDefault": [
+      "true"
+    ]
+  },
+  "DB_SSL_CA_PATH": {
+    "files": [
+      "apps/backend/docker-compose.yml",
+      "apps/backend/src/config/database.js"
+    ],
+    "composeDefault": [
+      "/certs/ca.pem"
+    ]
+  },
+  "DB_SSL_CA": {
+    "files": [
+      "apps/backend/docker-compose.yml",
+      "apps/backend/src/config/database.js"
+    ],
+    "composeDefault": []
+  },
+  "DB_SSL_REJECT_UNAUTHORIZED": {
+    "files": [
+      "apps/backend/docker-compose.yml",
+      "apps/backend/src/config/database.js"
+    ],
+    "composeDefault": [
+      "true"
+    ]
+  },
+  "CORS_ORIGIN": {
+    "files": [
+      "apps/backend/docker-compose.yml",
+      "apps/backend/src/config/security.config.js",
+      "apps/backend/tests/unit/security-middleware.test.js"
+    ],
+    "composeDefault": [
+      "http://localhost:5173,http://localhost"
+    ]
+  },
+  "FRONTEND_URL": {
+    "files": [
+      "apps/backend/docker-compose.yml",
+      "apps/backend/src/bootstrap/auth.js",
+      "apps/backend/src/services/email.service.js"
+    ],
+    "composeDefault": [
+      "http://localhost:5173"
+    ]
+  },
+  "API_PUBLIC_URL": {
+    "files": [
+      "apps/backend/docker-compose.yml"
+    ],
+    "composeDefault": [
+      "http://localhost:3000"
+    ]
+  },
+  "EMAIL_TRANSPORT": {
+    "files": [
+      "apps/backend/docker-compose.yml",
+      "apps/backend/scripts/verificar-smtp.mjs",
+      "apps/backend/src/services/email.service.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "json"
+    ]
+  },
+  "API_PREFIX": {
+    "files": [
+      "apps/backend/docker-compose.yml",
+      "apps/backend/src/bootstrap/auth.js",
+      "apps/backend/src/config/api-prefix.config.js",
+      "apps/backend/tests/unit/optional-auth.test.js",
+      "apps/backend/tests/unit/route-prefix.test.js"
+    ],
+    "composeDefault": []
+  },
+  "NODE_ENV": {
+    "files": [
+      "apps/backend/middlewares/errorHandler.js",
+      "apps/backend/src/bootstrap/auth.js",
+      "apps/backend/src/config/google.config.js",
+      "apps/backend/src/models/refresh-token.model.js",
+      "apps/backend/src/modules/reportes-gestion/adapters/outbound/descripcion-archivos.js",
+      "apps/backend/src/services/cloudinary.service.js",
+      "apps/backend/src/services/facebook-oauth.service.js",
+      "apps/backend/src/services/fcm.service.js",
+      "apps/backend/tests/unit/cloudinary-service.test.js",
+      "apps/backend/tests/unit/refresh-token-storage.test.js",
+      "apps/backend/tests/unit/reportes-lectura-http.test.js",
+      "apps/backend/tests/unit/zonas-riesgo-http.test.js"
+    ],
+    "composeDefault": []
+  },
+  "RATE_LIMIT_AUTH_MAX": {
+    "files": [
+      "apps/backend/middlewares/rateLimit.middleware.js",
+      "apps/backend/tests/unit/oauth-rate-limit.test.js"
+    ],
+    "composeDefault": []
+  },
+  "RATE_LIMIT_LOGIN_MAX": {
+    "files": [
+      "apps/backend/middlewares/rateLimit.middleware.js"
+    ],
+    "composeDefault": []
+  },
+  "RATE_LIMIT_PASSWORD_RESET_MAX": {
+    "files": [
+      "apps/backend/middlewares/rateLimit.middleware.js"
+    ],
+    "composeDefault": []
+  },
+  "EVENTS_URL": {
+    "files": [
+      "apps/backend/scripts/benchmark-eventos-replay.mjs",
+      "apps/backend/scripts/diagnosticar-indicadores.mjs",
+      "apps/backend/scripts/verificar-pipeline-eventos.mjs",
+      "apps/backend/src/bootstrap/integracion.js",
+      "scripts/validate-closure-sql.mjs",
+      "scripts/validate-integration.mjs"
+    ],
+    "composeDefault": []
+  },
+  "EVENTS_SERVICE_TOKEN": {
+    "files": [
+      "apps/backend/scripts/benchmark-eventos-replay.mjs",
+      "apps/backend/scripts/diagnosticar-indicadores.mjs",
+      "apps/backend/scripts/verificar-pipeline-eventos.mjs",
+      "apps/backend/src/bootstrap/integracion.js",
+      "apps/events/compose.apps.yml",
+      "apps/events/src/main/resources/application.yml",
+      "compose.apps.yml",
+      "scripts/refresh-service-openapi.mjs",
+      "scripts/validate-integration.mjs"
+    ],
+    "composeDefault": [
+      "Configurar EVENTS_SERVICE_TOKEN"
+    ]
+  },
+  "EVENTS_RECONCILE_TOKEN": {
+    "files": [
+      "apps/backend/scripts/verificar-pipeline-eventos.mjs",
+      "apps/backend/src/bootstrap/integracion.js",
+      "apps/events/compose.apps.yml",
+      "apps/events/src/main/resources/application.yml",
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "Configurar EVENTS_RECONCILE_TOKEN"
+    ]
+  },
+  "DB_HOST": {
+    "files": [
+      "apps/backend/scripts/verificar-pipeline-eventos.mjs",
+      "apps/backend/src/config/database.js"
+    ],
+    "composeDefault": []
+  },
+  "DB_PORT": {
+    "files": [
+      "apps/backend/scripts/verificar-pipeline-eventos.mjs",
+      "apps/backend/src/config/database.js"
+    ],
+    "composeDefault": []
+  },
+  "DB_USER": {
+    "files": [
+      "apps/backend/scripts/verificar-pipeline-eventos.mjs",
+      "apps/backend/src/config/database.js"
+    ],
+    "composeDefault": []
+  },
+  "DB_PASSWORD": {
+    "files": [
+      "apps/backend/scripts/verificar-pipeline-eventos.mjs",
+      "apps/backend/src/config/database.js"
+    ],
+    "composeDefault": []
+  },
+  "DB_NAME": {
+    "files": [
+      "apps/backend/scripts/verificar-pipeline-eventos.mjs",
+      "apps/backend/src/config/database.js",
+      "apps/backend/src/config/schema-compat.js"
+    ],
+    "composeDefault": []
+  },
+  "EMAIL_HOST": {
+    "files": [
+      "apps/backend/scripts/verificar-smtp.mjs",
+      "apps/backend/src/config/email.config.js",
+      "apps/backend/tests/email/smtp-send.test.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "localhost"
+    ]
+  },
+  "EMAIL_PORT": {
+    "files": [
+      "apps/backend/scripts/verificar-smtp.mjs",
+      "apps/backend/src/config/email.config.js",
+      "apps/backend/tests/email/smtp-send.test.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "1025"
+    ]
+  },
+  "SECURITY_AUDIT_ENABLED": {
+    "files": [
+      "apps/backend/src/app.js"
+    ],
+    "composeDefault": []
+  },
+  "ADMIN_MFA_REQUIRED": {
+    "files": [
+      "apps/backend/src/bootstrap/admin-mfa.js",
+      "apps/backend/tests/unit/google-flujo.test.js",
+      "apps/backend/tests/unit/microsoft-flujo.test.js"
+    ],
+    "composeDefault": []
+  },
+  "MFA_ENCRYPTION_KEY": {
+    "files": [
+      "apps/backend/src/bootstrap/admin-mfa.js",
+      "apps/backend/tests/unit/google-flujo.test.js",
+      "apps/backend/tests/unit/microsoft-flujo.test.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "Ejecutar setup:integracion"
+    ]
+  },
+  "JWT_SECRET": {
+    "files": [
+      "apps/backend/src/bootstrap/auth.js",
+      "apps/backend/src/bootstrap/seguridad.js",
+      "apps/backend/tests/helpers/auth-contract.js",
+      "apps/backend/tests/unit/alertas-entidad.test.js",
+      "apps/backend/tests/unit/entidad-reportes-seguridad.test.js",
+      "apps/backend/tests/unit/google-flujo.test.js",
+      "apps/backend/tests/unit/logout-global-auth.test.js",
+      "apps/backend/tests/unit/microsoft-flujo.test.js",
+      "apps/backend/tests/unit/optional-auth.test.js",
+      "apps/backend/tests/unit/reporte-asignacion-manual.test.js",
+      "apps/backend/tests/unit/socket-notificaciones.test.js",
+      "apps/backend/tests/unit/zonas-riesgo-http.test.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "Ejecutar setup:integracion"
+    ]
+  },
+  "JWT_EXPIRES_IN": {
+    "files": [
+      "apps/backend/src/bootstrap/auth.js"
+    ],
+    "composeDefault": []
+  },
+  "REFRESH_TOKEN_EXPIRES_DAYS": {
+    "files": [
+      "apps/backend/src/bootstrap/auth.js"
+    ],
+    "composeDefault": []
+  },
+  "FACEBOOK_CALLBACK_RESPONSE": {
+    "files": [
+      "apps/backend/src/bootstrap/auth.js"
+    ],
+    "composeDefault": []
+  },
+  "HF_API_KEY": {
+    "files": [
+      "apps/backend/src/bootstrap/clasificacion-imagen.js",
+      "apps/backend/tests/unit/clasificacion-ia.test.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": []
+  },
+  "HF_IMAGE_MODEL": {
+    "files": [
+      "apps/backend/src/bootstrap/clasificacion-imagen.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "zai-org/GLM-4.5V"
+    ]
+  },
+  "EXIF_MAX_HORAS": {
+    "files": [
+      "apps/backend/src/bootstrap/evaluacion-evidencias.js"
+    ],
+    "composeDefault": []
+  },
+  "MICROSOFT_TENANT": {
+    "files": [
+      "apps/backend/src/bootstrap/identidad-federada.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "common"
+    ]
+  },
+  "ANALYTICS_URL": {
+    "files": [
+      "apps/backend/src/bootstrap/integracion.js"
+    ],
+    "composeDefault": []
+  },
+  "MOBILE_OAUTH_PUBLIC_ORIGIN": {
+    "files": [
+      "apps/backend/src/bootstrap/mobile-oauth.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": []
+  },
+  "GOOGLE_CLIENT_ID": {
+    "files": [
+      "apps/backend/src/bootstrap/mobile-oauth.js",
+      "apps/backend/src/config/google.config.js",
+      "apps/backend/tests/unit/google-flujo.test.js",
+      "apps/backend/tests/unit/google-identidad.test.js",
+      "apps/backend/tests/unit/oauth-rate-limit.test.js",
+      "apps/backend/tests/unit/oauth-state.test.js",
+      "apps/backend/validate-google-credentials.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": []
+  },
+  "GOOGLE_CLIENT_SECRET": {
+    "files": [
+      "apps/backend/src/bootstrap/mobile-oauth.js",
+      "apps/backend/src/config/google.config.js",
+      "apps/backend/tests/unit/google-flujo.test.js",
+      "apps/backend/tests/unit/google-identidad.test.js",
+      "apps/backend/validate-google-credentials.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": []
+  },
+  "SESSION_LIMITS_ENABLED": {
+    "files": [
+      "apps/backend/src/bootstrap/seguridad.js"
+    ],
+    "composeDefault": []
+  },
+  "SESSION_IDLE_SECONDS": {
+    "files": [
+      "apps/backend/src/bootstrap/seguridad.js"
+    ],
+    "composeDefault": []
+  },
+  "SESSION_MAX_SECONDS": {
+    "files": [
+      "apps/backend/src/bootstrap/seguridad.js"
+    ],
+    "composeDefault": []
+  },
+  "PASSWORD_BREACH_CHECK_ENABLED": {
+    "files": [
+      "apps/backend/src/bootstrap/seguridad.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "true"
+    ]
+  },
+  "REDIS_URL": {
+    "files": [
+      "apps/backend/src/bootstrap/zonas-riesgo.js"
+    ],
+    "composeDefault": []
+  },
+  "CLOUDINARY_CLOUD_NAME": {
+    "files": [
+      "apps/backend/src/config/cloudinary.config.js",
+      "apps/backend/tests/unit/cloudinary-config.test.js",
+      "apps/backend/tests/unit/cloudinary-service.test.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": []
+  },
+  "CLOUDINARY_API_KEY": {
+    "files": [
+      "apps/backend/src/config/cloudinary.config.js",
+      "apps/backend/tests/unit/cloudinary-config.test.js",
+      "apps/backend/tests/unit/cloudinary-service.test.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": []
+  },
+  "CLOUDINARY_API_SECRET": {
+    "files": [
+      "apps/backend/src/config/cloudinary.config.js",
+      "apps/backend/tests/unit/cloudinary-config.test.js",
+      "apps/backend/tests/unit/cloudinary-service.test.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": []
+  },
+  "CLOUDINARY_FOLDER": {
+    "files": [
+      "apps/backend/src/config/cloudinary.config.js",
+      "apps/backend/tests/unit/cloudinary-config.test.js",
+      "apps/backend/tests/unit/cloudinary-service.test.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "green-alert/reportes"
+    ]
+  },
+  "CLOUDINARY_AVATAR_FOLDER": {
+    "files": [
+      "apps/backend/src/config/cloudinary.config.js",
+      "apps/backend/tests/unit/cloudinary-config.test.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "green-alert/usuarios"
+    ]
+  },
+  "EMAIL_USER": {
+    "files": [
+      "apps/backend/src/config/email.config.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "laboratorio"
+    ]
+  },
+  "EMAIL_PASS": {
+    "files": [
+      "apps/backend/src/config/email.config.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "sin-proveedor-remoto"
+    ]
+  },
+  "EMAIL_FROM": {
+    "files": [
+      "apps/backend/src/config/email.config.js",
+      "apps/backend/tests/email/smtp-send.test.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "no-reply@greenalert.test"
+    ]
+  },
+  "FACEBOOK_APP_ID": {
+    "files": [
+      "apps/backend/src/config/facebook.config.js",
+      "apps/backend/tests/unit/oauth-state.test.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": []
+  },
+  "FACEBOOK_APP_SECRET": {
+    "files": [
+      "apps/backend/src/config/facebook.config.js",
+      "apps/backend/tests/unit/oauth-state.test.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": []
+  },
+  "FACEBOOK_CALLBACK_URL": {
+    "files": [
+      "apps/backend/src/config/facebook.config.js",
+      "apps/backend/tests/unit/oauth-state.test.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "https://localhost:8443/api/auth/facebook/callback"
+    ]
+  },
+  "FACEBOOK_GRAPH_API_VERSION": {
+    "files": [
+      "apps/backend/src/config/facebook.config.js",
+      "apps/backend/tests/unit/oauth-state.test.js"
+    ],
+    "composeDefault": []
+  },
+  "GOOGLE_CALLBACK_URL": {
+    "files": [
+      "apps/backend/src/config/google.config.js",
+      "apps/backend/tests/unit/google-identidad.test.js",
+      "apps/backend/tests/unit/oauth-rate-limit.test.js",
+      "apps/backend/tests/unit/oauth-state.test.js",
+      "apps/backend/validate-google-credentials.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "https://localhost:8443/api/auth/google/callback"
+    ]
+  },
+  "UPLOAD_DIR": {
+    "files": [
+      "apps/backend/src/config/upload.config.js",
+      "apps/backend/tests/unit/upload-config.test.js"
+    ],
+    "composeDefault": []
+  },
+  "MAX_FILE_SIZE": {
+    "files": [
+      "apps/backend/src/config/upload.config.js",
+      "apps/backend/tests/unit/upload-config.test.js"
+    ],
+    "composeDefault": []
+  },
+  "GROQ_API_KEY": {
+    "files": [
+      "apps/backend/src/modules/chatbot/adapters/outbound/providers.js",
+      "apps/backend/tests/unit/concurrencia-cierre.test.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": []
+  },
+  "GROQ_MODEL": {
+    "files": [
+      "apps/backend/src/modules/chatbot/adapters/outbound/providers.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "llama-3.1-8b-instant"
+    ]
+  },
+  "GEMINI_API_KEY": {
+    "files": [
+      "apps/backend/src/modules/chatbot/adapters/outbound/providers.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": []
+  },
+  "GEMINI_MODEL": {
+    "files": [
+      "apps/backend/src/modules/chatbot/adapters/outbound/providers.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "gemini-1.5-flash"
+    ]
+  },
+  "OTP_MINUTES": {
+    "files": [
+      "apps/backend/src/modules/identidad/adapters/outbound/correos-cuenta.js"
+    ],
+    "composeDefault": []
+  },
+  "RESET_TOKEN_MINUTES": {
+    "files": [
+      "apps/backend/src/modules/identidad/adapters/outbound/correos-cuenta.js"
+    ],
+    "composeDefault": []
+  },
+  "PASSWORD_COMPROMISED_SHA256_FILE": {
+    "files": [
+      "apps/backend/src/modules/identidad/adapters/outbound/passwords.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": []
+  },
+  "PASSWORD_COMPROMISED_SHA256_DIGEST": {
+    "files": [
+      "apps/backend/src/modules/identidad/adapters/outbound/passwords.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": []
+  },
+  "ENABLE_EXIF_IN_TESTS": {
+    "files": [
+      "apps/backend/src/modules/reportes-gestion/adapters/outbound/descripcion-archivos.js"
+    ],
+    "composeDefault": []
+  },
+  "ESTADO_ATENCION_RESPONSABLE_SQL": {
+    "files": [
+      "apps/backend/src/modules/reportes-lectura/adapters/outbound/mysql-reportes-reader.js"
+    ],
+    "composeDefault": []
+  },
+  "PORT": {
+    "files": [
+      "apps/backend/src/server.js"
+    ],
+    "composeDefault": []
+  },
+  "NODE_TEST_CONTEXT": {
+    "files": [
+      "apps/backend/src/services/cloudinary.service.js",
+      "apps/backend/src/services/fcm.service.js"
+    ],
+    "composeDefault": []
+  },
+  "APP_NAME": {
+    "files": [
+      "apps/backend/src/services/email.service.js"
+    ],
+    "composeDefault": []
+  },
+  "FIREBASE_SERVICE_ACCOUNT_JSON": {
+    "files": [
+      "apps/backend/src/services/fcm.service.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": []
+  },
+  "FIREBASE_PROJECT_ID": {
+    "files": [
+      "apps/backend/src/services/fcm.service.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": []
+  },
+  "FIREBASE_CLIENT_EMAIL": {
+    "files": [
+      "apps/backend/src/services/fcm.service.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": []
+  },
+  "FIREBASE_PRIVATE_KEY": {
+    "files": [
+      "apps/backend/src/services/fcm.service.js",
+      "compose.apps.yml"
+    ],
+    "composeDefault": []
+  },
+  "OAUTH_CALLBACK_CODE_TTL_SECONDS": {
+    "files": [
+      "apps/backend/src/services/oauth-callback-code.service.js",
+      "apps/backend/tests/unit/oauth-callback-code.test.js"
+    ],
+    "composeDefault": []
+  },
+  "OAUTH_STATE_TTL_SECONDS": {
+    "files": [
+      "apps/backend/src/services/oauth-state.service.js",
+      "apps/backend/tests/unit/oauth-callback-state.test.js",
+      "apps/backend/tests/unit/oauth-state.test.js"
+    ],
+    "composeDefault": []
+  },
+  "API_URL": {
+    "files": [
+      "apps/backend/tests/auth/login.test.js",
+      "apps/backend/tests/auth/password-reset.test.js",
+      "apps/backend/tests/auth/register.test.js",
+      "apps/backend/tests/email/verification.test.js",
+      "apps/backend/tests/integration-v2.test.js",
+      "apps/backend/tests/integration.test.js"
+    ],
+    "composeDefault": []
+  },
+  "BASE_URL": {
+    "files": [
+      "apps/backend/tests/diagnose-routes.js",
+      "apps/backend/tests/integration-v2.test.js",
+      "apps/backend/tests/integration.test.js"
+    ],
+    "composeDefault": []
+  },
+  "EMAIL_TEST_TO": {
+    "files": [
+      "apps/backend/tests/email/smtp-send.test.js"
+    ],
+    "composeDefault": []
+  },
+  "TEST_EMAIL_BASE": {
+    "files": [
+      "apps/backend/tests/email/verification.test.js"
+    ],
+    "composeDefault": []
+  },
+  "TEST_EMAIL": {
+    "files": [
+      "apps/backend/tests/email/welcome.test.js"
+    ],
+    "composeDefault": []
+  },
+  "EVENTS_WORKERS": {
+    "files": [
+      "apps/events/compose.apps.yml",
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "4"
+    ]
+  },
+  "EVENTS_QUEUE_CAPACITY": {
+    "files": [
+      "apps/events/compose.apps.yml",
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "128"
+    ]
+  },
+  "DRUID_TASK_TIMEOUT_SECONDS": {
+    "files": [
+      "apps/events/compose.apps.yml",
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "180"
+    ]
+  },
+  "EVENTS_PORT": {
+    "files": [
+      "apps/events/compose.apps.yml"
+    ],
+    "composeDefault": [
+      "18080"
+    ]
+  },
+  "EVENTS_NETWORK": {
+    "files": [
+      "apps/events/compose.apps.yml",
+      "apps/events/compose.datos.yml"
+    ],
+    "composeDefault": [
+      "Configurar EVENTS_NETWORK"
+    ]
+  },
+  "DRUID_METADATA_PASSWORD": {
+    "files": [
+      "apps/events/compose.datos.yml",
+      "compose.datos.yml"
+    ],
+    "composeDefault": [
+      "Configurar DRUID_METADATA_PASSWORD"
+    ]
+  },
+  "DRUID_METADATA_ROOT_PASSWORD": {
+    "files": [
+      "apps/events/compose.datos.yml",
+      "compose.datos.yml"
+    ],
+    "composeDefault": [
+      "Configurar DRUID_METADATA_ROOT_PASSWORD"
+    ]
+  },
+  "VITE_API_URL": {
+    "files": [
+      "apps/frontend/docker-compose.yml"
+    ],
+    "composeDefault": []
+  },
+  "VITE_APP_NAME": {
+    "files": [
+      "apps/frontend/docker-compose.yml"
+    ],
+    "composeDefault": [
+      "GreenAlert"
+    ]
+  },
+  "VITE_APP_VERSION": {
+    "files": [
+      "apps/frontend/docker-compose.yml"
+    ],
+    "composeDefault": [
+      "2.0.0"
+    ]
+  },
+  "VITE_ENV": {
+    "files": [
+      "apps/frontend/docker-compose.yml"
+    ],
+    "composeDefault": [
+      "production"
+    ]
+  },
+  "VITE_ENABLE_MAPS": {
+    "files": [
+      "apps/frontend/docker-compose.yml"
+    ],
+    "composeDefault": [
+      "true"
+    ]
+  },
+  "VITE_ENABLE_NOTIFICATIONS": {
+    "files": [
+      "apps/frontend/docker-compose.yml"
+    ],
+    "composeDefault": [
+      "true"
+    ]
+  },
+  "VITE_ENABLE_IA_FEATURES": {
+    "files": [
+      "apps/frontend/docker-compose.yml"
+    ],
+    "composeDefault": [
+      "false"
+    ]
+  },
+  "VITE_MAPBOX_TOKEN": {
+    "files": [
+      "apps/frontend/docker-compose.yml"
+    ],
+    "composeDefault": []
+  },
+  "VITE_GOOGLE_MAPS_KEY": {
+    "files": [
+      "apps/frontend/docker-compose.yml"
+    ],
+    "composeDefault": []
+  },
+  "VITE_FIREBASE_API_KEY": {
+    "files": [
+      "apps/frontend/docker-compose.yml",
+      "compose.apps.yml",
+      "docker-compose.yml"
+    ],
+    "composeDefault": []
+  },
+  "VITE_FIREBASE_AUTH_DOMAIN": {
+    "files": [
+      "apps/frontend/docker-compose.yml",
+      "compose.apps.yml",
+      "docker-compose.yml"
+    ],
+    "composeDefault": []
+  },
+  "VITE_FIREBASE_PROJECT_ID": {
+    "files": [
+      "apps/frontend/docker-compose.yml",
+      "compose.apps.yml",
+      "docker-compose.yml"
+    ],
+    "composeDefault": []
+  },
+  "VITE_FIREBASE_STORAGE_BUCKET": {
+    "files": [
+      "apps/frontend/docker-compose.yml",
+      "compose.apps.yml",
+      "docker-compose.yml"
+    ],
+    "composeDefault": []
+  },
+  "VITE_FIREBASE_MESSAGING_SENDER_ID": {
+    "files": [
+      "apps/frontend/docker-compose.yml",
+      "compose.apps.yml",
+      "docker-compose.yml"
+    ],
+    "composeDefault": []
+  },
+  "VITE_FIREBASE_APP_ID": {
+    "files": [
+      "apps/frontend/docker-compose.yml",
+      "compose.apps.yml",
+      "docker-compose.yml"
+    ],
+    "composeDefault": []
+  },
+  "VITE_FIREBASE_VAPID_KEY": {
+    "files": [
+      "apps/frontend/docker-compose.yml",
+      "compose.apps.yml",
+      "docker-compose.yml"
+    ],
+    "composeDefault": []
+  },
+  "W": {
+    "files": [
+      "apps/frontend/src/components/charts/LineChart.jsx"
+    ],
+    "composeDefault": []
+  },
+  "H": {
+    "files": [
+      "apps/frontend/src/components/charts/LineChart.jsx"
+    ],
+    "composeDefault": []
+  },
+  "DONUT_C": {
+    "files": [
+      "apps/frontend/src/pages/Dashboard.jsx"
+    ],
+    "composeDefault": []
+  },
+  "EXPO_PUBLIC_ALLOW_HTTP": {
+    "files": [
+      "apps/mobile/app.config.js",
+      "apps/mobile/src/session.jsx",
+      "scripts/build-apk-docker.mjs"
+    ],
+    "composeDefault": []
+  },
+  "GREENALERT_LOCAL_TLS_TRUST": {
+    "files": [
+      "apps/mobile/app.config.js",
+      "scripts/build-apk-docker.mjs"
+    ],
+    "composeDefault": []
+  },
+  "EXPO_PUBLIC_API_URL": {
+    "files": [
+      "apps/mobile/src/session.jsx",
+      "scripts/build-apk-docker.mjs"
+    ],
+    "composeDefault": []
+  },
+  "REDIS_PASSWORD": {
+    "files": [
+      "compose.apps.yml",
+      "compose.datos.yml"
+    ],
+    "composeDefault": [
+      "Ejecutar setup:integracion"
+    ]
+  },
+  "MYSQL_PASSWORD": {
+    "files": [
+      "compose.apps.yml",
+      "compose.datos.yml",
+      "docker-compose.yml"
+    ],
+    "composeDefault": [
+      "Ejecuta npm run setup",
+      "Ejecutar setup:integracion"
+    ]
+  },
+  "FRONTEND_TLS_PORT": {
+    "files": [
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "8443"
+    ]
+  },
+  "MICROSOFT_CLIENT_ID": {
+    "files": [
+      "compose.apps.yml"
+    ],
+    "composeDefault": []
+  },
+  "MICROSOFT_CLIENT_SECRET": {
+    "files": [
+      "compose.apps.yml"
+    ],
+    "composeDefault": []
+  },
+  "MICROSOFT_REDIRECT_URI": {
+    "files": [
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "https://localhost:8443/api/auth/microsoft/callback"
+    ]
+  },
+  "VITE_GOOGLE_CLIENT_ID": {
+    "files": [
+      "compose.apps.yml",
+      "docker-compose.yml"
+    ],
+    "composeDefault": []
+  },
+  "WEB_BIND": {
+    "files": [
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "127.0.0.1"
+    ]
+  },
+  "FRONTEND_PORT": {
+    "files": [
+      "compose.apps.yml",
+      "docker-compose.yml"
+    ],
+    "composeDefault": [
+      "8080"
+    ]
+  },
+  "ANALYTICS_CPU_WORKERS": {
+    "files": [
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "2"
+    ]
+  },
+  "ANALYTICS_MAX_CPU_JOBS": {
+    "files": [
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "2"
+    ]
+  },
+  "ANALYTICS_CPU_LIMIT": {
+    "files": [
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "2"
+    ]
+  },
+  "GREENALERT_DATA_PROJECT": {
+    "files": [
+      "compose.apps.yml"
+    ],
+    "composeDefault": [
+      "greenalert-final"
+    ]
+  },
+  "GREENALERT_NETWORK": {
+    "files": [
+      "compose.apps.yml",
+      "compose.datos.yml"
+    ],
+    "composeDefault": [
+      "Ejecutar setup:integracion"
+    ]
+  },
+  "MYSQL_ROOT_PASSWORD": {
+    "files": [
+      "compose.datos.yml",
+      "docker-compose.yml",
+      "infra/compose.validation.yml"
+    ],
+    "composeDefault": [
+      "Ejecutar setup:integracion",
+      "Ejecuta npm run setup"
+    ]
+  },
+  "MYSQL_DATABASE": {
+    "files": [
+      "docker-compose.yml"
+    ],
+    "composeDefault": [
+      "green-alert"
+    ]
+  },
+  "MYSQL_USER": {
+    "files": [
+      "docker-compose.yml"
+    ],
+    "composeDefault": [
+      "greenalert"
+    ]
+  },
+  "MYSQL_PORT": {
+    "files": [
+      "docker-compose.yml"
+    ],
+    "composeDefault": [
+      "3307"
+    ]
+  },
+  "GREENALERT_BACKEND_TEST_PORT": {
+    "files": [
+      "infra/compose.stack-validation.yml"
+    ],
+    "composeDefault": [
+      "Puerto asignado por el runner"
+    ]
+  },
+  "GREENALERT_STACK_JWT": {
+    "files": [
+      "infra/compose.stack-validation.yml"
+    ],
+    "composeDefault": [
+      "Secreto efimero del runner"
+    ]
+  },
+  "GREENALERT_TEST_ROOT_PASSWORD": {
+    "files": [
+      "infra/compose.validation.yml"
+    ],
+    "composeDefault": [
+      "Ejecutar npm run test:mysql:docker"
+    ]
+  },
+  "GREENALERT_TEST_PORT": {
+    "files": [
+      "infra/compose.validation.yml"
+    ],
+    "composeDefault": [
+      "Puerto asignado por el runner"
+    ]
+  },
+  "GREENALERT_APK_MAINTENANCE": {
+    "files": [
+      "scripts/apk-maintenance-policy.mjs"
+    ],
+    "composeDefault": []
+  },
+  "GREENALERT_ANDROID_ABIS": {
+    "files": [
+      "scripts/build-apk-docker.mjs"
+    ],
+    "composeDefault": []
+  },
+  "APK_CPU_WORKERS": {
+    "files": [
+      "scripts/build-apk-docker.mjs"
+    ],
+    "composeDefault": []
+  },
+  "APK_MEMORY_MIB": {
+    "files": [
+      "scripts/build-apk-docker.mjs"
+    ],
+    "composeDefault": []
+  },
+  "GREENALERT_YAML_MODULE": {
+    "files": [
+      "scripts/check-openapi-local.mjs"
+    ],
+    "composeDefault": []
+  },
+  "GREENALERT_OPENAPI_OUTPUT": {
+    "files": [
+      "scripts/check-openapi-local.mjs"
+    ],
+    "composeDefault": []
+  },
+  "MYSQLD_PATH": {
+    "files": [
+      "scripts/mysql-sandbox.mjs"
+    ],
+    "composeDefault": []
+  },
+  "GREENALERT_TLS_IP": {
+    "files": [
+      "scripts/setup-integracion.mjs"
+    ],
+    "composeDefault": []
+  },
+  "APK_TOOLCHAIN_TEST_IMAGE": {
+    "files": [
+      "scripts/test-apk-ninja.mjs"
+    ],
+    "composeDefault": []
+  },
+  "GREENALERT_SCOPE_OUTPUT": {
+    "files": [
+      "scripts/validate-admin-scope.mjs"
+    ],
+    "composeDefault": []
+  },
+  "GREENALERT_CLEAN_OUTPUT": {
+    "files": [
+      "scripts/validate-clean-stack.mjs"
+    ],
+    "composeDefault": []
+  },
+  "GREENALERT_CLOUDINARY_OUTPUT": {
+    "files": [
+      "scripts/validate-cloudinary-local.mjs"
+    ],
+    "composeDefault": []
+  },
+  "NODE_TLS_REJECT_UNAUTHORIZED": {
+    "files": [
+      "scripts/validate-cumplimiento.mjs",
+      "scripts/validate-integration.mjs"
+    ],
+    "composeDefault": []
+  },
+  "GREENALERT_INTEGRATION_OUTPUT": {
+    "files": [
+      "scripts/validate-cumplimiento.mjs",
+      "scripts/validate-integration.mjs"
+    ],
+    "composeDefault": []
+  },
+  "GREENALERT_COMPOSE_OVERRIDE": {
+    "files": [
+      "scripts/validate-integration.mjs"
+    ],
+    "composeDefault": []
+  },
+  "GREENALERT_MYSQL_OUTPUT": {
+    "files": [
+      "scripts/validate-mysql.mjs"
+    ],
+    "composeDefault": []
+  },
+  "TZ": {
+    "files": [
+      "scripts/validate-reportes-create.mjs"
+    ],
+    "composeDefault": []
+  }
+}

@@ -27,6 +27,7 @@ import {createResolverCuentaFacebook} from '../modules/identidad-federada/applic
 import {createAccesoProveedor} from '../modules/identidad-federada/application/acceso-proveedor.js';
 import {mensajeEstadoCallback} from '../modules/identidad-federada/domain/estado-callback.js';
 import {createAuthHttp} from '../modules/identidad/adapters/inbound/http-auth.js';
+import {composeMobileOAuth} from './mobile-oauth.js';
 
 const settings={
  secret:()=>process.env.JWT_SECRET,accessExpiry:()=>process.env.JWT_EXPIRES_IN,refreshDays:()=>process.env.REFRESH_TOKEN_EXPIRES_DAYS,
@@ -37,6 +38,8 @@ const tokens=createAuthTokens(settings);
 const storage=createAuthPersistencia({usuarios:UsuarioModel,refresh:RefreshTokenModel,seguridad,sessionLimits});
 const callbacks={peek:callbackService.peekOAuthCallbackCode,claim:callbackService.claimOAuthCallbackCode,consume:callbackService.consumeOAuthCallbackCode,recordFailure:callbackService.recordOAuthCallbackFailure,release:callbackService.releaseOAuthCallbackCode,create:callbackService.createOAuthCallbackCode};
 export const autenticacionSesion=createAutenticacionSesion({...storage,tokens,mfa:{habilitada:()=>Boolean(adminMfa),verificar:(...args)=>adminMfa.verify(...args)},callbacks});
+const mobileComposition=composeMobileOAuth({sessions:autenticacionSesion,users:{find:id=>storage.usuarios.porId(id)},google:generateAuthUrl,microsoft:inicioFederado,settings});
+export const mobileOAuthHttp=mobileComposition.http;
 export const passwordResetMailQueue=createBoundedMailQueue({reportFailure:()=>console.error('[recuperacion] Solicitud no entregada; sin datos personales en el registro.')});
 const correo=createCorreosCuenta({enviarCorreo:(...a)=>enviarCorreo(...a),enviarCorreoBienvenida:(...a)=>enviarCorreoBienvenida(...a),generarTemplateBaseCorreo,settings});
 const mensajes=createMensajesCuenta({usuarios:storage.usuarios,tokens,clock:{now:()=>Date.now()},correo,cola:passwordResetMailQueue,logger:{saturacion:()=>console.warn('[recuperacion] Capacidad de entrega ocupada.')}});
@@ -46,6 +49,6 @@ const resolverFacebook=createResolverCuentaFacebook({cuentas:{porFacebook:(...a)
 const proveedores=createAccesoProveedor({google:{verify:verifyGoogleToken,exchange:exchangeCodeForTokens,profile:getGoogleUserInfo},facebook:{exchange:exchangeFacebookCodeForToken,profile:getFacebookUserInfo},cuentas:{google:resolverCuentaGoogle,facebook:resolverFacebook}});
 export const generateOtpCode=tokens.otp;
 export const validateOAuthCallbackState=(state,provider)=>{const validation=consumeOAuthState(state,provider);return validation.valid?validation:{valid:false,message:mensajeEstadoCallback(validation.reason)};};
-export const authHttp=createAuthHttp({local,sesiones:autenticacionSesion,mensajes,avatar,policies:passwordPolicyQueries,proveedores,federado:inicioFederado,settings,estado:{validate:validateOAuthCallbackState},urls:{google:generateAuthUrl,facebook:generateFacebookAuthUrl,frontendCallback:createFrontendCallbackUrl({frontend:settings.frontend,callbacks})},logger:{microsoftFailure:()=>console.warn('Microsoft OIDC: error de autorización del proveedor; no se recibió un código utilizable.')}});
+export const authHttp=createAuthHttp({local,sesiones:autenticacionSesion,mensajes,avatar,policies:passwordPolicyQueries,proveedores,federado:inicioFederado,mobileFederation:mobileComposition.mobile,settings,estado:{validate:validateOAuthCallbackState},urls:{google:generateAuthUrl,facebook:generateFacebookAuthUrl,frontendCallback:createFrontendCallbackUrl({frontend:settings.frontend,callbacks})},logger:{microsoftFailure:()=>console.warn('Microsoft OIDC: error de autorización del proveedor; no se recibió un código utilizable.')}});
 export const {register,login,refreshAccessToken,exchangeOAuthCallbackCode,logout,updateAvatar,forgotPassword,sendVerificationOtp,getPasswordPolicy,getResetPasswordPolicy,googleLogin,googleAccessTokenLogin,googleCallback,getGoogleAuthUrl,getFacebookAuthUrl,facebookLogin,facebookCallback,getMicrosoftAuthUrl,microsoftCallback}=authHttp;
 export {getPerfil,updatePerfil,changePassword,resetPassword,verifyEmail,verifyEmailOtp,updateNotifications} from './cuenta-personal.js';

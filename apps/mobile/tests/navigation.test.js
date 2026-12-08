@@ -18,6 +18,7 @@ const mockClient = {
   request: jest.fn(),
   logout: jest.fn(),
   profile: jest.fn(),
+  isCurrentUser: value => Boolean(value),
 };
 jest.mock("../src/api", () => ({ createClient: () => mockClient }));
 jest.mock("../src/storage", () => ({
@@ -38,6 +39,7 @@ jest.mock("@react-native-community/netinfo", () => ({
 jest.mock("expo-location", () => ({}));
 jest.mock("expo-image-picker", () => ({}));
 jest.mock("expo-file-system", () => ({}));
+jest.mock('../src/nativePush',()=>({createNativePush:()=>({listen:()=>()=>{},sync:async()=>{},forget:async()=>{},disable:async()=>{}})}));
 const routes = {
   _layout: Layout,
   index: Home,

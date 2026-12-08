@@ -21,7 +21,11 @@ Declaraciones y resoluciones de los lockfiles. No se actualizaron los rangos de 
 | `nodemailer` | `^10.6.2` | 10.6.2 | dependencies |
 | `redis` | `^5.12.4` | 5.12.4 | dependencies |
 | `socket.io` | `^4.8.3` | 4.8.4 | dependencies |
+| `@apidevtools/swagger-parser` | `13.1.0` | 13.1.0 | devDependencies |
+| `@babel/parser` | `7.29.7` | 7.29.7 | devDependencies |
+| `ajv` | `8.20.0` | 8.20.0 | devDependencies |
 | `nodemon` | `^3.1.3` | 3.1.14 | devDependencies |
+| `yaml` | `2.9.1` | 2.9.1 | devDependencies |
 
 ## frontend: green-alert-frontend 0.1.0
 

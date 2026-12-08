@@ -2,6 +2,12 @@
 
 Plataforma ciudadana para registrar y consultar problemáticas ambientales. Integra React, Express/MySQL/Redis, FastAPI/MongoDB, Spring Boot/Cassandra/Apache Druid y React Native Android. Son tres backends; FastAPI conserva el cálculo y machine learning como servicio monolítico.
 
+## Inicio rápido en otro ordenador
+
+Lee [instalación completa](docs/instalacion/EQUIPO.md). Requiere Git, Node24 y Docker Linux/Composev2. Desde un clon nuevo: `node scripts/equipo.mjs init`, `config`, `up`, `check` (cada acción como argumento separado). No instalar los cinco motores, Python o Java en el host. Los proveedores usan cuentas propias y son opcionales para el núcleo; no se incluyen credenciales.
+
+Para estudiar o modificar: [índice técnico](docs/sustentacion/ESTUDIO.md), [configuración](docs/instalacion/CONFIGURACION.md), [Android](docs/instalacion/ANDROID.md) e [instrucciones/prompt para IA](docs/agentes-ia/INCORPORACION.md). [Resultados de reproducibilidad](docs/instalacion/REPRODUCIBILIDAD.md).
+
 ## Empezar
 
 - [Instalación, recuperación del entorno y cambio de carpeta](docs/instalacion-greenalert-h.md).
@@ -19,6 +25,7 @@ Plataforma ciudadana para registrar y consultar problemáticas ambientales. Inte
 
 - [Respaldo y recuperación comprobada de los cinco motores](docs/respaldo-restauracion-cinco-motores.md).
 - [Fase 5: recorridos, accesibilidad web/móvil y aceptación física pendiente](docs/fase5-experiencia-accesibilidad.md).
+- [Android local: Google/Microsoft con PKCE, cuentas, recuperación HTTPS, capturas aisladas, alertas e instalación](docs/android-flujos-seguros.md).
 
 ## Organización
 
@@ -38,7 +45,7 @@ SMTP: recepción, recuperación y nuevo login aceptados personalmente. ML: Stand
 
 Continuación del 4 de diciembre: arquitectura principal separada en 17 módulos de negocio y dominio común; nueve controladores de compatibilidad. **706 pruebas Express** aprobadas (222 arquitectónicas incluidas), 33 contratos MySQL de lectura, 38 de creación y 27 comprobaciones SQL de seguridad. OpenAPI: 96 operaciones y 71 fixtures históricos validados. Las regresiones anteriores React/móvil/Python/Java y sus condiciones están en el cierre; no se repitieron suites ajenas a esta extracción.
 
-[APK arm64 de evaluación](https://github.com/Akczul/Green-Alert-H/releases/tag/h-evaluacion-20261203-f613ba91): compilación correcta con dos CPU, un trabajo nativo y 2 GiB; firma, hash y bundle verificados. Está firmada con certificado debug y habilita HTTP para laboratorio. La URL inicial es un ejemplo: seleccionar un servidor accesible antes de entrar. Instalación física, TalkBack y aceptación por rol pendientes. [Procedencia exacta](docs/cierre-smtp-ml/evidencias/apk-procedencia.json).
+APK local actualizada el 6 de diciembre: `.local/apk/greenalert.apk`, arm64, Android API 24 o superior, firma de evaluación compatible con la anterior y procedencia en `.local/apk/apk.json`. Fuente `bd2ee638b53b5c7aedc2009e4d16ef0e0d4ca2ea`; SHA-256 `235d904309c905b76ce1800dbc155e73a52ee38d9be94b5c8f630703465dff13`. Compilación, permisos, confianza TLS limitada a localhost y búsqueda de secretos configurados verificados. Instrucciones y aceptación pendiente en la [guía Android](docs/android-flujos-seguros.md). Se conserva como referencia la [publicación de evaluación anterior](https://github.com/Akczul/Green-Alert-H/releases/tag/h-evaluacion-20261203-f613ba91); esta intervención no publica artefactos.
 
 Contraseñas nuevas: mínimo 15, u 8 únicamente con MFA administrativo obligatorio verificado por el servidor. Las contraseñas existentes conservan validez.
 

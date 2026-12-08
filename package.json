@@ -45,6 +45,7 @@
     "infra:final:migrar-024": "node scripts/infra-final.mjs migrar-024",
     "infra:final:superadmin": "docker compose -p greenalert-final-apps --env-file .env.integracion -f compose.apps.yml exec backend-prod node scripts/crear-superadmin.mjs",
     "apk:docker": "node scripts/build-apk-docker.mjs",
+    "apk:docker:maintenance": "node scripts/build-apk-maintenance.mjs",
     "test:cumplimiento": "node scripts/validate-cumplimiento.mjs",
     "test:cierre": "node scripts/verificar-sustentacion.mjs",
     "docs:concurrencia": "node scripts/inventario-concurrencia.mjs"

@@ -101,7 +101,7 @@ export const getGoogleUserInfo = async (accessToken) => {
   }
 };
 
-export const generateAuthUrl = () => {
+export const generateAuthUrl = ({ mobileTransactionId } = {}) => {
   try {
     const config = getGoogleAuthUrlConfig();
     const client = new OAuth2Client({
@@ -122,7 +122,7 @@ export const generateAuthUrl = () => {
       code_challenge: codeChallenge,
       code_challenge_method: 'S256',
       nonce,
-      state: createOAuthState('google', { nonce, codeVerifier }),
+      state: createOAuthState('google', { nonce, codeVerifier, ...(mobileTransactionId ? { mobileTransactionId } : {}) }),
     });
 
     return {

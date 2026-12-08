@@ -13,6 +13,8 @@ import { createCrearReporte } from '../modules/reportes-creacion/application/cre
 import { createMysqlReporteWriter } from '../modules/reportes-creacion/adapters/outbound/mysql-reporte-writer.js';
 import { createEvidenceStorage } from '../modules/reportes-creacion/adapters/outbound/cloudinary-evidence-storage.js';
 import { createPostReporte } from '../modules/reportes-creacion/adapters/inbound/express-controller.js';
+import {createCrearIdempotente} from '../modules/reportes-creacion/application/crear-idempotente.js';
+import {createMysqlReportOperations,fingerprintReport} from '../modules/reportes-creacion/adapters/outbound/mysql-operaciones.js';
 
 // Compartido con la gestión heredada de evidencias para mantener un solo payload.
 export const evidenceStorage = createEvidenceStorage({ uploadFileBuffer, deleteFileByPublicId, validateUploadedFilesContent });
@@ -33,4 +35,5 @@ export const crearReporte = createCrearReporte({
   },
   logger: console,
 });
-export const createReporte = createPostReporte({ crearReporte });
+const crearConIdentificador=createCrearIdempotente({create:crearReporte,operations:createMysqlReportOperations({pool}),reports:{find:id=>ReporteModel.findById(id)}});
+export const createReporte = createPostReporte({ crearReporte:crearConIdentificador,fingerprint:fingerprintReport });

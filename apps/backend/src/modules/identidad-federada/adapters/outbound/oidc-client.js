@@ -97,18 +97,22 @@ export const createMemoryTransactions = ({ ttlMs = 10 * 60 * 1000, now = Date.no
   const store = new Map();
   const purge = () => { for (const [k, v] of store) if (v.expiresAt <= now()) store.delete(k); };
   return {
-    async crear(provider) {
+    async crear(provider, context) {
       purge();
       const state = b64url(randomBytes(32)), nonce = b64url(randomBytes(32));
       const { codeVerifier, codeChallenge } = pkcePair();
-      store.set(state, { provider, nonce, codeVerifier, expiresAt: now() + ttlMs });
+      store.set(state, { provider, nonce, codeVerifier, context, expiresAt: now() + ttlMs });
       return { state, nonce, codeChallenge };
     },
     async consumir(provider, state) {
       const entry = store.get(state);
       store.delete(state);
       if (!entry || entry.provider !== provider || entry.expiresAt <= now()) return null;
-      return { nonce: entry.nonce, codeVerifier: entry.codeVerifier };
+      return { nonce: entry.nonce, codeVerifier: entry.codeVerifier, ...(entry.context ? { context: entry.context } : {}) };
+    },
+    async contexto(provider, state) {
+      purge(); const entry = store.get(state);
+      return entry?.provider === provider ? entry.context || null : null;
     },
   };
 };
