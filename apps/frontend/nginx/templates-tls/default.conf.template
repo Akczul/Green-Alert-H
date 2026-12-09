@@ -1,4 +1,4 @@
-# Plantilla procesada por envsubst del entrypoint de nginx (solo variables definidas: ${FRONTEND_TLS_PORT}).
+# La entrada de Nginx sustituye los puertos y las rutas locales del certificado.
 # Web: solo HTTPS (TLS 1.2+, HSTS) para que las cookies Secure/HttpOnly/SameSite funcionen.
 server {
     listen 8443 ssl;
@@ -6,8 +6,8 @@ server {
     server_name _;
     root /usr/share/nginx/html;
     index index.html;
-    ssl_certificate     /etc/nginx/tls/tls.crt;
-    ssl_certificate_key /etc/nginx/tls/tls.key;
+    ssl_certificate     ${GREENALERT_TLS_CERT};
+    ssl_certificate_key ${GREENALERT_TLS_KEY};
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_prefer_server_ciphers off;
     ssl_session_cache shared:ga_tls:5m;

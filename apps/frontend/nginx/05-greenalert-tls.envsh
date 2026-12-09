@@ -2,6 +2,13 @@
 # Elige la plantilla según exista el certificado. El entrypoint de nginx hace `source` de *.envsh.
 if [ -f /etc/nginx/tls/tls.crt ] && [ -f /etc/nginx/tls/tls.key ]; then
   export NGINX_ENVSUBST_TEMPLATE_DIR=/etc/nginx/templates-tls
+  if [ -f /etc/nginx/tls/server-lan.crt ] && [ -f /etc/nginx/tls/server-lan.key ]; then
+    export GREENALERT_TLS_CERT=/etc/nginx/tls/server-lan.crt
+    export GREENALERT_TLS_KEY=/etc/nginx/tls/server-lan.key
+  else
+    export GREENALERT_TLS_CERT=/etc/nginx/tls/tls.crt
+    export GREENALERT_TLS_KEY=/etc/nginx/tls/tls.key
+  fi
 else
   export NGINX_ENVSUBST_TEMPLATE_DIR=/etc/nginx/templates-http
   echo "greenalert: sin certificado TLS; se sirve HTTP en 8080" >&2

@@ -2,6 +2,8 @@
 
 ## Usar una APK
 
+Para conectar varios teléfonos al mismo PC sin cable, utiliza el [perfil Wi-Fi GreenAlert-PF](ANDROID-WIFI.md). Los usuarios de la APK por USB pueden seguir usando su recorrido de evaluación.
+
 La APK de sustentación del 9 de diciembre de 2026 se compiló desde `b4757fef7487b6416af85c9369e306280f4cd074`. Su SHA-256 es `995391266374c02d20d08731e2b6cadeac495d7987fbbdb48a6340792adb006c`. Mide 32.101.919 bytes. Paquete `co.greenalert.mobile`, versión `1.0.0` (código 1), ABI `arm64-v8a`, SDK mínimo 24 y objetivo 36. Es una APK de evaluación con firma debug y variante release no depurable. El artefacto se distribuye localmente con su checksum.
 
 La APK de sustentación se instaló y abrió en un Android API 34. Se verificó el hash en el dispositivo y se observó el regreso a «Mis reportes» con la sesión conservada. La creación física de un reporte con dos imágenes se verificó con la APK de respaldo `235d9043`, del mismo árbol móvil, antes de instalar la nueva compilación. Siguen pendientes en el artefacto definitivo una captura nueva, la aceptación de TalkBack y el consentimiento OAuth móvil. La [descarga publicada el 3 de diciembre](https://github.com/Akczul/Green-Alert-H/releases/tag/h-evaluacion-20261203-f613ba91) corresponde a una versión histórica con hash `f613ba91`.

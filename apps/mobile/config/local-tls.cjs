@@ -6,11 +6,22 @@ function validateLocalCertificate(bytes,Certificate=X509Certificate,now=Date.now
  if(!cert.ca||!cert.verify(cert.publicKey)||cert.checkHost('localhost')!=='localhost'||Date.parse(cert.validFrom)>now||Date.parse(cert.validTo)<=now)throw Error('Se requiere la CA local vigente, autofirmada y válida para localhost.');
  return cert.fingerprint256.replaceAll(':','').toLowerCase();
 }
-function networkConfig(allowHttp=false){return `<?xml version="1.0" encoding="utf-8"?>
+function localLanIp(apiUrl) {
+ if (!apiUrl) return null;
+ const { protocol, hostname } = new URL(apiUrl);
+ if (protocol !== 'https:') return null;
+ const parts = hostname.split('.');
+ if (parts.length !== 4 || parts.some(part => !/^\d{1,3}$/.test(part))) return null;
+ const [first, second] = parts.map(Number);
+ return first === 10 || (first === 172 && second >= 16 && second <= 31) ||
+  (first === 192 && second === 168) ? hostname : null;
+}
+function networkConfig(allowHttp=false,apiUrl){const lan=localLanIp(apiUrl);return `<?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
  <base-config cleartextTrafficPermitted="${allowHttp}"><trust-anchors><certificates src="system" /></trust-anchors></base-config>
  <domain-config cleartextTrafficPermitted="false">
   <domain includeSubdomains="false">localhost</domain>
+  ${lan ? `<domain includeSubdomains="false">${lan}</domain>` : ''}
   <trust-anchors><certificates src="system" /><certificates src="@raw/greenalert_local_ca" /></trust-anchors>
  </domain-config>
 </network-security-config>

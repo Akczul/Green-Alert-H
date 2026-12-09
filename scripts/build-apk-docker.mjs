@@ -62,7 +62,11 @@ if (result.status !== 0) process.exit(result.status ?? 1);
 resources=getResources();plan=apkBuildPlan({...resources,workers:plan.workers,memoryMiB:plan.memoryMiB});
 // Caché Linux independiente de datos productivos; nunca se elimina con limpiezas globales.
 const nativeFiles=['package.json','package-lock.json','app.config.js','config/native-push.cjs','config/local-tls.cjs','docker/apk.Dockerfile','docker/compile-apk.sh',...readdirSync(path.join(root,'apps/mobile/plugins')).map(file=>'plugins/'+file),...(publicAndroidConfigSha256?['google-services.json']:[]),...(localTlsTrust?['local-tls.crt']:[])];
-const nativeKey=createHash('sha256').update(Buffer.concat(nativeFiles.map(file=>readFileSync(path.join(root,'apps/mobile',file))))).digest('hex').slice(0,16);
+const nativeSettings = JSON.stringify({ api, allowHttp, localTlsTrust, abis });
+const nativeKey = createHash('sha256')
+  .update(nativeSettings)
+  .update(Buffer.concat(nativeFiles.map(file => readFileSync(path.join(root, 'apps/mobile', file)))))
+  .digest('hex').slice(0, 16);
 const runArgs=['run','--name',runId,'--label','greenalert.apk.build=true','--init',...plan.args,
   '-e','ANDROID_ABIS='+abis,'-e','APK_NATIVE_JOBS='+plan.nativeJobs,'-e','CMAKE_BUILD_PARALLEL_LEVEL=1',
   '--mount','type=volume,source=greenalert_apk_gradle_v1,target=/gradle',

@@ -32,7 +32,7 @@ module.exports = {
     },
     plugins: [
       "./plugins/withAndroidNetworkTimeouts",
-      ['./plugins/withLocalTls',{enabled:localTlsTrust,allowHttp:localHttp}],
+      ['./plugins/withLocalTls',{enabled:localTlsTrust,allowHttp:localHttp,apiUrl:process.env.EXPO_PUBLIC_API_URL}],
       "expo-asset",
       "expo-router",
       ["expo-secure-store", { configureAndroidBackup: true }],
