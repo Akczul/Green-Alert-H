@@ -5,7 +5,7 @@ La [release Android Wi-Fi](https://github.com/Akczul/Green-Alert-H/releases/tag/
 1. En el PC, inicia GreenAlert y la zona Wi-Fi **GreenAlert-PF**.
 2. En cada Android, conéctate a **GreenAlert-PF**. La contraseña está en Configuración de Windows → Red e Internet → Zona con cobertura inalámbrica móvil → Propiedades.
 3. Instala y abre la APK. Las instalaciones nuevas traen `https://192.168.137.1:8443/api` como servidor predeterminado. Si una instalación anterior conserva otra dirección, cierra sesión con su servidor aún disponible y usa **Cambiar servidor** en la pantalla de acceso.
-4. Usa el acceso local con tu cuenta de evaluación. Los callbacks de Google y Microsoft existentes siguen registrados para localhost.
+4. Usa **Correo electrónico y contraseña** con tu cuenta local de evaluación. Si pulsas Google o Microsoft en este perfil, el servidor indica por qué debes usar el acceso local. Los callbacks de esos proveedores siguen registrados para localhost.
 
 Puedes reactivar la zona móvil con este comando, desde la raíz del proyecto:
 

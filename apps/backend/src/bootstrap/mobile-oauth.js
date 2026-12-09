@@ -9,5 +9,5 @@ export function composeMobileOAuth({sessions,users,google,microsoft,settings}) {
   async start(id,mobileTransactionId){if(id==='google'){const result=google({mobileTransactionId});if(!result.success||!result.isConfigured)throw Object.assign(new Error('Google móvil no configurado.'),{statusCode:503});return {url:result.authUrl};}return microsoft.iniciar(id,{mobileTransactionId});},
  };
  const mobile=createMobileFederation({transactions:createMobileTransactions(),providers,sessions,users,proofs:mobileProofs,ids:mobileIds,clock:{now:Date.now},origin,redirectUri:'co.greenalert.mobile://login',apiPrefix:settings.apiPrefix()});
- return {mobile,http:createMobileAuthHttp({mobile,apiPrefix:settings.apiPrefix()})};
+ return {mobile,http:createMobileAuthHttp({mobile,origin,apiPrefix:settings.apiPrefix()})};
 }
