@@ -6,27 +6,28 @@ import {
   Loader2, AlertTriangle, RefreshCw, UserCog,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { getAdminUsuarios, cambiarRolUsuario, cambiarEstadoUsuario, eliminarUsuarioAdmin, getAdminAuditoria } from '../services/api';
+import { getAdminUsuarios, cambiarRolUsuario, cambiarEstadoUsuario, eliminarUsuarioAdmin, getAdminAuditoria, getEntidades } from '../services/api';
 import { useToast } from '../context/ToastContext';
 import { useAuth } from '../context/AuthContext';
 import { useDialogFocus } from '../hooks/useDialogFocus';
 
 // ── Constantes ────────────────────────────────────────────────────────────────
 
-const ROLES = ['ciudadano', 'moderador', 'admin'];
+const ROLES = ['ciudadano', 'moderador', 'admin', 'entidad'];
 
 // Jerarquía: 'superadmin' es rol admin con nivel global; 'admin' es administrador de ámbito.
 // El backend decide el permiso real por objeto; aquí solo se ofrecen las opciones válidas.
 const OPCIONES_ROL = {
   ciudadano:  { rol: 'ciudadano' },
   moderador:  { rol: 'moderador' },
+  entidad:    { rol: 'entidad' },
   admin:      { rol: 'admin', nivel_admin: 'ambito', ambito_entidad: null },
   superadmin: { rol: 'admin', nivel_admin: 'global' },
 };
 const esSuperadmin = (u) => u?.rol === 'admin' && u?.nivel_admin === 'global';
 const valorRol = (u) => (esSuperadmin(u) ? 'superadmin' : u.rol);
 const opcionesPara = (actor) => (esSuperadmin(actor)
-  ? ['ciudadano', 'moderador', 'admin', 'superadmin']
+  ? ['ciudadano', 'moderador', 'entidad', 'admin', 'superadmin']
   : ['ciudadano', 'moderador']);
 
 const rolBadge = {
@@ -58,7 +59,7 @@ const formatDate = (iso) =>
 
 // ── Modal de confirmación ─────────────────────────────────────────────────────
 
-function ConfirmModal({ message, onConfirm, onCancel, confirmLabel = 'Confirmar', danger = false }) {
+function ConfirmModal({ message, onConfirm, onCancel, confirmLabel = 'Confirmar', danger = false, confirmDisabled = false, children }) {
   const dialogId = useId();
   const dialogRef = useDialogFocus({ onClose: onCancel });
   return (
@@ -75,11 +76,13 @@ function ConfirmModal({ message, onConfirm, onCancel, confirmLabel = 'Confirmar'
           <AlertTriangle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
           <p id={`${dialogId}-description`} className="text-sm text-gray-300 leading-relaxed">{message}</p>
         </div>
+        {children}
         <div className="flex gap-3 justify-end">
           <button onClick={onCancel} className="btn-secondary text-sm">Cancelar</button>
           <button
             onClick={onConfirm}
-            className={`text-sm font-semibold px-5 py-2.5 rounded-lg transition-all active:scale-95 ${
+            disabled={confirmDisabled}
+            className={`text-sm font-semibold px-5 py-2.5 rounded-lg transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed ${
               danger
                 ? 'bg-red-600 hover:bg-red-500 text-white'
                 : 'bg-green-500 hover:bg-green-400 text-gray-950'
@@ -298,7 +301,25 @@ export default function AdminUsuarios() {
 
   const handleCambiarRol = (usuario, nuevoRol) => {
     if (valorRol(usuario) === nuevoRol) return;
-    setModal({ type: 'rol', usuario, nuevoRol });
+    const nextModal = { type: 'rol', usuario, nuevoRol };
+    if (nuevoRol !== 'entidad') {
+      setModal(nextModal);
+      return;
+    }
+    if (!esSuperadmin(currentUser)) return;
+    const pending = { ...nextModal, entidades: null, entidadId: '', errorEntidades: '' };
+    setModal(pending);
+    getEntidades()
+      .then(({ data }) => {
+        setModal((current) => current === pending
+          ? { ...current, entidades: data?.data?.entidades ?? [] }
+          : current);
+      })
+      .catch(() => {
+        setModal((current) => current === pending
+          ? { ...current, errorEntidades: 'No se pudieron cargar las entidades. Cancela y vuelve a intentarlo.' }
+          : current);
+      });
   };
 
   const handleToggleEstado = (usuario) => {
@@ -309,8 +330,11 @@ export default function AdminUsuarios() {
     setModal({ type: 'eliminar', usuario });
   };
 
+  const entidadSeleccionada = modal?.entidades?.find((entidad) => String(entidad.id_entidad) === modal.entidadId);
+  const cambiandoAEntidad = modal?.type === 'rol' && modal.nuevoRol === 'entidad';
   const executeAction = async () => {
     if (!modal) return;
+    if (cambiandoAEntidad && !entidadSeleccionada) return;
     const { type, usuario, nuevoRol } = modal;
     setModal(null);
     setLoadingId(usuario.id_usuario);
@@ -318,8 +342,11 @@ export default function AdminUsuarios() {
     try {
       if (type === 'rol') {
         const { rol, ...extra } = OPCIONES_ROL[nuevoRol];
+        if (cambiandoAEntidad) extra.id_entidad = Number(entidadSeleccionada.id_entidad);
         await cambiarRolUsuario(usuario.id_usuario, rol, extra);
-        showToast(`Rol cambiado a ${rolLabel[nuevoRol]}.`, 'success');
+        showToast(entidadSeleccionada
+          ? `Rol Entidad asignado a ${entidadSeleccionada.nombre}.`
+          : `Rol cambiado a ${rolLabel[nuevoRol]}.`, 'success');
         fetchUsuarios();
       } else if (type === 'estado') {
         await cambiarEstadoUsuario(usuario.id_usuario, !usuario.activo);
@@ -509,10 +536,34 @@ export default function AdminUsuarios() {
           <ConfirmModal
             message={modalMessage()}
             confirmLabel={modal.type === 'eliminar' ? 'Eliminar' : 'Confirmar'}
+            confirmDisabled={cambiandoAEntidad && !entidadSeleccionada}
             danger={modal.type === 'eliminar' || (modal.type === 'estado' && modal.usuario.activo)}
             onConfirm={executeAction}
             onCancel={() => setModal(null)}
-          />
+          >
+            {cambiandoAEntidad && (
+              <div className="mb-5 space-y-2">
+                {modal.errorEntidades ? <p role="alert" className="text-sm text-red-400">{modal.errorEntidades}</p>
+                  : modal.entidades === null ? <p role="status" className="text-sm text-gray-400">Cargando entidades…</p>
+                  : modal.entidades.length === 0 ? <p role="status" className="text-sm text-gray-400">No hay entidades activas.</p>
+                  : (
+                    <label className="block text-sm text-gray-300">
+                      Entidad para el usuario
+                      <select
+                        className="mt-1 w-full rounded-lg border border-gray-700 bg-gray-800 p-2 text-gray-100"
+                        value={modal.entidadId}
+                        onChange={(event) => setModal({ ...modal, entidadId: event.target.value })}
+                      >
+                        <option value="">Selecciona una entidad</option>
+                        {modal.entidades.map((entidad) => (
+                          <option key={entidad.id_entidad} value={entidad.id_entidad}>{entidad.nombre}</option>
+                        ))}
+                      </select>
+                    </label>
+                  )}
+              </div>
+            )}
+          </ConfirmModal>
         )}
       </AnimatePresence>
     </div>
